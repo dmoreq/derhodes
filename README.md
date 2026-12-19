@@ -1,28 +1,40 @@
 # vndiacritics — Vietnamese diacritic restoration
 
 [![CI](https://github.com/dmoreq/vndiacritics/actions/workflows/ci.yml/badge.svg)](https://github.com/dmoreq/vndiacritics/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](https://pypi.org/project/vndiacritics/)
+[![PyPI](https://img.shields.io/pypi/v/vndiacritics)](https://pypi.org/project/vndiacritics/)
+[![Python](https://img.shields.io/pypi/pyversions/vndiacritics)](https://pypi.org/project/vndiacritics/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-Restores Vietnamese diacritics on text written without them, in pure Python, on CPU.
-Optionally restores letter case as well (truecasing).
+Turns Vietnamese typed without accents back into proper Vietnamese: `toi yeu viet nam` -> `tôi yêu việt nam`.
+Pure Python, CPU only, ~96% token accuracy, ~2.2k sentences/s. Optionally restores letter case too (truecasing).
+
+```bash
+pip install vndiacritics
+git clone https://github.com/dmoreq/vndiacritics && ./vndiacritics/scripts/fetch_corpus.sh   # once, see below
+```
 
 ```python
 from vndiacritics import Model
 
-m = Model.load()
+m = Model.load("vndiacritics/vndiacritics/data")
 m.restore("toi yeu viet nam")  # 'tôi yêu việt nam'
+```
+
+More examples:
+
+```python
 m.restore("Hop dong so 02/HD/2025")  # 'Hợp đồng số 02/HD/2025'
 m.restore("toi yeu viet nam", case="correct")  # 'Tôi yêu Việt Nam'
 ```
 
-The corpus is **not shipped in the wheel**. Install the package, then run
-`./scripts/fetch_corpus.sh` once (~3 GB of downloads, ~40 minutes, ~9 GB of scratch
-space in gitignored `.tmp/`); it builds `vndiacritics/data/` — a register-balanced,
-cased corpus (2017 news tables + Wikipedia + OpenSubtitles + legal statutes, see
-[CORPORA.md](CORPORA.md)). Calling `Model.load()` without a corpus raises an error
-naming that command, as does `case="correct"` before the first build.
+The corpus is **not shipped in the wheel**: `./scripts/fetch_corpus.sh` builds it once
+(~3 GB of downloads, ~40 minutes, ~9 GB of scratch space in gitignored `.tmp/`) into
+`vndiacritics/data/` of the clone — a register-balanced, cased corpus (2017 news tables +
+Wikipedia + OpenSubtitles + legal statutes, see [CORPORA.md](CORPORA.md)). From an
+editable install inside the clone, `Model.load()` finds it without an argument. Calling
+`Model.load()` without a corpus raises an error naming that command, as does
+`case="correct"` before the first build.
 
 Command line:
 
