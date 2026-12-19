@@ -53,3 +53,26 @@ def test_normalize_refuses_case_grading():
 
     with pytest.raises(ValueError):
         score(GOLD, GOLD, case_sensitive=True, normalize=True)
+
+
+def test_read_gold_drops_comment_lines():
+    from vndiacritics.eval import read_gold
+
+    text = "# header: license text.\n# === register: news ===\nTôi đi học. Anh về nhà\n"
+    assert read_gold(text) == ["Tôi đi học", "Anh về nhà"]
+
+
+def test_read_registers_groups_lines():
+    from vndiacritics.eval import read_registers
+
+    text = "# h\n\n# === register: legal ===\nĐiều một.\n# === register: chat ===\nỪ.\nVâng.\n"
+    assert read_registers(text) == {"legal": ["Điều một."], "chat": ["Ừ.", "Vâng."]}
+
+
+def test_bootstrap_ci_brackets_the_point_estimate():
+    from vndiacritics.eval import bootstrap_ci
+
+    rows = [(9, 10)] * 50 + [(10, 10)] * 50  # 95% overall
+    lo, hi = bootstrap_ci(rows, reps=500)
+    assert lo < 0.95 < hi and hi - lo < 0.03
+    assert bootstrap_ci(rows, reps=500) == (lo, hi)  # seeded

@@ -3,7 +3,8 @@
 Streams the .bz2 XML, emits one cleaned text line per <text> block, skipping
 redirects, non-article namespaces, and markup-heavy boilerplate. Page order
 equals dump order, so --every N sampling is deterministic. Sampling keeps the
-n-gram build inside a token budget.
+n-gram build inside a token budget. Each article starts with a document
+marker line, "\x1e" + title, which scripts/split_docs.py consumes.
 
 Usage:
   python scripts/extract_wiki_text.py DUMP.xml.bz2 OUT.txt [--every N]
@@ -111,7 +112,9 @@ def main(argv: list[str] | None = None) -> int:
                 if page is None:
                     continue
                 kept += 1
-                out.write(f"# {page[0]}\n")
+                # Document marker for scripts/split_docs.py (DOC_MARK): the train
+                # split drops it, so the counted text is unchanged.
+                out.write(f"\x1e{page[0]}\n# {page[0]}\n")
                 out.write(clean_text(page[1]))
                 out.write("\n")
     print(f"pages scanned={count} kept={kept} -> {args.out}")

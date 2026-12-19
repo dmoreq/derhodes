@@ -2,33 +2,33 @@
   "data": "/Users/quy.doan/Workspace/personal/vietnam-accent/vndiacritics/data",
   "gold": "/Users/quy.doan/Workspace/personal/vietnam-accent/vndiacritics/data/in_domain.txt",
   "in_domain": {
-    "accuracy": 0.952,
-    "sent_per_s": 1545
+    "accuracy": 0.9521,
+    "sent_per_s": 1631
   },
   "out_domain": {
-    "accuracy": 0.966,
-    "sent_per_s": 2085
+    "accuracy": 0.9601,
+    "sent_per_s": 1652
   },
   "clean": {
-    "in_domain": 0.9553,
-    "out_domain": 0.9728
+    "in_domain": 0.9555,
+    "out_domain": 0.9678
   },
   "in_domain_runs": [
-    1530,
-    1594,
-    1545,
-    1533,
-    1575
+    1632,
+    1637,
+    1631,
+    1629,
+    1621
   ],
   "out_domain_runs": [
-    1945,
-    2085,
-    2181,
-    2132,
-    1945
+    1637,
+    1612,
+    1652,
+    1666,
+    1673
   ],
   "in_domain_range": [
-    1530,
-    1594
+    1621,
+    1637
   ]
 }

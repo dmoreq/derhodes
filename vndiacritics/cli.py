@@ -11,13 +11,13 @@ import sys
 from pathlib import Path
 
 from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent_keep_case
+from vndiacritics.normalize import strip_accent_keep_case
 
 
 def _run_accuracy(model: Model, gold_file: Path, case: str) -> int:
-    from vndiacritics.eval import score, split_sentences
+    from vndiacritics.eval import read_gold, score
 
-    gold = [nfc(s) for s in split_sentences(gold_file.read_text(encoding="utf-8"))]
+    gold = read_gold(gold_file.read_text(encoding="utf-8"))
     pred = [model.restore(strip_accent_keep_case(g), case=case) for g in gold]
     r = score(gold, pred, case_sensitive=(case == "correct"))
     print(f"accuracy={r.accuracy:.4f} correct={r.correct} total={r.total} skipped={r.skipped}")

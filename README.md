@@ -7,7 +7,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 Turns Vietnamese typed without accents back into proper Vietnamese: `toi yeu viet nam` -> `tôi yêu việt nam`.
-Pure Python, CPU only, ~96-97% token accuracy, ~1.6-2.2k sentences/s. Optionally restores letter case too (truecasing).
+Pure Python, CPU only, ~95.5% token accuracy on held-out documents, ~1.6k sentences/s. Optionally restores letter case too (truecasing).
 
 ```bash
 pip install vndiacritics
@@ -51,15 +51,55 @@ Apple M3, Python 3.13, single process, no GPU.
 
 | Dataset | Tokens | Accuracy | Sentences/s |
 |---|---:|---:|---:|
-| in-domain news (589 sentences, the 2017 upstream gold) | 8995 | 95.20% | ~1,550 |
-| out-of-domain, all registers (55 sentences) | 883 | **96.60%** | ~2,100 |
+| **held-out test**, 3 registers (3,000 sentences) | 54,642 | **95.52%** [95.27, 95.76] | — |
+| **external**, sources never used for the tables (3,000 sentences) | 41,669 | **92.02%** [91.65, 92.37] | — |
+| in-domain news (589 sentences, the 2017 upstream gold; legacy, see below) | 8995 | 95.21% | ~1,630 |
+| out-of-domain, all registers (55 sentences, nom-vn CC0 = `nrl-ai/vn-diacritic-eval` `business_55`) | 777 | **96.01%** | ~1,650 |
 | cased eval, `case="correct"` | 603 | **90.55%** | — |
+
+The held-out test comes from documents that the tables never saw: every licensed
+source is split by document (2% test, 2% dev) before counting, and any sentence
+that also occurs in the train text is dropped (`scripts/split_docs.py`,
+`scripts/make_eval.py`, [CORPORA.md](CORPORA.md)). Brackets are 95% sentence-level
+bootstrap intervals. Tune on dev, report test:
+
+| Register (held-out test) | Tokens | Accuracy | Sentence accuracy |
+|---|---:|---:|---:|
+| encyclopedic (Wikipedia) | 19,644 | 94.12% [93.66, 94.56] | 48.4% |
+| official / legal | 24,757 | 97.49% [97.24, 97.73] | 62.0% |
+| conversational (subtitles) | 10,241 | 93.47% [92.85, 94.07] | 59.4% |
+
+The held-out dev and test golds are packaged as the **vndiacritics-holdout v1**
+dataset: recipe, pinned sources, a per-sentence provenance index and baselines in
+[dataset/README.md](dataset/README.md). The text is rebuilt locally, never committed.
+
+The external gold measures source shift, not only unseen documents: pinned public
+sentences from Tatoeba (OPUS v2023-04-12, CC BY 2.0 FR) and UD_Vietnamese-VTB
+(r2.19, CC BY-SA 4.0), filtered and decontaminated as above
+(`scripts/make_external_eval.py`). It is never used for tuning.
+
+| Register (external) | Tokens | Accuracy | Sentence accuracy |
+|---|---:|---:|---:|
+| conversational (Tatoeba) | 14,801 | 94.87% [94.40, 95.32] | 66.0% |
+| news / narrative prose (UD-VTB) | 26,868 | 90.45% [89.98, 90.94] | 29.9% |
+
+A new source costs about 3.5 points against held-out documents. The errors are the
+model's, not the gold's: fewer than 1.3% of the gold tokens at error positions are
+rare words (< 50 counts, the proxy for typos). Person names carry a large share (Tatoeba
+"Tom" -> "Tôm" is 7.8% of its errors; 14.5% of UD-VTB errors are mid-sentence
+capitalised tokens), and the rest are short-context function-word confusions
+(`tôi`/`tới`, `bạn`/`bàn`, `nhưng`/`những`) that a bigram cannot settle.
+
+The 2017 in-domain gold is inside the 2017 news tables (its own typos occur there
+exactly once), so it measures recall of seen text, not generalization: removing its
+counts costs 0.55 points. It stays as a comparability number only.
+[docs/reports/2026-12-19-data-and-test-review.md](docs/reports/2026-12-19-data-and-test-review.md).
 
 `bench/baseline.py` also prints a *clean* line: the in-domain gold with three typos
 fixed and seven broken lines dropped (`bench/data/in_domain_fixes.json`), both golds
 graded with `score(..., normalize=True)`, under which tone-placement style
 (`hoà`/`hòa`) and free spelling variants (`giầy`/`giày`, `hàng ngày`/`hằng ngày`) are
-not errors. Clean: in-domain 95.53%, out-of-domain 97.28%. The gates grade the raw
+not errors. Clean: in-domain 95.55%, out-of-domain 96.78%. The gates grade the raw
 gold strictly. Why: [docs/reports/2026-12-19-error-taxonomy.md](docs/reports/2026-12-19-error-taxonomy.md).
 
 History note: through v0.2.x the default corpus was the 2017 news tables alone
@@ -77,7 +117,7 @@ Per register (out-of-domain):
 | news | 206 | **99.03%** |
 | official documents | 178 | 95.51% |
 | contracts | 205 | **96.59%** |
-| conversational | 188 | **93.09%** |
+| conversational | 188 | **92.55%** |
 
 | Resource | Value |
 |---|---|
@@ -130,7 +170,11 @@ unigram prior's position, and stripping punctuation before lookup.
 
 ```bash
 ./scripts/fetch_corpus.sh
-.venv/bin/pytest -q                          # 106 tests
+.venv/bin/pytest -q                          # 120 tests
+.venv/bin/python bench/holdout_eval.py --split dev   # held-out dev, with 95% intervals
+.venv/bin/python bench/holdout_eval.py --split test  # once per release, never for tuning
+.venv/bin/python bench/holdout_eval.py --split external  # Tatoeba + UD-VTB, never for tuning
+.venv/bin/python scripts/export_dataset.py --split-dir .tmp/corpus_v2/split  # dataset JSONL, checked against dataset/index.jsonl
 .venv/bin/python bench/baseline.py           # accuracy + throughput, both golds
 .venv/bin/python bench/register_accuracy.py  # per-register breakdown
 .venv/bin/python bench/cased_eval.py         # case='correct' accuracy

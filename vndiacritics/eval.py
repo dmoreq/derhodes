@@ -7,11 +7,12 @@ reference project's published accuracy by about 4.8 points.
 
 from __future__ import annotations
 
+import random
 import re
 from dataclasses import dataclass
 from itertools import pairwise
 
-from vndiacritics.normalize import to_old_tone_style
+from vndiacritics.normalize import nfc, to_old_tone_style
 
 # Spellings that are both standard, so a mismatch between them is not a
 # restoration error. Pairs are keyed on the following word because the
@@ -93,3 +94,46 @@ def split_sentences(text: str) -> list[str]:
     norm = re.sub(r"[\t\"':\(\)]", " ", text)
     norm = re.sub(r"\s{2,}", " ", norm)
     return [s.strip() for s in re.split(r"[\.\!\n\;\?]", norm) if s.strip()]
+
+
+def read_gold(text: str) -> list[str]:
+    """Gold sentences of a gold file: drop `#` comment lines, split, NFC.
+
+    The project's gold files carry `#` headers and `# === register: X ===`
+    markers. Splitting the raw text graded them as sentences: 106 of the 883
+    "out-of-domain" tokens were the English license header.
+    """
+    body = "\n".join(ln for ln in text.split("\n") if not ln.lstrip().startswith("#"))
+    return [nfc(s) for s in split_sentences(body)]
+
+
+def read_registers(text: str) -> dict[str, list[str]]:
+    """Gold lines of a `# === register: X ===` file, per register, NFC, one per line."""
+    out: dict[str, list[str]] = {}
+    current = "none"
+    for line in text.split("\n"):
+        s = line.strip()
+        if s.startswith("# === register:"):
+            current = s.removeprefix("# === register:").strip(" =")
+        elif s and not s.startswith("#"):
+            out.setdefault(current, []).append(nfc(s))
+    return out
+
+
+def bootstrap_ci(
+    per_sentence: list[tuple[int, int]], reps: int = 2000, seed: int = 1
+) -> tuple[float, float]:
+    """95% interval of token accuracy, resampling SENTENCES (errors cluster by
+    sentence, so a token-level binomial interval is too narrow)."""
+    rng = random.Random(seed)  # nosec B311: seeded resampling for statistics, not security
+    n = len(per_sentence)
+    stats = []
+    for _ in range(reps):
+        c = t = 0
+        for _ in range(n):
+            a, b = per_sentence[rng.randrange(n)]
+            c += a
+            t += b
+        stats.append(c / t if t else 0.0)
+    stats.sort()
+    return stats[int(0.025 * reps)], stats[int(0.975 * reps) - 1]

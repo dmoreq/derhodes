@@ -12,7 +12,7 @@
 #   - OPUS OpenSubtitles v2024 en-vi (Vietnamese side), ODC-BY (conversational)
 #   - th1nhng0/vietnamese-legal-documents, CC BY 4.0 (official/legal, cased)
 #
-# Everything lands in .tmp/corpus_v2/ (gitignored, ~9 GB peak). Final tables
+# Everything lands in .tmp/corpus_v2/ (gitignored, ~14 GB peak). Final tables
 # land in vndiacritics/data/. Default profile "lite" discards singleton
 # bigrams and singleton cased-bigrams after merging (measured: no accuracy
 # cost on any gold corpus); --profile full keeps every row.
@@ -83,20 +83,32 @@ echo "== sha256 manifest =="
 shasum -a 256 "$WIKI_FILE" "$OPUS_FILE" "$LEGAL_FILE" | tee "$WORK/manifest.sha256"
 
 echo "== extracting (deterministic; sampling via --every) =="
-if [ ! -f "$WORK/wiki.txt" ]; then
-  "$PY" "$ROOT/scripts/extract_wiki_text.py" "$WIKI_FILE" "$WORK/wiki.txt" --every 2
+# wiki and legal extracts carry document markers (*.docs.txt) for the split
+# below. The OPUS moses zip has no film ids: subtitles split by line blocks.
+if [ ! -f "$WORK/wiki.docs.txt" ]; then
+  "$PY" "$ROOT/scripts/extract_wiki_text.py" "$WIKI_FILE" "$WORK/wiki.docs.txt" --every 2
 fi
 if [ ! -f "$WORK/subtitles.txt" ]; then
   "$PY" "$ROOT/scripts/extract_opus_vi.py" "$OPUS_FILE" "$WORK/subtitles.txt"
 fi
-if [ ! -f "$WORK/legal.txt" ]; then
-  uvx --with pyarrow python3 "$ROOT/scripts/extract_legal_text.py" "$LEGAL_FILE" "$WORK/legal.txt"
+if [ ! -f "$WORK/legal.docs.txt" ]; then
+  uvx --with pyarrow python3 "$ROOT/scripts/extract_legal_text.py" "$LEGAL_FILE" "$WORK/legal.docs.txt"
 fi
 
-echo "== building per-source tables =="
+echo "== document-level train/dev/test split (before any counting) =="
+# 2% of documents -> test, 2% -> dev, by a hash of the document id. The tables
+# are built from the train part only; the golds are sampled from dev/test.
+SPLIT="$WORK/split"
+if [ ! -f "$SPLIT/legal.train.txt" ]; then
+  "$PY" "$ROOT/scripts/split_docs.py" "$WORK/wiki.docs.txt" --source wiki --outdir "$SPLIT"
+  "$PY" "$ROOT/scripts/split_docs.py" "$WORK/subtitles.txt" --source subtitles --block-lines 500 --outdir "$SPLIT"
+  "$PY" "$ROOT/scripts/split_docs.py" "$WORK/legal.docs.txt" --source legal --outdir "$SPLIT"
+fi
+
+echo "== building per-source tables (train split only) =="
 for SRC in wiki subtitles legal; do
-  if [ ! -f "$WORK/build-$SRC/uni.tsv" ]; then
-    "$PY" "$ROOT/scripts/build_corpus.py" "$WORK/$SRC.txt" --outdir "$WORK/build-$SRC"
+  if [ ! -f "$WORK/build-$SRC.train/uni.tsv" ]; then
+    "$PY" "$ROOT/scripts/build_corpus.py" "$SPLIT/$SRC.train.txt" --outdir "$WORK/build-$SRC.train"
   fi
 done
 
@@ -116,7 +128,7 @@ if [ ! -f "$OUT/names_persons.txt" ]; then
 fi
 
 echo "== merging (news tables carry the news-register mass) =="
-MERGE_ARGS=(--inputs "$V1_OUT" "$WORK/build-wiki" "$WORK/build-subtitles" "$WORK/build-legal" --outdir "$OUT")
+MERGE_ARGS=(--inputs "$V1_OUT" "$WORK/build-wiki.train" "$WORK/build-subtitles.train" "$WORK/build-legal.train" --outdir "$OUT")
 if [ "$PROFILE" = "lite" ]; then
   MERGE_ARGS+=(--min-count bi.tsv=2 --min-count case_bi.tsv=2)
 fi
@@ -149,7 +161,16 @@ PYEOF
 else
   echo "marisa-trie not installed yet; leaving bi.tsv plain (Model.load will build the trie)"
 fi
-# Eval gold (unlicensed upstream test set): fetched, never committed.
+# Eval gold (unlicensed upstream test set): fetched, never committed. It is
+# inside the 2017 tables (docs/reports/2026-12-19-data-and-test-review.md):
+# a legacy comparability number, not a held-out estimate.
 cp "$WORK/in_domain.txt" "$OUT/in_domain.txt"
+
+echo "== held-out golds (dev for tuning, test for reporting) =="
+"$PY" "$ROOT/scripts/make_eval.py" --split-dir "$SPLIT" --outdir "$OUT"
+
+echo "== external gold (Tatoeba, UD-VTB: sources the tables never used) =="
+"$PY" "$ROOT/scripts/make_external_eval.py" --split-dir "$SPLIT" \
+  --fetch-dir "$WORK/external" --outdir "$OUT"
 
 echo "corpus ready at $OUT (profile: $PROFILE)"

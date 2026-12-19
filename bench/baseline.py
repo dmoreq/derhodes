@@ -19,16 +19,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from vndiacritics.eval import score, split_sentences
+from vndiacritics.eval import read_gold, score
 from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent_keep_case
+from vndiacritics.normalize import strip_accent_keep_case
 
 OUT = ROOT / "bench/data/diacritic_eval_v0.txt"
 FIXES = ROOT / "bench/data/in_domain_fixes.json"
 
 
 def gold(path: Path) -> list[str]:
-    return [nfc(s) for s in split_sentences(path.read_text(encoding="utf-8"))]
+    return read_gold(path.read_text(encoding="utf-8"))
 
 
 def clean_in_domain(sents: list[str]) -> list[str]:

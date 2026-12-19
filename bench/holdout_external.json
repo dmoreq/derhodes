@@ -1,0 +1,41 @@
+{
+  "conversational (Tatoeba)": {
+    "sentences": 1500,
+    "tokens": 14801,
+    "errors": 760,
+    "accuracy": 0.9487,
+    "ci95": [
+      0.944,
+      0.9532
+    ],
+    "normalized": 0.9488,
+    "sentence_accuracy": 0.66,
+    "skipped": 0
+  },
+  "news (UD-VTB)": {
+    "sentences": 1500,
+    "tokens": 26868,
+    "errors": 2566,
+    "accuracy": 0.9045,
+    "ci95": [
+      0.8998,
+      0.9094
+    ],
+    "normalized": 0.9047,
+    "sentence_accuracy": 0.2993,
+    "skipped": 0
+  },
+  "_overall": {
+    "sentences": 3000,
+    "tokens": 41669,
+    "errors": 3326,
+    "accuracy": 0.9202,
+    "ci95": [
+      0.9165,
+      0.9237
+    ],
+    "normalized": 0.9204,
+    "sentence_accuracy": 0.4797,
+    "skipped": 0
+  }
+}

@@ -13,8 +13,8 @@
   },
   "everyday / conversational": {
     "sentences": 15,
-    "accuracy": 0.9309,
-    "correct": 175,
+    "accuracy": 0.9255,
+    "correct": 174,
     "total": 188
   },
   "news / long-form": {
@@ -25,8 +25,8 @@
   },
   "_overall": {
     "sentences": 55,
-    "accuracy": 0.9614,
-    "correct": 747,
+    "accuracy": 0.9601,
+    "correct": 746,
     "total": 777,
     "skipped": 0
   }

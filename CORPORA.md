@@ -32,6 +32,62 @@ role; the tables survive only as the mixture component above. See
   VOZ-HSD / ViHSD / ViCTSD / UIT-VSFC / ViLexNorm (research-only or NC),
   OSCAR (gated). None may be added without a license check.
 
+## Train / dev / test split
+
+Since 2026-12-19 every licensed source is split by DOCUMENT before counting
+(`scripts/split_docs.py`): bucket = blake2b(`source:doc_id`) mod 100; 0-1 test,
+2-3 dev, the rest train. The tables are built from the train part only.
+
+| Source | Document id | Train docs | Dev docs | Test docs |
+|---|---|---:|---:|---:|
+| Wikipedia | page title (marker line from `extract_wiki_text.py`) | 626,499 | 13,105 | 13,026 |
+| Legal | parquet `id` (marker line from `extract_legal_text.py`) | 164,046 | 3,342 | 3,436 |
+| OpenSubtitles | none in the moses zip: blocks of 500 consecutive lines | 57,424 | 1,197 | 1,198 |
+| 2017 news tables | none (no raw text) | all | - | - |
+
+`scripts/make_eval.py` samples the golds `eval_dev.txt` and `eval_test.txt`
+(1,000 sentences per register) from the held-out documents: at most 2 per
+document, strict cleanliness filter, one sentence per template, and every
+sentence that also occurs in the train text is dropped. Counts and SHA-256 are in
+`vndiacritics/data/eval_manifest.json`. The golds hold source text, so they are
+never committed. Tune on dev; report test. A rebuild from the pinned sources
+must reproduce these SHA-256 values:
+
+| File | Sentences | Tokens | SHA-256 |
+|---|---:|---:|---|
+| `eval_dev.txt` | 3,000 | 55,395 | `587adeb4eee5a8ed34fbbcbbf2ffe130b5ebe371e8564653e8efb4b0115b2cde` |
+| `eval_test.txt` | 3,000 | 54,642 | `71b36195c2b59e835129ad0d5cbeddf28fabf61343d32b3114bf4e1f51194b7b` |
+
+The two golds form the **vndiacritics-holdout v1** dataset; its card, provenance
+index (`dataset/index.jsonl`: document id and sentence hash, no text) and
+export script are described in [dataset/README.md](dataset/README.md).
+
+Sentences dropped because they also occur in the train text: wiki 3.3% / 1.8%,
+legal 28.0% / 27.7% (statute boilerplate), subtitles 4.9% / 6.1% (test / dev).
+
+Known limits: subtitle blocks can cut a film in two, so names of one film can sit
+on both sides; the 2017 news tables cannot be split, so the legacy in-domain gold
+stays contaminated (docs/reports/2026-12-19-data-and-test-review.md).
+
+## External gold
+
+`scripts/make_external_eval.py` (run by `fetch_corpus.sh`) builds
+`eval_external.txt` from two sources the tables never used. Files are pinned by
+URL and SHA-256 in the script; the gold is never committed.
+
+| Source | Version | License | Register | Raw | Eligible, unique | Dropped (in train) | Written |
+|---|---|---|---|---:|---:|---:|---:|
+| Tatoeba, Vietnamese side | OPUS `v2023-04-12/mono/vi.txt.gz` | CC BY 2.0 FR | conversational | 24,445 | 19,279 | 664 (3.4%) | 1,500 |
+| UD_Vietnamese-VTB, `# text` lines detokenised | tag `r2.19` (`4216d3ae`) | CC BY-SA 4.0 | news / narrative | 3,323 | 2,183 | 2 | 1,500 |
+
+| File | Sentences | Tokens | SHA-256 |
+|---|---:|---:|---|
+| `eval_external.txt` | 3,000 | 41,669 | `02436df31d590c9a304ffe9bf977d65453a17790a4c43e5996eec377a6a29ea1` |
+
+Known limits: the gold is not hand-checked. Tatoeba holds volunteer typos that are
+real words (`đả` for `đã`); UD-VTB writes a few `đ` as `ð` (U+00F0). Both sources are
+small: UD-VTB has 2,183 clean sentences in all, so it cannot grow.
+
 ## Build profile
 
 Default profile **lite** discards singleton bigrams and singleton
@@ -42,6 +98,7 @@ cased-bigrams after merging (`--min-count bi.tsv=2 case_bi.tsv=2`): trie
 ## Determinism
 
 Wikipedia sampling takes articles by dump order (`--every 2`), so a rebuild
-of the same dump yields byte-identical text. Subtitle and legal extracts are
+of the same dump yields byte-identical text. The split depends only on the
+document id, so it is stable across rebuilds. Subtitle and legal extracts are
 unsampled (filters only). All extraction scripts are deterministic: same
 inputs, same output bytes.

@@ -21,3 +21,6 @@ vndiacritics/data/*.gz
 # Local agent configs
 .agents/
 .claude/
+
+# Exported dataset text (dataset/README.md): source text, never committed
+dataset/build/
