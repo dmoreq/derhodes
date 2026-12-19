@@ -67,25 +67,25 @@ def test_in_domain_split_pipeline(model):
     r = _grade_split(model, IN_DOMAIN)
     assert r.skipped == 0
     assert r.total == 8995
-    assert r.accuracy >= 0.9485  # measured 94.96% on the shipped mixture
+    assert r.accuracy >= 0.9510  # measured 95.20% on the shipped mixture
 
 
 def test_in_domain_reference_pipeline(model):
-    """Line-split: 95.00% on the shipped mixture."""
+    """Line-split: 95.23% on the shipped mixture."""
     r = _grade_lines(model, IN_DOMAIN)
     assert r.skipped == 0
     assert r.total == 9085
-    assert r.accuracy >= 0.9490  # measured 95.00%
+    assert r.accuracy >= 0.9510  # measured 95.23%
 
 
 def test_out_of_domain_split_pipeline(model):
     r = _grade_split(model, OUT_DOMAIN)
     assert r.skipped == 0
-    assert r.accuracy >= 0.9625  # measured 96.38%
+    assert r.accuracy >= 0.9650  # measured 96.60%
 
 
 def test_out_of_domain_reference_pipeline(model):
-    """Line-split keeps punctuation attached, which is the harsher case: 95.88%."""
+    """Line-split keeps punctuation attached, which is the harsher case: 96.14%."""
     r = _grade_lines(model, OUT_DOMAIN)
     assert r.skipped == 0
-    assert r.accuracy >= 0.9575  # measured 95.88%
+    assert r.accuracy >= 0.9600  # measured 96.14%

@@ -1,8 +1,8 @@
 {
   "contracts / business": {
     "sentences": 15,
-    "accuracy": 0.961,
-    "correct": 197,
+    "accuracy": 0.9659,
+    "correct": 198,
     "total": 205
   },
   "official documents / c\u00f4ng v\u0103n": {
@@ -13,8 +13,8 @@
   },
   "everyday / conversational": {
     "sentences": 15,
-    "accuracy": 0.9255,
-    "correct": 174,
+    "accuracy": 0.9309,
+    "correct": 175,
     "total": 188
   },
   "news / long-form": {
@@ -25,8 +25,8 @@
   },
   "_overall": {
     "sentences": 55,
-    "accuracy": 0.9588,
-    "correct": 745,
+    "accuracy": 0.9614,
+    "correct": 747,
     "total": 777,
     "skipped": 0
   }

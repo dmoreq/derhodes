@@ -7,7 +7,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 Turns Vietnamese typed without accents back into proper Vietnamese: `toi yeu viet nam` -> `tôi yêu việt nam`.
-Pure Python, CPU only, ~96% token accuracy, ~2.2k sentences/s. Optionally restores letter case too (truecasing).
+Pure Python, CPU only, ~96-97% token accuracy, ~1.6-2.2k sentences/s. Optionally restores letter case too (truecasing).
 
 ```bash
 pip install vndiacritics
@@ -51,9 +51,16 @@ Apple M3, Python 3.13, single process, no GPU.
 
 | Dataset | Tokens | Accuracy | Sentences/s |
 |---|---:|---:|---:|
-| in-domain news (589 sentences, the 2017 upstream gold) | 8995 | 94.96% | ~1,650 |
-| out-of-domain, all registers (55 sentences) | 883 | **96.38%** | ~2,195 |
-| cased eval, `case="correct"` | 603 | **90.38%** | — |
+| in-domain news (589 sentences, the 2017 upstream gold) | 8995 | 95.20% | ~1,550 |
+| out-of-domain, all registers (55 sentences) | 883 | **96.60%** | ~2,100 |
+| cased eval, `case="correct"` | 603 | **90.55%** | — |
+
+`bench/baseline.py` also prints a *clean* line: the in-domain gold with three typos
+fixed and seven broken lines dropped (`bench/data/in_domain_fixes.json`), both golds
+graded with `score(..., normalize=True)`, under which tone-placement style
+(`hoà`/`hòa`) and free spelling variants (`giầy`/`giày`, `hàng ngày`/`hằng ngày`) are
+not errors. Clean: in-domain 95.53%, out-of-domain 97.28%. The gates grade the raw
+gold strictly. Why: [docs/reports/2026-12-19-error-taxonomy.md](docs/reports/2026-12-19-error-taxonomy.md).
 
 History note: through v0.2.x the default corpus was the 2017 news tables alone
 (in-domain 96.05%, conversational 89.89%). Since v0.3.0 the one shipped corpus is the
@@ -69,8 +76,8 @@ Per register (out-of-domain):
 |---|---:|---:|
 | news | 206 | **99.03%** |
 | official documents | 178 | 95.51% |
-| contracts | 205 | **96.10%** |
-| conversational | 188 | **92.55%** |
+| contracts | 205 | **96.59%** |
+| conversational | 188 | **93.09%** |
 
 | Resource | Value |
 |---|---|
@@ -94,8 +101,10 @@ round-trips without being normalised.
    ceiling of the whole approach.
 2. **Bigram Viterbi.** Pick the highest-scoring path through the candidate lattice using
    interpolated bigram counts with an UNK penalty (`vndiacritics/restore.py`).
-3. **Beam width 8.** Candidates are pruned by unigram count before the DP. Measured: 0.30
-   accuracy points for 2.4x throughput.
+3. **Beam width 10.** Candidates are pruned by unigram count before the DP. Re-measured on
+   the shipped corpus: K=8 cut the gold form for 28 of 485 errors; K=10 gains +0.24
+   in-domain and +0.22 out-of-domain points for ~17% throughput. Wider beams lose
+   out-of-domain accuracy.
 4. **Rare-pair skip.** A pair where either word's unigram count is below `1e-4 * |V|` scores
    UNK without consulting the table. Avoids ~33% of bigram lookups; measured cost 0.01
    accuracy points. Set `Restorer(..., bigram_skip_below=0)` to disable.
@@ -105,6 +114,10 @@ round-trips without being normalised.
 6. **Truecaser (optional).** `case="correct"` runs a statistical case decider
    (`vndiacritics/truecase.py`) over the restored words: per-type case frequencies,
    ratio-based sentence-initial rule, capitalized-bigram continuations, gazetteers.
+7. **One tone-placement style.** `scripts/merge_corpus.py` rewrites every key to old-style
+   placement (`hoà` -> `hòa`, `thuỷ` -> `thủy`, `vndiacritics.normalize.to_old_tone_style`)
+   before summing, so the two conventions count as one word and the output never mixes
+   them. Measured: no token change on either gold, cased eval +0.17.
 
 Known limitation: `so` is not disambiguated to `số` when followed by a number
 (`so 12` → `so 12`), because `đồng so` is 10x more frequent in the corpus than `đồng số`.
@@ -117,7 +130,7 @@ unigram prior's position, and stripping punctuation before lookup.
 
 ```bash
 ./scripts/fetch_corpus.sh
-.venv/bin/pytest -q                          # 99 tests
+.venv/bin/pytest -q                          # 106 tests
 .venv/bin/python bench/baseline.py           # accuracy + throughput, both golds
 .venv/bin/python bench/register_accuracy.py  # per-register breakdown
 .venv/bin/python bench/cased_eval.py         # case='correct' accuracy

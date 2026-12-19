@@ -42,7 +42,7 @@ class Restorer:
         bigram: Counter,
         bigram_size: int | None = None,
         bigram_total: int | None = None,
-        max_candidates: int | None = 8,
+        max_candidates: int | None = 10,
         bigram_skip_below: int | None = None,
         bigram_conf_k: int | None = None,
         truecaser_factory: Callable[[], Truecaser] | None = None,
@@ -50,8 +50,12 @@ class Restorer:
         self._uni = unigram
         self._idx = index
         self._bi = bigram
-        # Beam width. Measured on the reference corpus: K=8 costs 0.30 accuracy
-        # points in-domain and gains 2.4x throughput; K=5 loses 1.6 points.
+        # Beam width. Re-measured on the register-balanced corpus (2026-12-19):
+        # K=8 dropped the gold form for 28 of 485 errors (e.g. "dở dang" ->
+        # "do đảng": "dở" is the 9th most frequent form of "do"). K=10 recovers
+        # +21 in-domain / +2 out-of-domain tokens for ~17% throughput; K=16 and
+        # unbounded gain at most 9 more in-domain tokens and LOSE out-of-domain
+        # ones, at 35-40% throughput. On the 2017 corpus K=8 was the knee.
         if max_candidates is not None and max_candidates <= 0:
             raise ValueError("max_candidates must be positive")
         self._max_candidates = max_candidates

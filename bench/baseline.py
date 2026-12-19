@@ -24,10 +24,25 @@ from vndiacritics.model import Model
 from vndiacritics.normalize import nfc, strip_accent_keep_case
 
 OUT = ROOT / "bench/data/diacritic_eval_v0.txt"
+FIXES = ROOT / "bench/data/in_domain_fixes.json"
 
 
 def gold(path: Path) -> list[str]:
     return [nfc(s) for s in split_sentences(path.read_text(encoding="utf-8"))]
+
+
+def clean_in_domain(sents: list[str]) -> list[str]:
+    """Apply bench/data/in_domain_fixes.json: correct gold typos, drop broken lines."""
+    fixes = json.loads(FIXES.read_text(encoding="utf-8"))
+    out = list(sents)
+    for c in fixes["corrections"]:
+        toks = out[c["sentence"]].split()
+        if toks[c["token"]] != c["gold"]:
+            raise ValueError(f"gold changed: expected {c['gold']!r}, found {toks[c['token']]!r}")
+        toks[c["token"]] = c["fixed"]
+        out[c["sentence"]] = " ".join(toks)
+    drop = {int(k) for k in fixes["exclude"]}
+    return [s for i, s in enumerate(out) if i not in drop]
 
 
 def timed(model, sents, reps=5):
@@ -60,12 +75,19 @@ def main() -> int:
     po = [model.restore(s) for s in so]
     ai = score(gi, pi).accuracy
     ao = score(go, po).accuracy
+    # Clean = fixed gold, broken lines dropped, graded with normalize=True (tone
+    # style and free variants are not errors). Reported next to strict, never
+    # instead of it: the gate stays on the raw gold.
+    ci = clean_in_domain(gi)
+    aci = score(ci, [model.restore(strip_accent_keep_case(s)) for s in ci], normalize=True).accuracy
+    aco = score(go, po, normalize=True).accuracy
 
     out = {
         "data": str(args.data),
         "gold": str(args.gold),
         "in_domain": {"accuracy": round(ai, 4), "sent_per_s": round(ri)},
         "out_domain": {"accuracy": round(ao, 4), "sent_per_s": round(ro)},
+        "clean": {"in_domain": round(aci, 4), "out_domain": round(aco, 4)},
         "in_domain_runs": [round(r) for r in runs_i],
         "out_domain_runs": [round(r) for r in runs_o],
         "in_domain_range": [round(min(runs_i)), round(max(runs_i))],
@@ -81,7 +103,8 @@ def main() -> int:
         f"(range {min(runs_i):.0f}-{max(runs_i):.0f})"
     )
     print(f"[{label}] out-domain {ao * 100:.2f}%  {ro:.0f} sent/s")
-    print(f"GATE in-domain >=94.85%: {'PASS' if ai >= 0.9485 else 'FAIL'} ({ai * 100:.2f}%)")
+    print(f"[{label}] clean (fixed gold, normalized): in {aci * 100:.2f}%  out {aco * 100:.2f}%")
+    print(f"GATE in-domain >=95.10%: {'PASS' if ai >= 0.9510 else 'FAIL'} ({ai * 100:.2f}%)")
     return 0
 
 
