@@ -251,6 +251,256 @@ tokens); the 2017 in-domain gold has no license and sits inside the 2017 tables.
 rebuild against the committed index. Reference baselines on test: identity 17.31%,
 most frequent unigram form 74.78%, vndiacritics 95.52%.
 
+### 4.3 Duplicates removed, public grid (2026-12-19)
+
+| Removed | Why | Replaced by |
+|---|---|---|
+| `bench/data/diacritic_eval_v0.txt` (55 sentences) | 53/55 exact, 55/55 near copies of `nrl-ai/vn-diacritic-eval` `business_55` | `eval_nrl.txt`: all 4 nrl-ai splits, pinned @ `dded1e09`, unfiltered |
+| 2017 in-domain gold (`in_domain.txt`) and `bench/data/in_domain_fixes.json` | inside the 2017 tables (F1); no upstream license | held-out dev (tuning, `baseline.py`, `ab_confidence.py`, `error_taxonomy.py`) |
+| 3 near duplicates in dev/test | ≥ 50% of their 6-grams in Tatoeba or Owennn | next hash-ordered candidates; dataset v1.1 |
+| `bench/register_accuracy.py`, `bench/register_results.json` | per-register v0 report | `bench/holdout_eval.py` (any split) |
+
+New numbers: dev 95.56% [95.32, 95.80], test 95.53% [95.28, 95.77], nrl-ai grid
+91.78% [91.27, 92.29]. Gates: nrl-ai ≥ 91.27% (both tokenisations), dev ≥ 95.32%,
+external ≥ 91.65% (re-pinned in 4.4).
+
+On the nrl-ai grid, the bigram model is level with 200-220 M-parameter ViT5 models.
+The ViT5 numbers come from the model card, with punctuation-normalized grading:
+
+| Split | vndiacritics | `nrl-ai/vn-diacritic-vit5-base` | `Toshiiiii1/..._5th` |
+|---|---:|---:|---:|
+| formal_72 | 97.86 | 99.52 | 98.14 |
+| business_55 | 96.01 | 96.14 | 97.81 |
+| conversational_300 | 93.89 | 94.16 | 93.94 |
+| literary_800 | **90.20** | 89.97 | 89.40 |
+
+### 4.4 Pruned trigram decoder (2026-12-19)
+
+The error analysis put about half of the external errors at gold bigrams that are
+seen but outvoted. A trigram oracle (gold context assumed) favoured the gold form
+in 44-48% of the errors on external and nrl-ai.
+
+- **Table.** `scripts/build_trigrams.py` counts trigrams and their context counts
+  on the train split of wiki, legal and subtitles (4.5 GB, about 15 minutes). The
+  2017 tables have no raw text. After the merge, rows below count 2 are dropped:
+  20.9 M trigrams and 4.0 M contexts in a 115 MB trie.
+- **Decoder.** `Restorer._viterbi2` runs a second-order Viterbi over (previous,
+  current) states, keeping the best 20 per column. It scores
+  `p = (n3 + K*p2)/(n_ctx + K)`.
+- **Fallback.** A context the table lacks scores the plain bigram. So does a pair
+  whose bigram is unseen. Blending such a pair (a number, a foreign word) only
+  shrinks it by the context's mass, so a frequent context lost to a rare one in
+  front of every number: `tang 12.5% trong nam 2025` became `trồng nấm`, which
+  `tests/test_documented_weaknesses.py` caught.
+- **Tuning protocol.** Settings were chosen on external minus the 24 sentences it
+  shares with nrl-ai. nrl-ai, dev and test were graded only with the chosen
+  setting. Correction (4.7): the true overlap is 393 sentences.
+
+The sweep ran before the unseen-pair fallback. The last row is the shipped decoder.
+
+| Setting (external-tune) | Accuracy |
+|---|---:|
+| bigram (before) | 92.00% |
+| K=100 | 92.95% |
+| K=300 | 93.37% |
+| K=1000, 20 states, min-count 2 | 93.56% |
+| K=3000 | 93.52% |
+| K=10000 | 93.32% |
+| K=1000, 10 states / 40 states | 93.47% / 93.56% |
+| K=1000, min-count 5 (46 MB trie) | 93.25% |
+| **K=1000, 20 states, min-count 2, unseen-pair fallback** | **93.60%** (K=300: 93.46, K=3000: 93.55) |
+
+| Gold | Bigram | Trigram | Delta |
+|---|---:|---:|---:|
+| dev | 95.56% [95.32, 95.80] | 97.08% [96.87, 97.27] | +1.52 |
+| test | 95.53% [95.28, 95.77] | 97.10% [96.89, 97.29] | +1.57 |
+| external | 92.02% [91.65, 92.37] | 93.61% [93.29, 93.95] | +1.59 |
+| nrl-ai | 91.78% [91.27, 92.29] | 93.00% [92.51, 93.46] | +1.22 |
+
+| nrl-ai split | Bigram | Trigram | `nrl-ai/vn-diacritic-vit5-base` (card) |
+|---|---:|---:|---:|
+| formal_72 | 97.86 | 98.91 | 99.52 |
+| business_55 | 96.01 | 97.81 | 96.14 |
+| conversational_300 | 93.89 | 95.82 | 94.16 |
+| literary_800 | 90.20 | 91.26 | 89.97 |
+
+The cost is speed. Dev throughput drops from 1,280 to about 500 sentences/s. p50
+latency rises from 0.6-0.8 ms to 1.3-1.7 ms, and resident memory grows by about
+0.17 GB.
+
+The gates were re-pinned at the new lower bounds: dev >= 96.87%, external >= 93.29%,
+nrl-ai >= 92.51%.
+
+Still open:
+
+- UD-VTB and literary gain least (+1.1 to +1.3): 28-29% of their errors have no
+  trigram evidence at all.
+- Story-character names ("ông Chương") remain the largest single error class there.
+
+### 4.5 Restart prior and case evidence
+
+Two cheap fixes, found by grading the trigram decoder's remaining errors.
+
+| Fix | Mechanism |
+|---|---|
+| Restart prior | After an unknown token (number, foreign word, punctuation-only token) every candidate scored the same UNK, so a rare bigram decided alone: `Điều 7 cùa Quy định` (23 / 2,889 beats 37,699 / 13.6 M). Now the word scores UNK plus its unigram log-probability. Pre-existing; the bigram decoder had it too. |
+| Case evidence | For a title-case token inside a sentence, each candidate form f earns `log((title_mid(f)+1)/(lower(f)+title_mid(f)+2)) + log(cased_bigram(prev, Title(f))+1)`, from `case.tsv` and `case_bi.tsv` (32 MB `case.trie`). Trigram decoder, column 2 on. |
+
+| Setting | ext-tune | nrl-ai | dev |
+|---|---:|---:|---:|
+| trigram (4.4) | 93.60 | 93.00 | 97.08 |
+| + punctuation bridge | — | 93.46 | — |
+| + punctuation bridge + restart prior | — | 93.51 | — |
+| + restart prior | 93.72 | 93.65 | 97.26 |
+| + restart prior + case emission (w=1) | 93.96 | 93.67 | 97.36 |
+| + restart prior + case bigram (wb=1) | 93.85 | 93.64 | 97.39 |
+| **+ restart prior + both (w=1, wb=1)** | **94.02** | **93.67** | **97.41** |
+| same, case evidence also on column 1 | 94.04 | — | 97.40 |
+
+The case weights were chosen on ext-tune. The restart prior was chosen over the
+punctuation bridge on nrl-ai, so nrl-ai is no longer fully untouched for this step.
+Column 1 changed +9 / -4 errors (noise) and is not used. A variant that also used
+evidence from lowercase tokens cost 0.5 on dev and is not used.
+
+| Gold | Before (4.4) | After | Delta |
+|---|---:|---:|---:|
+| dev | 97.08% [96.87, 97.27] | 97.41% [97.23, 97.58] | +0.33 |
+| test | 97.10% [96.89, 97.29] | 97.32% [97.12, 97.50] | +0.22 |
+| external | 93.61% [93.29, 93.95] | 94.03% [93.71, 94.34] | +0.42 |
+| nrl-ai | 93.00% [92.51, 93.46] | 93.67% [93.20, 94.11] | +0.67 |
+| cased eval, `case="correct"` | 90.55% | 90.71% | +0.16 |
+
+nrl-ai splits: formal 98.91 (=), business 97.68 (-0.13, 1 token), conversational
+95.89 (+0.07), literary 92.20 (+0.94). Throughput is unchanged (506 sentences/s on
+dev); resident memory is about 1.14 GB. Gates re-pinned: dev >= 97.23%, external
+>= 93.71%, nrl-ai >= 93.20%.
+
+Where the remaining errors sit (exact 3-gram and 4-gram counts over the 4.5 GB
+train text, before these two fixes):
+
+| Bucket | ext-tune | nrl-ai | Lever |
+|---|---:|---:|---|
+| Table trigram already favours gold | 26.5% | 32.0% | Feature weights / combination |
+| Exact trigram favours gold, table lost it (lossy count) | 4.4% | 4.9% | Exact counting |
+| Only a 4-gram favours gold | 5.9% | 3.7% | 4-gram table |
+| N-grams favour the error | 28.9% | 25.4% | Semantics, longer context |
+| No n-gram evidence | 34.2% | 34.0% | More data, a model that generalises |
+
+### 4.6 Search errors and global weights
+
+Each wrong sentence was re-scored with the decoder's own score function (trigram,
+restart prior, case evidence): the gold path against the chosen path.
+
+| Gold | Wrong tokens | Model error (gold scores lower) | Gold outside top-10 candidates | Search error (state beam 20) |
+|---|---:|---:|---:|---:|
+| ext-tune | 2,479 | 90.1% | 9.8% | 0 |
+| nrl-ai | 1,233 | 93.0% | 7.0% | 0 |
+| dev | 1,366 | 83.2% | 16.7% | 0 |
+
+The state beam loses nothing. A wider candidate beam would recover 1.2-2.3% of the
+wrong tokens. Model-error margins are large: median 2.8-3.4 nats, and only 17-26%
+of wrong sentences sit within 1 nat. Global weights can therefore flip only a small
+share.
+
+Sweep on ext-tune (`unk` scales the UNK penalty, `lt` weights the trigram against
+the bigram score, `lu` adds a unigram emission):
+
+| Setting | ext-tune |
+|---|---:|
+| base (4.5) | 94.02 |
+| lu = 0.1 / 0.3 / -0.1 | 94.00 / 93.93 / 93.90 |
+| conf_k = 300 / 3000 | 94.00 / 94.00 |
+| unk = 0.5 / 0.6 / 0.7 / 0.8 / 1.2 | 93.45 / 94.12 / 94.23 / 94.13 / 93.99 |
+| lt = 0.6 / 0.7 / 0.8 / 0.9 / 1.2 | 94.04 / 94.08 / 94.09 / 94.05 / 93.83 |
+| **unk = 0.7, lt = 0.8** | **94.28** |
+| same, + conf_k 300 / 3000, trigram_k 300 / 3000 | 94.26 / 94.26 / 94.26 / 94.17 |
+| same, + case weights x1.5 / x0.7 | 94.27-94.28 / 94.25 |
+
+The gain plateaus at unk = 0.7, lt = 0.8. Below 0.6 the UNK penalty collapses
+(0.5: -0.57).
+
+| Gold | Before (4.5) | After | Delta |
+|---|---:|---:|---:|
+| dev | 97.41% [97.23, 97.58] | 97.48% [97.31, 97.65] | +0.07 |
+| test | 97.32% [97.12, 97.50] | 97.39% [97.20, 97.57] | +0.07 |
+| external | 94.03% [93.71, 94.34] | 94.30% [93.99, 94.60] | +0.27 |
+| nrl-ai | 93.67% [93.20, 94.11] | 93.85% [93.39, 94.28] | +0.18 |
+| cased eval, `case="correct"` | 90.71% | 91.04% | +0.33 |
+
+nrl-ai and dev were graded only; the weights were chosen on ext-tune. An interleaved
+A/B in one process shows equal throughput (427 sentences/s each on a loaded
+machine). Gates re-pinned: dev >= 97.31%, external >= 93.99%, nrl-ai >= 93.39%.
+Further gains need lexicalised features (structured perceptron), a learned
+model, or new narrative text (section 4.5 buckets).
+
+### 4.7 Correction: external and nrl-ai overlap
+
+The tuning set "external minus nrl-ai" removed only exact matches, 24 Tatoeba
+sentences. nrl-ai `literary_800` is the UD-VTB test split in tokenised form
+("Hà Nội , ..."), while external detokenises UD-VTB ("Hà Nội, ..."). Compared
+without spaces and punctuation, 369 of external's 1,500 UD-VTB sentences are also in
+`literary_800`: 393 shared sentences in total. Every setting in 4.4-4.6 was therefore
+chosen on a set that held 393 nrl-ai sentences.
+
+Re-checked on external minus all 393 (clean ext-tune, 2,607 sentences):
+
+| Setting | Clean ext-tune |
+|---|---:|
+| trigram_k 300 / 1000 / 3000 (unk 1.0, w 1.0) | 94.30 / **94.50** / 94.45 |
+| case evidence off / on (unk 1.0, w 1.0) | 94.17 / **94.50** |
+| unk_scale 1.0 / 0.84 / 0.77 / 0.7 / 0.63 / 0.56 / 0.42 (w 0.8 where shown) | 94.50 / 94.66 / 94.71 / **94.74** / 94.74 / 94.53 (w 1.0) / 92.19 (w 1.0) |
+| trigram_weight 0.7 / 0.8 / 0.9 / 1.0 (unk 0.7) | **94.74** / **94.74** / 94.70 / 94.68 |
+
+Every shipped choice is still the best or tied on the clean set, so the overlap did
+not drive them. nrl-ai numbers are reported as before, but external and nrl-ai are
+not independent: a UD-VTB gain shows in both.
+
+### 4.8 Goal check: >= 97% on every gold
+
+Target: every gold at >= 97% token accuracy. dev (97.55) and test (97.44) meet it.
+external and nrl-ai do not, and both reduce to one target, UD-VTB at about 96.9%:
+
+| Gold | Now | Errors now | Errors allowed at 97% | Needed reduction |
+|---|---:|---:|---:|---:|
+| external UD-VTB (26,868 tokens) | 92.82% | 1,930 | about 830 | 57% |
+| nrl-ai literary_800 = UD-VTB test (13,857) | 92.65% | 1,018 | about 430 | 58% |
+
+Levers measured on clean ext-tune in this step:
+
+| Lever | Clean ext-tune | Note |
+|---|---:|---|
+| shipped before this step | 94.74 | |
+| attested-trigram bonus 0.5 (shipped) | 94.83 | 0.3-2.0 within 0.02 |
+| candidate beam K=12 / 15 | 94.83 / 94.85 | K=15 costs 23% throughput (438 -> 336 sentences/s); not shipped |
+| bonus 0.5 + K=15 / K=20 | 94.93 / 94.92 | |
+| document-level majority-vote name cache | worse | +22 (UD-VTB) / +28 (literary) errors |
+
+Error audit on literary (1,045 errors before the bonus):
+
+- **Gold noise is low.** 8 gold forms have a corpus count below 50. No error differs from gold only by `i`/`y` or tone placement.
+- **Names are a large share.** A random sample of 70 errors has about 28% story-character names (`Thọ`->`Thợ`, `Thu`->`Thủ`, `Hùng`->`Hưng`). The rest are content words that need wider context (`san [sát->sắt]`, `cay [đắng->đang]`).
+- **The n-gram ceiling depends on how strictly it is counted.**
+  - Loose: if any 2/3/4-gram window that favours gold counts as fixable, the ceiling is about 97.9%.
+  - Strict: n-grams favour the error in every order for 32-34% of errors. Counting only trigram and 4-gram evidence leaves about 95.0-95.7% on literary.
+
+Two independent reviews, one statistical-LM and one neural/benchmark, agree that
+>= 97% on external and nrl-ai is **not reachable under the current constraints**: an
+n-gram family over the current licensed text, a pure-Python runtime, and no
+contamination of the eval data.
+
+| Condition | Reviewer verdict | Expected UD-VTB |
+|---|---|---|
+| Current constraints, trained discriminative reranker | not reachable | 93.2-94.3 |
+| Neural model (char or syllable Transformer, ONNX) on the same text | uncertain, leaning no | 94.9-96.4 |
+| Plus licensed news text matching UD-VTB (VLSP treebank, news genre per UD metadata) | uncertain, plausible | 95.5-97.5 |
+
+The published literary_800 scores (ViT5-base 89.97, 200 M model 89.40) are below
+this system, so they are not a ceiling. Each relaxation needs a decision by the
+owner:
+
+- A new runtime dependency (`onnxruntime`), GPU training (1-3 A100-days), and 3-20x the current latency.
+- Downloading and licensing news text, plus decontamination against UD-VTB.
+
 ## 5. Reproduce
 
 The scripts ran from the session scratch directory. Their logic is described here so you can rebuild them:

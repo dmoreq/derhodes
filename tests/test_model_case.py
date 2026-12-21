@@ -88,3 +88,25 @@ def test_truecaser_is_lazy_and_cached():
     assert builds == [1]
     r.restore("toi o ha noi", case="correct")
     assert builds == [1]  # cached: no second build
+
+
+def test_case_store_keys(tmp_path, cased_corpus_dir):
+    """Lowercase count, mid-sentence title count (cap - initial), title pairs."""
+    from vndiacritics.store import BigramStore
+    from vndiacritics.truecase import build_case_store
+
+    (cased_corpus_dir / "case_bi.tsv").write_text(
+        "Hà Nội\t8000\nHà nội\t7\nHÀ NỘI\t9\nA 1\t3\n", encoding="utf-8"
+    )
+    build_case_store(cased_corpus_dir, tmp_path / "case.trie")
+    s = BigramStore.load(tmp_path / "case.trie")
+    assert (s.get("hà"), s.get("Hà"), s.get("Nội")) == (100, 600, 100)
+    # "tôi": initial (60000) >= cap (800), no mid-sentence title evidence.
+    assert s.get("Tôi") == 0 and s.get("Đẹp") == 400 and s.get("Và") == 5
+    assert s.get("Hà Nội") == 8000
+    assert s.get("Hà nội") == s.get("HÀ NỘI") == s.get("A 1") == 0
+
+
+def test_model_builds_case_store(cased_corpus_dir):
+    Model.load(cased_corpus_dir)
+    assert (cased_corpus_dir / "case.trie").exists()

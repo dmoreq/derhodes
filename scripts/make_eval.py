@@ -15,12 +15,14 @@ and split:
    a sentence (case-folded). The tables never saw the held-out documents,
    but the same sentence can sit in another document (subtitle versions,
    statute amendments, mirrored wiki text).
-6. Write the first --per-register survivors per source.
+6. Drop the sentences listed in --exclude (dataset/exclude.tsv: near
+   duplicates of public diacritic sets, by key hash), then write the first
+   --per-register survivors per source.
 
 Outputs (into --outdir; gitignored, never committed: the sentences are
 Wikipedia CC BY-SA 3.0, legal CC BY 4.0, OpenSubtitles ODC-BY text):
-eval_dev.txt, eval_test.txt (the `# === register: X ===` format of
-bench/data/diacritic_eval_v0.txt) and eval_manifest.json (counts, SHA-256).
+eval_dev.txt, eval_test.txt (the `# === register: X ===` format, as
+eval_external.txt) and eval_manifest.json (counts, SHA-256).
 
 Usage:
   python scripts/make_eval.py --split-dir .tmp/corpus_v2/split --outdir vndiacritics/data
@@ -113,6 +115,18 @@ def pool(path: Path, per_doc: int) -> tuple[list[str], int]:
     return out, ndocs
 
 
+def key_hash(s: str) -> str:
+    """Text-free id of a sentence, as listed in dataset/exclude.tsv."""
+    return hashlib.sha256(key(s).encode()).hexdigest()[:16]
+
+
+def read_exclude(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {ln.split("\t", 1)[0] for ln in lines if ln and not ln.startswith("#")}
+
+
 def contaminated(train_files: list[Path], keys: set[str]) -> set[str]:
     """Keys that occur as a sentence anywhere in the train text."""
     found: set[str] = set()
@@ -170,7 +184,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sources", nargs="+", default=list(REGISTERS))
     ap.add_argument("--per-register", type=int, default=1000)
     ap.add_argument("--per-doc", type=int, default=2)
+    ap.add_argument(
+        "--exclude", type=Path, default=Path(__file__).resolve().parents[1] / "dataset/exclude.tsv"
+    )
     args = ap.parse_args(argv)
+    excluded = read_exclude(args.exclude)
 
     cands, stats = _candidates(args.split_dir, args.sources, args)
     keys = {key(s) for c in cands.values() for s in c}
@@ -181,16 +199,24 @@ def main(argv: list[str] | None = None) -> int:
         keep = []
         for s in c:
             k = key(s)
-            if k not in bad and k not in used and len(keep) < args.per_register:
+            if k in bad or k in used or key_hash(s) in excluded:
+                continue
+            if len(keep) < args.per_register:
                 used.add(k)
                 keep.append(s)
         chosen[src, split] = keep
         st = stats[f"{src}.{split}"]
         st["candidates"] = len(c)
         st["dropped_in_train"] = sum(key(s) in bad for s in c)
+        st["excluded"] = sum(key_hash(s) in excluded for s in c)
         st["written"] = len(keep)
     manifest = {
-        "params": vars(args) | {"split_dir": str(args.split_dir), "outdir": str(args.outdir)}
+        "params": vars(args)
+        | {
+            "split_dir": str(args.split_dir),
+            "outdir": str(args.outdir),
+            "exclude": str(args.exclude),
+        }
     }
     for split in ("dev", "test"):
         manifest[f"eval_{split}.txt"] = _write(

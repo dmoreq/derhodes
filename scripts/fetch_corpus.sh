@@ -64,8 +64,6 @@ if [ ! -f "$V1_OUT/uni.tsv" ]; then
   }
   check_sha 54113c8cbc9fcd3114a27ee9e3882309c0e0544608a6bc2c5d6b0ccf4ececfee "$V1_OUT/uni.tsv"
   check_sha 232ba3b7f1e4926f6832410cca0a246e1a0302e01dc8ced4872747ccbf62d557 "$V1_OUT/bi.tsv"
-  # The upstream test set is the in-domain eval gold (see tests/test_accuracy_gate.py).
-  cp "$V1_DIR/datasets/test.txt" "$WORK/in_domain.txt"
 fi
 
 echo "== sources 2-4/4: downloads =="
@@ -139,7 +137,11 @@ cat > "$OUT/model.json" <<JSON
 {
   "bigram_conf_k": 1000,
   "profile": "$PROFILE",
-  "note": "Measured with bench/ab_confidence.py on this mixture (2026-10-25): K=1000 maximizes both golds. Re-run the sweep after any mixture change."
+  "note": "Measured with bench/ab_confidence.py on this mixture (2026-10-25): K=1000 maximizes both golds. Re-run the sweep after any mixture change. trigram_k=1000, state beam 20, unk_scale=0.7, trigram_weight=0.8 and trigram_hit_bonus=0.5 measured on external minus nrl-ai overlap (2026-12-19).",
+  "trigram_k": 1000,
+  "unk_scale": 0.7,
+  "trigram_weight": 0.8,
+  "trigram_hit_bonus": 0.5
 }
 JSON
 # Build the trie eagerly, keep the merged TSV compressed: the runtime set is
@@ -161,15 +163,27 @@ PYEOF
 else
   echo "marisa-trie not installed yet; leaving bi.tsv plain (Model.load will build the trie)"
 fi
-# Eval gold (unlicensed upstream test set): fetched, never committed. It is
-# inside the 2017 tables (docs/reports/2026-12-19-data-and-test-review.md):
-# a legacy comparability number, not a held-out estimate.
-cp "$WORK/in_domain.txt" "$OUT/in_domain.txt"
+
+echo "== trigram table (train split only; the 2017 tables have no raw text) =="
+# Pruned at min-count 2: measured on external minus the nrl-ai overlap,
+# min-count 5 costs 0.31 points (docs/reports/2026-12-19-data-and-test-review.md 4.4).
+if "$PY" -c "import marisa_trie" 2>/dev/null; then
+  for SRC in wiki subtitles legal; do
+    if [ ! -f "$WORK/tri-$SRC.train/tri.tsv" ]; then
+      "$PY" "$ROOT/scripts/build_trigrams.py" count "$SPLIT/$SRC.train.txt" --outdir "$WORK/tri-$SRC.train"
+    fi
+  done
+  "$PY" "$ROOT/scripts/build_trigrams.py" merge \
+    "$WORK/tri-wiki.train" "$WORK/tri-subtitles.train" "$WORK/tri-legal.train" \
+    --out "$OUT" --min-count 2
+else
+  echo "marisa-trie not installed yet; skipping the trigram table (decoder stays bigram)"
+fi
 
 echo "== held-out golds (dev for tuning, test for reporting) =="
 "$PY" "$ROOT/scripts/make_eval.py" --split-dir "$SPLIT" --outdir "$OUT"
 
-echo "== external gold (Tatoeba, UD-VTB: sources the tables never used) =="
+echo "== external golds (Tatoeba, UD-VTB, nrl-ai eval: sources the tables never used) =="
 "$PY" "$ROOT/scripts/make_external_eval.py" --split-dir "$SPLIT" \
   --fetch-dir "$WORK/external" --outdir "$OUT"
 

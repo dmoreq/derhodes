@@ -2,7 +2,8 @@
 
 Tune on --split dev; report --split test once per release. --split external
 grades scripts/make_external_eval.py's gold (sources the tables never used),
-which is never used for tuning either. --baseline identity|unigram grades a
+which is never used for tuning either; --split nrl grades nrl-ai/vn-diacritic-eval
+as published (eval_nrl.txt, same script), to compare with nom-vn's numbers. --baseline identity|unigram grades a
 reference system instead of the model (the accent-free input itself, or the
 most frequent form of each syllable in uni.tsv). Per register:
 strict and normalized token accuracy, a sentence-level bootstrap interval,
@@ -66,7 +67,7 @@ def grade(gold: list[str], pred: list[str]) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--split", choices=["dev", "test", "external"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test", "external", "nrl"], default="dev")
     ap.add_argument(
         "--data", type=Path, default=ROOT / "vndiacritics/data", help="corpus directory"
     )

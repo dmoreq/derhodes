@@ -2,53 +2,53 @@
   "encyclopedic": {
     "sentences": 1000,
     "tokens": 20003,
-    "errors": 1236,
-    "accuracy": 0.9382,
+    "errors": 724,
+    "accuracy": 0.9638,
     "ci95": [
-      0.9333,
-      0.9429
+      0.9601,
+      0.9674
     ],
-    "normalized": 0.9386,
-    "sentence_accuracy": 0.464,
+    "normalized": 0.9642,
+    "sentence_accuracy": 0.623,
     "skipped": 0
   },
   "official / legal": {
     "sentences": 1000,
     "tokens": 24751,
-    "errors": 588,
-    "accuracy": 0.9762,
+    "errors": 275,
+    "accuracy": 0.9889,
     "ci95": [
-      0.9737,
-      0.9786
+      0.9874,
+      0.9904
     ],
-    "normalized": 0.9787,
-    "sentence_accuracy": 0.627,
+    "normalized": 0.9914,
+    "sentence_accuracy": 0.787,
     "skipped": 0
   },
   "conversational": {
     "sentences": 1000,
-    "tokens": 10641,
-    "errors": 632,
-    "accuracy": 0.9406,
+    "tokens": 10645,
+    "errors": 360,
+    "accuracy": 0.9662,
     "ci95": [
-      0.9352,
-      0.9462
+      0.962,
+      0.9704
     ],
-    "normalized": 0.941,
-    "sentence_accuracy": 0.602,
+    "normalized": 0.9667,
+    "sentence_accuracy": 0.746,
     "skipped": 0
   },
   "_overall": {
     "sentences": 3000,
-    "tokens": 55395,
-    "errors": 2456,
-    "accuracy": 0.9557,
+    "tokens": 55399,
+    "errors": 1359,
+    "accuracy": 0.9755,
     "ci95": [
-      0.9532,
-      0.958
+      0.9738,
+      0.9772
     ],
-    "normalized": 0.957,
-    "sentence_accuracy": 0.5643,
+    "normalized": 0.9768,
+    "sentence_accuracy": 0.7187,
     "skipped": 0
   }
 }

@@ -27,25 +27,25 @@
   },
   "conversational": {
     "sentences": 1000,
-    "tokens": 10641,
-    "errors": 8980,
-    "accuracy": 0.1561,
+    "tokens": 10645,
+    "errors": 8984,
+    "accuracy": 0.156,
     "ci95": [
-      0.1489,
-      0.1634
+      0.1491,
+      0.1636
     ],
-    "normalized": 0.1561,
+    "normalized": 0.156,
     "sentence_accuracy": 0.0,
     "skipped": 0
   },
   "_overall": {
     "sentences": 3000,
-    "tokens": 55395,
-    "errors": 45832,
+    "tokens": 55399,
+    "errors": 45836,
     "accuracy": 0.1726,
     "ci95": [
-      0.1689,
-      0.1765
+      0.169,
+      0.1764
     ],
     "normalized": 0.1727,
     "sentence_accuracy": 0.0,

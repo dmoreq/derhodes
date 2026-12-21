@@ -1,4 +1,4 @@
-"""A/B the bigram_conf_k Jelinek-Mercer blend against both gold corpora.
+"""A/B the bigram_conf_k Jelinek-Mercer blend on the held-out dev gold.
 
 Grades the reference pipelines for several K values plus the canonical
 number-context bug sentence, so the chosen default comes from measurement.
@@ -22,8 +22,7 @@ from vndiacritics.normalize import strip_accent_keep_case
 from vndiacritics.restore import Restorer
 from vndiacritics.store import BigramStore
 
-IN_DOMAIN = ROOT / "vndiacritics/data/in_domain.txt"
-OUT_DOMAIN = ROOT / "bench/data/diacritic_eval_v0.txt"
+DEV = ROOT / "vndiacritics/data/eval_dev.txt"
 BUG = "tang 12.5% trong nam 2025"
 KS = [0, 10, 100, 1000, 10000]
 
@@ -46,7 +45,7 @@ def main() -> None:
         "--gold",
         type=Path,
         nargs="+",
-        default=[IN_DOMAIN, OUT_DOMAIN],
+        default=[DEV],
         help="gold files to grade; tune on <data>/eval_dev.txt, never on eval_test.txt",
     )
     ap.add_argument("--ks", type=int, nargs="+", default=KS, help="bigram_conf_k values")

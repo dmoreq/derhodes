@@ -137,6 +137,10 @@ def test_make_external_eval_pins_and_drops_train_sentences(tmp_path, monkeypatch
     monkeypatch.setattr(
         make_external_eval, "SOURCES", {"tatoeba": ("conv", [gz.name]), "ud": ("news", [cu.name])}
     )
+    nrl = tmp_path / "n.jsonl"
+    nrl.write_text(json.dumps({"input": "x", "target": seen}) + "\n", encoding="utf-8")
+    pins[nrl.name] = ("unused", hashlib.sha256(nrl.read_bytes()).hexdigest())
+    monkeypatch.setattr(make_external_eval, "NRL", {nrl.name: "business (nrl-ai)"})
     split = tmp_path / "split"
     split.mkdir()
     for src in make_eval.REGISTERS:
@@ -145,7 +149,10 @@ def test_make_external_eval_pins_and_drops_train_sentences(tmp_path, monkeypatch
     assert make_external_eval.main(argv) == 0
     text = (tmp_path / "eval_external.txt").read_text(encoding="utf-8")
     assert seen not in text and text.count(fresh) == 1 and news in text
+    # nrl-ai is kept as published: the train sentence stays, and is counted.
+    assert seen in (tmp_path / "eval_nrl.txt").read_text(encoding="utf-8")
     stats = json.loads((tmp_path / "eval_external_manifest.json").read_text())["stats"]
+    assert stats["nrl"] == {nrl.name: {"sentences": 1, "in_train": 1}}
     assert stats["tatoeba"] == {
         "raw": 4,
         "eligible": 3,
@@ -185,3 +192,21 @@ def test_export_dataset_finds_documents_and_verifies_index(tmp_path):
     (d / "legal.test.txt").write_text(f"{M}doc-test\n{b.replace('hai', 'các')}\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="1 of 2 sentences differ"):
         export_dataset.main(argv)
+
+
+def test_make_eval_skips_excluded_and_backfills(tmp_path):
+    near = "Bên thuê có trách nhiệm bảo quản tài sản trong suốt thời gian thuê nhà."
+    other = "Mọi tranh chấp được giải quyết thông qua thương lượng giữa hai bên ký kết."
+    d = tmp_path / "split"
+    d.mkdir()
+    (d / "legal.train.txt").write_text("Điều 1.\n", encoding="utf-8")
+    (d / "legal.test.txt").write_text(f"{M}a\n{near}\n{M}b\n{other}\n", encoding="utf-8")
+    (d / "legal.dev.txt").write_text("", encoding="utf-8")
+    exclude = tmp_path / "exclude.tsv"
+    exclude.write_text(f"# header\n{make_eval.key_hash(near)}\tnear duplicate\n", encoding="utf-8")
+    argv = ["--split-dir", str(d), "--outdir", str(tmp_path), "--sources", "legal"]
+    assert make_eval.main([*argv, "--per-register", "1", "--exclude", str(exclude)]) == 0
+    test = (tmp_path / "eval_test.txt").read_text(encoding="utf-8")
+    assert near not in test and other in test
+    stats = json.loads((tmp_path / "eval_manifest.json").read_text())["stats"]
+    assert stats["legal.test"]["excluded"] == 1 and stats["legal.test"]["written"] == 1

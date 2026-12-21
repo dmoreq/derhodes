@@ -12,6 +12,7 @@ real bigrams.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 import marisa_trie
@@ -30,10 +31,20 @@ class BigramStore:
         return path.with_suffix(".meta.json")
 
     @classmethod
-    def build(cls, counts: dict[str, int], path: Path) -> None:
+    def build(cls, counts: Mapping[str, int] | Iterable[tuple[str, int]], path: Path) -> None:
+        """Write the trie and its sidecar. Accepts a dict or a stream of (key, count)
+        pairs: the trigram table is too large to hold as a Python dict."""
         path.parent.mkdir(parents=True, exist_ok=True)
-        meta = {"size": len(counts), "total": sum(counts.values())}
-        trie = marisa_trie.BytesTrie((k, str(v).encode("ascii")) for k, v in counts.items())
+        items = counts.items() if isinstance(counts, Mapping) else counts
+        meta = {"size": 0, "total": 0}
+
+        def encoded():
+            for k, v in items:
+                meta["size"] += 1
+                meta["total"] += v
+                yield k, str(v).encode("ascii")
+
+        trie = marisa_trie.BytesTrie(encoded())
         trie.save(str(path))
         # Trailing newline: pre-commit's end-of-file-fixer runs on the tracked
         # sidecar, so a rebuild must produce hook-clean bytes.
