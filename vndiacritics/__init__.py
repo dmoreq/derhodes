@@ -8,4 +8,6 @@ between versions.
 from vndiacritics.model import Model
 from vndiacritics.normalize import strip_accent, strip_accent_keep_case
 
-__all__ = ["Model", "strip_accent", "strip_accent_keep_case"]
+__version__ = "0.4.0"
+
+__all__ = ["Model", "__version__", "strip_accent", "strip_accent_keep_case"]

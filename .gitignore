@@ -16,8 +16,18 @@ Vietnamese-Accent-Prediction/
 .zcode/
 bench/baseline_results_*.json
 bench/cased_eval_results.json
-vndiacritics/data/*.gz
+
+# Local tool caches, build outputs, and weights
+.DS_Store
+.engram/
+.complexipy_cache/
+dist/
+*.pt
+*.onnx
 
 # Local agent configs
 .agents/
 .claude/
+
+# Exported dataset text (dataset/README.md): source text, never committed
+dataset/build/

@@ -1,0 +1,383 @@
+{
+  "best_cfg": {
+    "temp": 1.8,
+    "lam": 5.0,
+    "oov": -10.0
+  },
+  "grid": [
+    {
+      "temp": 0.8,
+      "lam": 1.0,
+      "acc": 97.3293,
+      "errs": 952,
+      "skipped": 0
+    },
+    {
+      "temp": 0.8,
+      "lam": 1.8,
+      "acc": 97.4163,
+      "errs": 921,
+      "skipped": 0
+    },
+    {
+      "temp": 0.8,
+      "lam": 2.5,
+      "acc": 97.405,
+      "errs": 925,
+      "skipped": 0
+    },
+    {
+      "temp": 0.8,
+      "lam": 3.23,
+      "acc": 97.4106,
+      "errs": 923,
+      "skipped": 0
+    },
+    {
+      "temp": 0.8,
+      "lam": 4.0,
+      "acc": 97.4022,
+      "errs": 926,
+      "skipped": 0
+    },
+    {
+      "temp": 0.8,
+      "lam": 5.0,
+      "acc": 97.3854,
+      "errs": 932,
+      "skipped": 0
+    },
+    {
+      "temp": 1.0,
+      "lam": 1.0,
+      "acc": 97.2844,
+      "errs": 968,
+      "skipped": 0
+    },
+    {
+      "temp": 1.0,
+      "lam": 1.8,
+      "acc": 97.3938,
+      "errs": 929,
+      "skipped": 0
+    },
+    {
+      "temp": 1.0,
+      "lam": 2.5,
+      "acc": 97.4078,
+      "errs": 924,
+      "skipped": 0
+    },
+    {
+      "temp": 1.0,
+      "lam": 3.23,
+      "acc": 97.4135,
+      "errs": 922,
+      "skipped": 0
+    },
+    {
+      "temp": 1.0,
+      "lam": 4.0,
+      "acc": 97.4078,
+      "errs": 924,
+      "skipped": 0
+    },
+    {
+      "temp": 1.0,
+      "lam": 5.0,
+      "acc": 97.4022,
+      "errs": 926,
+      "skipped": 0
+    },
+    {
+      "temp": 1.25,
+      "lam": 1.0,
+      "acc": 97.1834,
+      "errs": 1004,
+      "skipped": 0
+    },
+    {
+      "temp": 1.25,
+      "lam": 1.8,
+      "acc": 97.3602,
+      "errs": 941,
+      "skipped": 0
+    },
+    {
+      "temp": 1.25,
+      "lam": 2.5,
+      "acc": 97.4106,
+      "errs": 923,
+      "skipped": 0
+    },
+    {
+      "temp": 1.25,
+      "lam": 3.23,
+      "acc": 97.4106,
+      "errs": 923,
+      "skipped": 0
+    },
+    {
+      "temp": 1.25,
+      "lam": 4.0,
+      "acc": 97.4135,
+      "errs": 922,
+      "skipped": 0
+    },
+    {
+      "temp": 1.25,
+      "lam": 5.0,
+      "acc": 97.4078,
+      "errs": 924,
+      "skipped": 0
+    },
+    {
+      "temp": 1.5,
+      "lam": 1.0,
+      "acc": 97.0824,
+      "errs": 1040,
+      "skipped": 0
+    },
+    {
+      "temp": 1.5,
+      "lam": 1.8,
+      "acc": 97.3153,
+      "errs": 957,
+      "skipped": 0
+    },
+    {
+      "temp": 1.5,
+      "lam": 2.5,
+      "acc": 97.3854,
+      "errs": 932,
+      "skipped": 0
+    },
+    {
+      "temp": 1.5,
+      "lam": 3.23,
+      "acc": 97.4078,
+      "errs": 924,
+      "skipped": 0
+    },
+    {
+      "temp": 1.5,
+      "lam": 4.0,
+      "acc": 97.4191,
+      "errs": 920,
+      "skipped": 0
+    },
+    {
+      "temp": 1.5,
+      "lam": 5.0,
+      "acc": 97.4135,
+      "errs": 922,
+      "skipped": 0
+    },
+    {
+      "temp": 1.8,
+      "lam": 1.0,
+      "acc": 96.959,
+      "errs": 1084,
+      "skipped": 0
+    },
+    {
+      "temp": 1.8,
+      "lam": 1.8,
+      "acc": 97.2844,
+      "errs": 968,
+      "skipped": 0
+    },
+    {
+      "temp": 1.8,
+      "lam": 2.5,
+      "acc": 97.3433,
+      "errs": 947,
+      "skipped": 0
+    },
+    {
+      "temp": 1.8,
+      "lam": 3.23,
+      "acc": 97.3994,
+      "errs": 927,
+      "skipped": 0
+    },
+    {
+      "temp": 1.8,
+      "lam": 4.0,
+      "acc": 97.4135,
+      "errs": 922,
+      "skipped": 0
+    },
+    {
+      "temp": 1.8,
+      "lam": 5.0,
+      "acc": 97.4219,
+      "errs": 919,
+      "skipped": 0
+    }
+  ],
+  "oov_sweep": [
+    {
+      "oov": -10.0,
+      "acc": 97.4219,
+      "errs": 919
+    },
+    {
+      "oov": -12.0,
+      "acc": 97.4219,
+      "errs": 919
+    },
+    {
+      "oov": -15.0,
+      "acc": 97.4219,
+      "errs": 919
+    },
+    {
+      "oov": -18.0,
+      "acc": 97.4219,
+      "errs": 919
+    },
+    {
+      "oov": -22.0,
+      "acc": 97.4219,
+      "errs": 919
+    }
+  ],
+  "evals": {
+    "opt6_base_B32": {
+      "ext-tune": {
+        "acc": 97.4247,
+        "errs": 918,
+        "skipped": 0
+      },
+      "dev": {
+        "acc": 98.518,
+        "errs": 821,
+        "skipped": 0
+      },
+      "test": {
+        "acc": 98.6316,
+        "errs": 748,
+        "skipped": 0
+      },
+      "external": {
+        "acc": 97.2042,
+        "errs": 1165,
+        "skipped": 0
+      },
+      "nrl": {
+        "acc": 96.9028,
+        "errs": 605,
+        "skipped": 0
+      }
+    },
+    "opt6_aligned_B32": {
+      "ext-tune": {
+        "acc": 97.4219,
+        "errs": 919,
+        "skipped": 0
+      },
+      "dev": {
+        "acc": 98.5361,
+        "errs": 811,
+        "skipped": 0
+      },
+      "test": {
+        "acc": 98.648,
+        "errs": 739,
+        "skipped": 0
+      },
+      "external": {
+        "acc": 97.209,
+        "errs": 1163,
+        "skipped": 0
+      },
+      "nrl": {
+        "acc": 96.954,
+        "errs": 595,
+        "skipped": 0
+      }
+    },
+    "opt6_aligned_B64": {
+      "ext-tune": {
+        "acc": 97.4219,
+        "errs": 919,
+        "skipped": 0
+      },
+      "dev": {
+        "acc": 98.5361,
+        "errs": 811,
+        "skipped": 0
+      },
+      "test": {
+        "acc": 98.648,
+        "errs": 739,
+        "skipped": 0
+      },
+      "external": {
+        "acc": 97.209,
+        "errs": 1163,
+        "skipped": 0
+      },
+      "nrl": {
+        "acc": 96.954,
+        "errs": 595,
+        "skipped": 0
+      }
+    },
+    "opt6_aligned_B16_tau5": {
+      "ext-tune": {
+        "acc": 97.4219,
+        "errs": 919,
+        "skipped": 0
+      },
+      "dev": {
+        "acc": 98.5361,
+        "errs": 811,
+        "skipped": 0
+      },
+      "test": {
+        "acc": 98.648,
+        "errs": 739,
+        "skipped": 0
+      },
+      "external": {
+        "acc": 97.209,
+        "errs": 1163,
+        "skipped": 0
+      },
+      "nrl": {
+        "acc": 96.954,
+        "errs": 595,
+        "skipped": 0
+      }
+    },
+    "opt6_aligned_bi_B32": {
+      "ext-tune": {
+        "acc": 97.3012,
+        "errs": 962,
+        "skipped": 0
+      },
+      "dev": {
+        "acc": 98.4187,
+        "errs": 876,
+        "skipped": 0
+      },
+      "test": {
+        "acc": 98.5127,
+        "errs": 813,
+        "skipped": 0
+      },
+      "external": {
+        "acc": 97.0842,
+        "errs": 1215,
+        "skipped": 0
+      },
+      "nrl": {
+        "acc": 96.8056,
+        "errs": 624,
+        "skipped": 0
+      }
+    }
+  }
+}

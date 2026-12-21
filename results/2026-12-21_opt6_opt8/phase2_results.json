@@ -1,0 +1,253 @@
+{
+  "task": "phase2-eval",
+  "results": {
+    "8a_fast_fp16_B8_tau5": {
+      "neural_mb": 255.4,
+      "est_disk_mb": 524.0,
+      "vram_stat_mb": 259.0,
+      "sets": {
+        "ext-tune": {
+          "acc": 97.7753,
+          "correct": 34853,
+          "total": 35646,
+          "errs": 793,
+          "skipped": 0,
+          "fast_pct": 31.11,
+          "avg_beam": 4.21,
+          "t_total_ms": 3.932,
+          "vram_peak_mb": 350.2
+        },
+        "dev": {
+          "acc": 98.7003,
+          "correct": 54679,
+          "total": 55399,
+          "errs": 720,
+          "skipped": 0,
+          "fast_pct": 40.37,
+          "avg_beam": 3.44,
+          "t_total_ms": 3.314,
+          "vram_peak_mb": 350.2
+        },
+        "test": {
+          "acc": 98.7688,
+          "correct": 53988,
+          "total": 54661,
+          "errs": 673,
+          "skipped": 0,
+          "fast_pct": 39.97,
+          "avg_beam": 3.45,
+          "t_total_ms": 3.445,
+          "vram_peak_mb": 350.3
+        },
+        "external": {
+          "acc": 97.5497,
+          "correct": 40648,
+          "total": 41669,
+          "errs": 1021,
+          "skipped": 0,
+          "fast_pct": 28.27,
+          "avg_beam": 4.46,
+          "t_total_ms": 3.875,
+          "vram_peak_mb": 350.2
+        },
+        "nrl": {
+          "acc": 97.1383,
+          "correct": 18975,
+          "total": 19534,
+          "errs": 559,
+          "skipped": 0,
+          "fast_pct": 19.97,
+          "avg_beam": 5.22,
+          "t_total_ms": 4.542,
+          "vram_peak_mb": 350.6
+        }
+      }
+    },
+    "8a_bal_w8_bionly_B16_t5": {
+      "neural_mb": 130.2,
+      "est_disk_mb": 225.2,
+      "vram_stat_mb": 142.4,
+      "sets": {
+        "ext-tune": {
+          "acc": 97.7501,
+          "correct": 34844,
+          "total": 35646,
+          "errs": 802,
+          "skipped": 0,
+          "fast_pct": 30.99,
+          "avg_beam": 6.58,
+          "t_total_ms": 5.933,
+          "vram_peak_mb": 257.3
+        },
+        "dev": {
+          "acc": 98.6281,
+          "correct": 54639,
+          "total": 55399,
+          "errs": 760,
+          "skipped": 0,
+          "fast_pct": 40.53,
+          "avg_beam": 4.95,
+          "t_total_ms": 4.922,
+          "vram_peak_mb": 257.3
+        },
+        "test": {
+          "acc": 98.6791,
+          "correct": 53939,
+          "total": 54661,
+          "errs": 722,
+          "skipped": 0,
+          "fast_pct": 40.03,
+          "avg_beam": 4.92,
+          "t_total_ms": 4.845,
+          "vram_peak_mb": 257.4
+        },
+        "external": {
+          "acc": 97.5233,
+          "correct": 40637,
+          "total": 41669,
+          "errs": 1032,
+          "skipped": 0,
+          "fast_pct": 28.17,
+          "avg_beam": 7.13,
+          "t_total_ms": 6.173,
+          "vram_peak_mb": 257.5
+        },
+        "nrl": {
+          "acc": 97.0667,
+          "correct": 18961,
+          "total": 19534,
+          "errs": 573,
+          "skipped": 0,
+          "fast_pct": 19.8,
+          "avg_beam": 8.7,
+          "t_total_ms": 7.965,
+          "vram_peak_mb": 259.0
+        }
+      }
+    },
+    "8a_cmp_w4_bionly_B16_t5": {
+      "neural_mb": 69.8,
+      "est_disk_mb": 164.8,
+      "vram_stat_mb": 78.7,
+      "sets": {
+        "ext-tune": {
+          "acc": 97.6519,
+          "correct": 34809,
+          "total": 35646,
+          "errs": 837,
+          "skipped": 0,
+          "fast_pct": 29.69,
+          "avg_beam": 6.82,
+          "t_total_ms": 7.472,
+          "vram_peak_mb": 193.6
+        },
+        "dev": {
+          "acc": 98.6083,
+          "correct": 54628,
+          "total": 55399,
+          "errs": 771,
+          "skipped": 0,
+          "fast_pct": 38.0,
+          "avg_beam": 5.17,
+          "t_total_ms": 5.866,
+          "vram_peak_mb": 193.6
+        },
+        "test": {
+          "acc": 98.6425,
+          "correct": 53919,
+          "total": 54661,
+          "errs": 742,
+          "skipped": 0,
+          "fast_pct": 38.57,
+          "avg_beam": 5.12,
+          "t_total_ms": 6.095,
+          "vram_peak_mb": 193.8
+        },
+        "external": {
+          "acc": 97.4465,
+          "correct": 40605,
+          "total": 41669,
+          "errs": 1064,
+          "skipped": 0,
+          "fast_pct": 27.03,
+          "avg_beam": 7.38,
+          "t_total_ms": 7.582,
+          "vram_peak_mb": 193.6
+        },
+        "nrl": {
+          "acc": 97.0974,
+          "correct": 18967,
+          "total": 19534,
+          "errs": 567,
+          "skipped": 0,
+          "fast_pct": 18.09,
+          "avg_beam": 9.04,
+          "t_total_ms": 9.951,
+          "vram_peak_mb": 194.1
+        }
+      }
+    },
+    "8a_nov4_w8_B16_tau5": {
+      "neural_mb": 130.2,
+      "est_disk_mb": 130.2,
+      "vram_stat_mb": 142.4,
+      "sets": {
+        "ext-tune": {
+          "acc": 97.7164,
+          "correct": 34832,
+          "total": 35646,
+          "errs": 814,
+          "skipped": 0,
+          "fast_pct": 30.99,
+          "avg_beam": 6.57,
+          "t_total_ms": 5.738,
+          "vram_peak_mb": 257.5
+        },
+        "dev": {
+          "acc": 98.5451,
+          "correct": 54593,
+          "total": 55399,
+          "errs": 806,
+          "skipped": 0,
+          "fast_pct": 41.0,
+          "avg_beam": 4.89,
+          "t_total_ms": 4.486,
+          "vram_peak_mb": 257.5
+        },
+        "test": {
+          "acc": 98.6151,
+          "correct": 53904,
+          "total": 54661,
+          "errs": 757,
+          "skipped": 0,
+          "fast_pct": 40.93,
+          "avg_beam": 4.84,
+          "t_total_ms": 4.583,
+          "vram_peak_mb": 257.3
+        },
+        "external": {
+          "acc": 97.4849,
+          "correct": 40621,
+          "total": 41669,
+          "errs": 1048,
+          "skipped": 0,
+          "fast_pct": 28.17,
+          "avg_beam": 7.12,
+          "t_total_ms": 5.819,
+          "vram_peak_mb": 257.3
+        },
+        "nrl": {
+          "acc": 96.9899,
+          "correct": 18946,
+          "total": 19534,
+          "errs": 588,
+          "skipped": 0,
+          "fast_pct": 19.89,
+          "avg_beam": 8.69,
+          "t_total_ms": 7.514,
+          "vram_peak_mb": 259.0
+        }
+      }
+    }
+  }
+}

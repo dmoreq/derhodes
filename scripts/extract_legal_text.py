@@ -2,7 +2,9 @@
 
 Streams content.parquet with pyarrow. The `content_html` column holds full
 HTML documents, so text is pulled with a stdlib HTMLParser that keeps block
-text and drops head/style/script. One output line per surviving paragraph.
+text and drops head/style/script. One output line per surviving paragraph;
+each document starts with a marker line, "\x1e" + its `id`, which
+scripts/split_docs.py consumes.
 Deterministic. Requires pyarrow (run via uvx --with pyarrow).
 
 Usage:
@@ -81,9 +83,11 @@ def keep(line: str) -> bool:
     return letters >= 0.5 * len(line)
 
 
-def _write_doc(doc: str, out) -> int:
+def _write_doc(doc: str, out, doc_id: str = "") -> int:
     """Write one document's surviving lines; return how many were written."""
     written = 0
+    # Document marker for scripts/split_docs.py (DOC_MARK).
+    out.write(f"\x1e{doc_id}\n")
     for raw in html_to_lines(doc):
         line = unicodedata.normalize("NFC", raw).strip()
         if keep(line):
@@ -102,8 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     pf = pq.ParquetFile(args.parquet)
     total = kept = 0
     with open(args.out, "w", encoding="utf-8") as out:
-        for batch in pf.iter_batches(batch_size=256, columns=["content_html"]):
-            col = batch.column(0)
+        for batch in pf.iter_batches(batch_size=256, columns=["id", "content_html"]):
+            ids, col = batch.column(0), batch.column(1)
             for i in range(len(col)):
                 total += 1
                 if args.limit and kept >= args.limit:
@@ -111,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
                     return 0
                 doc = col[i].as_py()
                 if isinstance(doc, str):
-                    kept += _write_doc(doc, out)
+                    kept += _write_doc(doc, out, str(ids[i].as_py()))
     print(f"docs={total} kept={kept} -> {args.out}")
     return 0
 

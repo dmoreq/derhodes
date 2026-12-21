@@ -1,0 +1,54 @@
+{
+  "encyclopedic": {
+    "sentences": 1000,
+    "tokens": 19663,
+    "errors": 5125,
+    "accuracy": 0.7394,
+    "ci95": [
+      0.7318,
+      0.7464
+    ],
+    "normalized": 0.7395,
+    "sentence_accuracy": 0.02,
+    "skipped": 0
+  },
+  "official / legal": {
+    "sentences": 1000,
+    "tokens": 24757,
+    "errors": 6016,
+    "accuracy": 0.757,
+    "ci95": [
+      0.7507,
+      0.7632
+    ],
+    "normalized": 0.7594,
+    "sentence_accuracy": 0.015,
+    "skipped": 0
+  },
+  "conversational": {
+    "sentences": 1000,
+    "tokens": 10241,
+    "errors": 2649,
+    "accuracy": 0.7413,
+    "ci95": [
+      0.7328,
+      0.7503
+    ],
+    "normalized": 0.7414,
+    "sentence_accuracy": 0.07,
+    "skipped": 0
+  },
+  "_overall": {
+    "sentences": 3000,
+    "tokens": 54661,
+    "errors": 13790,
+    "accuracy": 0.7477,
+    "ci95": [
+      0.7437,
+      0.7522
+    ],
+    "normalized": 0.7489,
+    "sentence_accuracy": 0.035,
+    "skipped": 0
+  }
+}

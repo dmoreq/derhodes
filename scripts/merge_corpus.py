@@ -6,19 +6,35 @@ addition is commutative and keys are sorted. Mixing weights are controlled
 upstream by extract-time sampling, not here. --min-count prunes low-frequency
 rows after summing (the lite profile discards singleton bigrams and singleton
 cased-bigrams: ~74% of bi rows, no measured accuracy cost on any gold).
+
+Every key is rewritten to old-style tone placement (hoà -> hòa, thuỷ -> thủy)
+before summing, so the two spelling conventions count as one word. The sources
+mix both (ủy 1.31M vs uỷ 0.20M); left split, the minority form steals
+probability mass from the majority one and the decoder can never output it
+consistently anyway.
 """
 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from vndiacritics.normalize import to_old_tone_style
+
+
+def _canonical(key: str) -> str:
+    """Old-style tone placement per word; bigram keys keep their single space."""
+    return " ".join(to_old_tone_style(w) for w in key.split(" "))
 
 
 def _sum_rows(path: Path, columns: int, out: dict[str, tuple[int, ...]]) -> None:
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             parts = line.rstrip("\n").split("\t")
-            key, vals = parts[0], tuple(int(v) for v in parts[1:])
+            key, vals = _canonical(parts[0]), tuple(int(v) for v in parts[1:])
             if len(vals) != columns:
                 raise ValueError(f"{path}: expected {columns} count columns, got {line!r}")
             cur = out.get(key)

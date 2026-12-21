@@ -9,7 +9,7 @@ from vndiacritics.data import DATA_DIR, load_bigram, load_unigram
 from vndiacritics.index import CandidateIndex
 from vndiacritics.restore import Restorer
 from vndiacritics.store import BigramStore
-from vndiacritics.truecase import Truecaser, load_case_tables
+from vndiacritics.truecase import Truecaser, build_case_store, load_case_tables
 
 
 class Model:
@@ -48,24 +48,51 @@ class Model:
         # calibrated for the 2017 corpus; a different corpus must carry its own
         # measured K in model.json (see docs/reports/2026-10-25-corpus-v2.md).
         conf_k: int | None = None
+        settings: dict = {}
         model_json = d / "model.json"
         if model_json.exists():
-            conf_k = int(json.loads(model_json.read_text(encoding="utf-8"))["bigram_conf_k"])
+            settings = json.loads(model_json.read_text(encoding="utf-8"))
+            conf_k = int(settings["bigram_conf_k"])
+        # Optional trigram table (scripts/build_trigrams.py). Absent, the
+        # decoder stays first-order; trigram_k is measured per corpus like K.
+        trigram = None
+        tri_path = d / "tri.trie"
+        if tri_path.exists() and tri_path.with_suffix(".meta.json").exists():
+            trigram = BigramStore.load(tri_path)
         # Case statistics are optional: present in corpus v2 (case.tsv), absent
         # in the 2017 corpus. Built lazily on the first case="correct" call —
         # loading them costs seconds and gigabytes, and default-mode users
         # never pay it. case="correct" raises a helpful error without them.
         truecaser_factory = None
+        case_evidence = None
         if (d / "case.tsv").exists():
             truecaser_factory = lambda: Truecaser(load_case_tables(d))
+            case_evidence = _case_evidence(d)
         restorer = Restorer(
             unigram,
             CandidateIndex(unigram),
             store,
             bigram_conf_k=conf_k,
             truecaser_factory=truecaser_factory,
+            trigram=trigram,
+            trigram_k=int(settings.get("trigram_k", 1000)),
+            case_evidence=case_evidence,
+            # Measured with the trigram decoder only; the bigram decoder keeps
+            # the reference values. model.json may override both.
+            unk_scale=float(settings.get("unk_scale", 0.7 if trigram else 1.0)),
+            trigram_weight=float(settings.get("trigram_weight", 0.8)),
+            trigram_hit_bonus=float(settings.get("trigram_hit_bonus", 0.5)),
         )
         return cls(restorer)
 
     def restore(self, text: str, case: str = "preserve") -> str:
         return self._restorer.restore(text, case=case)
+
+
+def _case_evidence(d: Path) -> BigramStore:
+    """The decoder's case evidence: a compact trie over the truecaser's tables
+    (about 1/20 of its dicts), built once like bi.trie."""
+    path = d / "case.trie"
+    if not path.exists() or not path.with_suffix(".meta.json").exists():
+        build_case_store(d, path)
+    return BigramStore.load(path)

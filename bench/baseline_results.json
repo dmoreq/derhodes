@@ -1,24 +1,13 @@
 {
-  "in_domain": {
-    "accuracy": 0.9601,
-    "sent_per_s": 2300
-  },
-  "out_domain": {
-    "accuracy": 0.9524,
-    "sent_per_s": 3214
-  },
-  "in_domain_runs": [
-    2239,
-    2259,
-    2307,
-    2307,
-    2300
-  ],
-  "out_domain_runs": [
-    3144,
-    3217,
-    3214,
-    3161,
-    3229
+  "data": "/Users/quy.doan/Workspace/personal/vietnam-accent/vndiacritics/data",
+  "gold": "/Users/quy.doan/Workspace/personal/vietnam-accent/vndiacritics/data/eval_dev.txt",
+  "sentences": 3000,
+  "accuracy": 0.9708,
+  "normalized": 0.9721,
+  "sent_per_s": 506,
+  "runs": [
+    506,
+    469,
+    536
   ]
 }

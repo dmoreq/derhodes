@@ -1,11 +1,26 @@
-"""Accuracy gates. Two tokenisations are pinned because they answer different questions:
+"""Accuracy gates, measured on the shipped register-balanced corpus built from the
+train split only (docs/reports/2026-12-19-data-and-test-review.md). Every threshold
+sits at the lower 95% sentence-bootstrap bound: a change must lose more than
+sampling noise to fail.
 
-- `split_sentences` (normalise then split): the package's own pipeline, 8995 tokens.
-- bare line split: the reference measurement's pipeline, 9085 tokens.
+The public nrl-ai/vn-diacritic-eval gold is graded through two tokenisations,
+because they answer different questions:
+
+- `split_sentences` (normalise then split): the package's own pipeline.
+- bare line split: punctuation stays attached, the harsher case.
 
 Both must clear the threshold; a change that helps one and hurts the other is a bug,
-not a gain. Thresholds measured on the shipped register-balanced corpus
-(docs/reports/2026-10-26-single-corpus.md).
+not a gain.
+
+The held-out dev gate grades `eval_dev.txt` (scripts/make_eval.py). It is the one
+gold no tuning has touched, besides `eval_test.txt`, which CI never reads: test is
+graded once per release with bench/holdout_eval.py --split test. The external gate
+grades `eval_external.txt` (scripts/make_external_eval.py): sources the tables never used.
+The trigram blend (trigram_k, state beam, min-count), the case-evidence weights,
+unk_scale, trigram_weight and trigram_hit_bonus were chosen on external minus its 393 sentences shared with
+nrl-ai (24 Tatoeba, 369 UD-VTB = literary_800). The restart prior
+was chosen over a punctuation bridge after both were graded on nrl-ai, so nrl-ai is
+no longer fully untouched (docs/reports/2026-12-19-data-and-test-review.md, 4.5).
 """
 
 import os
@@ -29,8 +44,9 @@ else:
     pytestmark = pytest.mark.skipif(not CORPUS.exists(), reason="corpus not recovered")
 
 ROOT = Path(__file__).resolve().parents[1]
-IN_DOMAIN = ROOT / "vndiacritics" / "data" / "in_domain.txt"
-OUT_DOMAIN = ROOT / "bench" / "data" / "diacritic_eval_v0.txt"
+EVAL_DEV = ROOT / "vndiacritics" / "data" / "eval_dev.txt"
+EVAL_EXTERNAL = ROOT / "vndiacritics" / "data" / "eval_external.txt"
+EVAL_NRL = ROOT / "vndiacritics" / "data" / "eval_nrl.txt"
 
 
 @pytest.fixture(scope="module")
@@ -38,15 +54,6 @@ def model():
     from vndiacritics.model import Model
 
     return Model.load()
-
-
-def _grade_split(model, gold_path):
-    from vndiacritics.eval import score, split_sentences
-    from vndiacritics.normalize import nfc, strip_accent_keep_case
-
-    gold = [nfc(s) for s in split_sentences(Path(gold_path).read_text(encoding="utf-8"))]
-    pred = [model.restore(strip_accent_keep_case(g)) for g in gold]
-    return score(gold, pred)
 
 
 def _grade_lines(model, gold_path):
@@ -63,29 +70,58 @@ def _grade_lines(model, gold_path):
     return score(lines, pred)
 
 
-def test_in_domain_split_pipeline(model):
-    r = _grade_split(model, IN_DOMAIN)
+def _need(path: Path) -> None:
+    if not path.exists():
+        pytest.skip(f"{path.name} not built; run ./scripts/fetch_corpus.sh")
+
+
+def test_nrl_split_pipeline(model):
+    """nrl-ai/vn-diacritic-eval, 4 splits as published: 93.96% [93.50, 94.39]."""
+    _need(EVAL_NRL)
+    r = _grade_registers(model, EVAL_NRL)
     assert r.skipped == 0
-    assert r.total == 8995
-    assert r.accuracy >= 0.9485  # measured 94.96% on the shipped mixture
+    assert r.total == 19_534
+    assert r.accuracy >= 0.9350
 
 
-def test_in_domain_reference_pipeline(model):
-    """Line-split: 95.00% on the shipped mixture."""
-    r = _grade_lines(model, IN_DOMAIN)
+def test_nrl_reference_pipeline(model):
+    _need(EVAL_NRL)
+    r = _grade_lines(model, EVAL_NRL)
     assert r.skipped == 0
-    assert r.total == 9085
-    assert r.accuracy >= 0.9490  # measured 95.00%
+    assert r.accuracy >= 0.9350
 
 
-def test_out_of_domain_split_pipeline(model):
-    r = _grade_split(model, OUT_DOMAIN)
+def test_held_out_dev(model):
+    """Train-split tables on held-out documents: 97.55% [97.38, 97.72], 55,399 tokens.
+
+    The threshold sits at the lower 95% bound: a change must lose more than
+    sampling noise to fail.
+    """
+    _need(EVAL_DEV)
+    r = _grade_registers(model, EVAL_DEV)
     assert r.skipped == 0
-    assert r.accuracy >= 0.9625  # measured 96.38%
+    assert r.total > 50_000
+    assert r.accuracy >= 0.9738
 
 
-def test_out_of_domain_reference_pipeline(model):
-    """Line-split keeps punctuation attached, which is the harsher case: 95.88%."""
-    r = _grade_lines(model, OUT_DOMAIN)
+def test_external(model):
+    """Sources the tables never used (Tatoeba, UD-VTB): 94.39% [94.08, 94.69], 41,669 tokens.
+
+    Threshold at the lower 95% bound, as for dev. trigram_k was chosen on it (see
+    the module docstring), so this gate guards against regressions only.
+    """
+    _need(EVAL_EXTERNAL)
+    r = _grade_registers(model, EVAL_EXTERNAL)
     assert r.skipped == 0
-    assert r.accuracy >= 0.9575  # measured 95.88%
+    assert r.total > 40_000
+    assert r.accuracy >= 0.9408
+
+
+def _grade_registers(model, path: Path):
+    """One sentence per line, graded as bench/holdout_eval.py grades it."""
+    from vndiacritics.eval import read_registers, score
+    from vndiacritics.normalize import strip_accent_keep_case
+
+    regs = read_registers(path.read_text(encoding="utf-8"))
+    gold = [g for lines in regs.values() for g in lines]
+    return score(gold, [model.restore(strip_accent_keep_case(g)) for g in gold])

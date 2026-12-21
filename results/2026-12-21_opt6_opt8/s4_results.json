@@ -1,0 +1,66 @@
+{
+  "task": "cpu-onnx",
+  "n_eval": 150,
+  "cpu_threads": 2,
+  "results": {
+    "baseline_v4_cpu": {
+      "acc": 97.0064,
+      "errs": 47,
+      "skipped": 0,
+      "mean_ms": 4.941
+    },
+    "opt5_tv2_onnx_int8_cpu": {
+      "acc": 99.1083,
+      "errs": 14,
+      "skipped": 0,
+      "mean_ms": 9.26,
+      "p50_ms": 8.51,
+      "p95_ms": 14.66,
+      "size_mb": 47.1,
+      "rss_mb": 1912.9
+    },
+    "opt8_int8_B8_tau5": {
+      "acc": 99.4904,
+      "errs": 8,
+      "skipped": 0,
+      "fast_pct": 36.0,
+      "mean_ms": 178.77,
+      "p50_ms": 177.16,
+      "p95_ms": 422.39,
+      "rss_mb": 2316.5,
+      "hwm_mb": 2379.9
+    },
+    "opt8_int8_B8_tau4": {
+      "acc": 99.4904,
+      "errs": 8,
+      "skipped": 0,
+      "fast_pct": 52.67,
+      "mean_ms": 125.04,
+      "p50_ms": 14.16,
+      "p95_ms": 366.69,
+      "rss_mb": 2316.5,
+      "hwm_mb": 2380.2
+    },
+    "opt8_int8_B16_tau5": {
+      "acc": 99.4904,
+      "errs": 8,
+      "skipped": 0,
+      "fast_pct": 36.0,
+      "mean_ms": 205.84,
+      "p50_ms": 170.37,
+      "p95_ms": 637.27,
+      "rss_mb": 2376.0,
+      "hwm_mb": 2572.3
+    }
+  },
+  "onnx_sizes_mb": {
+    "tv2_fp32": 0.8,
+    "tv2_int8": 47.1,
+    "l2r_fp32": 0.6,
+    "l2r_int8": 42.9,
+    "r2l_fp32": 0.6,
+    "r2l_int8": 42.9,
+    "opt8_total_int8": 132.8
+  },
+  "rss_after_ort_int8_mb": 1912.9
+}

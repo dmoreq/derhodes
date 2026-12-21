@@ -1,0 +1,7 @@
+# Sentences scripts/make_eval.py never writes: near duplicates of public
+# Vietnamese diacritic sets (>= 50% of their word 6-grams, or the whole
+# sentence, occur in that set). Column 1: first 16 hex digits of
+# sha256(make_eval.key(sentence)); column 2: reason. No sentence text.
+f910314fae160760	near duplicate of Tatoeba (OPUS v2023-04-12); was dev, conversational
+39a4cb565058b25f	near duplicate of Owennn298/vietnamese-diacritics-restoration; was test, encyclopedic
+3c75bf96c6911432	near duplicate of Tatoeba (OPUS v2023-04-12); was test, conversational

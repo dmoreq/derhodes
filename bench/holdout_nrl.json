@@ -1,0 +1,67 @@
+{
+  "business (nrl-ai)": {
+    "sentences": 55,
+    "tokens": 777,
+    "errors": 18,
+    "accuracy": 0.9768,
+    "ci95": [
+      0.964,
+      0.9872
+    ],
+    "normalized": 0.9846,
+    "sentence_accuracy": 0.7455,
+    "skipped": 0
+  },
+  "formal (nrl-ai, UDHR)": {
+    "sentences": 72,
+    "tokens": 2101,
+    "errors": 22,
+    "accuracy": 0.9895,
+    "ci95": [
+      0.9831,
+      0.9951
+    ],
+    "normalized": 0.9895,
+    "sentence_accuracy": 0.8333,
+    "skipped": 0
+  },
+  "conversational (nrl-ai, Tatoeba)": {
+    "sentences": 300,
+    "tokens": 2799,
+    "errors": 122,
+    "accuracy": 0.9564,
+    "ci95": [
+      0.947,
+      0.9655
+    ],
+    "normalized": 0.9571,
+    "sentence_accuracy": 0.72,
+    "skipped": 0
+  },
+  "literary (nrl-ai, UD-VTB test)": {
+    "sentences": 800,
+    "tokens": 13857,
+    "errors": 1018,
+    "accuracy": 0.9265,
+    "ci95": [
+      0.921,
+      0.9319
+    ],
+    "normalized": 0.9268,
+    "sentence_accuracy": 0.3925,
+    "skipped": 0
+  },
+  "_overall": {
+    "sentences": 1227,
+    "tokens": 19534,
+    "errors": 1180,
+    "accuracy": 0.9396,
+    "ci95": [
+      0.935,
+      0.9439
+    ],
+    "normalized": 0.9402,
+    "sentence_accuracy": 0.5143,
+    "skipped": 0
+  }
+}

@@ -1,10 +1,10 @@
 # Cased evaluation set v0 for the truecaser (case="correct" mode).
-# License: CC0 (self-authored, 2026-10-25). Analogous to diacritic_eval_v0.txt:
+# License: CC0 (self-authored, 2026-10-25). Same format as the other golds:
 # `# === register: X ===` markers, one sentence per line, no trailing spaces.
 # Grading contract: input is fully lowercased and accent-stripped
 # (strip_accent); the model must restore BOTH diacritics and letter case;
 # scoring is case-sensitive token accuracy via eval.score(case_sensitive=True).
-# Registers mirror diacritic_eval_v0 so per-register deltas are comparable.
+# Registers mirror nom-vn's diacritic_eval_v0 (nrl-ai/vn-diacritic-eval business_55).
 
 # === register: news ===
 Hà Nội sẽ có thêm ba tuyến đường sắt đô thị trước năm 2035.

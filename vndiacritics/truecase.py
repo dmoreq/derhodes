@@ -40,6 +40,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from vndiacritics.store import BigramStore
+
 # Measured on bench/data/cased_eval_v0.txt (2026-10-25, auto-K): 88.89% at 8,
 # 90.22% at 32, 90.38% at 64, saturating at 64. Below 64, sentence-initial
 # content words whose lowercase usage dominates ("Bên", "Ngày") lose their
@@ -108,6 +110,33 @@ def load_case_tables(directory: Path) -> CaseStats:
             stats.bigrams[key] = count
     _load_gazetteer(Path(directory), stats)
     return stats
+
+
+def _case_evidence_items(directory: Path):
+    """Yield the decoder's case-evidence keys (see Restorer case notes).
+
+    lowercase form -> lowercase count; title form -> mid-sentence title count
+    (cap minus sentence-initial); "Prev Title" -> cased-bigram count, kept only
+    when both words are letters and the second is title case, the one shape
+    the decoder looks up. Unigram keys never contain a space, so the three
+    key kinds cannot collide.
+    """
+    for key, (lo, ca, _ac, ini) in _read_count_rows(Path(directory) / "case.tsv", 5):
+        yield key, lo
+        if ca > ini:
+            yield _title(key), ca - ini
+    bi_path = Path(directory) / "case_bi.tsv"
+    if not bi_path.exists():
+        return
+    for key, (count,) in _read_count_rows(bi_path, 2):
+        prev, sep, cur = key.partition(" ")
+        if sep and prev.isalpha() and cur.isalpha() and cur == _title(cur.lower()):
+            yield key, count
+
+
+def build_case_store(directory: Path, path: Path) -> None:
+    """Write the decoder's case-evidence trie from case.tsv and case_bi.tsv."""
+    BigramStore.build(_case_evidence_items(directory), path)
 
 
 def _ends_sentence(raw: str) -> bool:

@@ -36,6 +36,7 @@ def test_parse_count_table_handles_crlf(tmp_path):
 )
 def test_load_unigram_real_corpus():
     g = load_unigram()
-    # The shipped mixture (lite profile): ~2.97M types across four sources.
-    assert len(g) >= 2_900_000
+    # The shipped mixture (lite profile, train split): ~2.89M types across four
+    # sources; holding out 4% of the documents removed ~77k rare types.
+    assert len(g) >= 2_850_000
     assert g["công"] > 1_000_000

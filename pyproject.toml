@@ -1,12 +1,28 @@
 [project]
 name = "vndiacritics"
-version = "0.3.0"
-description = "Vietnamese diacritic restoration"
+version = "0.4.0"
+description = "Vietnamese diacritic restoration: bigram/trigram Viterbi, pure Python, CPU only"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Quy Doan" }]
+keywords = ["vietnamese", "diacritics", "nlp", "viterbi"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Natural Language :: Vietnamese",
+    "Topic :: Text Processing :: Linguistic",
+]
 requires-python = ">=3.11"
 dependencies = ["marisa-trie>=1.2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+research = ["torch>=2.4", "numpy>=1.26"]
+
+[project.urls]
+Homepage = "https://github.com/dmoreq/vndiacritics"
+Issues = "https://github.com/dmoreq/vndiacritics/issues"
 
 [project.scripts]
 vndiacritics = "vndiacritics.cli:main"
@@ -23,6 +39,9 @@ packages = ["vndiacritics"]
 # describe. Exclude the data tree explicitly and let Model.load() raise an
 # instruction instead.
 exclude = ["vndiacritics/data/**"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["vndiacritics/data/**", ".complexipy_cache", ".tmp", ".engram", "dist", "Vietnamese-Accent-Prediction", "*.tar.xz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
