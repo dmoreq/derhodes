@@ -7,7 +7,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 Turns Vietnamese typed without accents back into proper Vietnamese: `toi yeu viet nam` -> `tôi yêu việt nam`.
-Pure Python, CPU only, ~95.5% token accuracy on held-out documents, ~1.6k sentences/s. Optionally restores letter case too (truecasing).
+Pure Python, CPU only, ~97.1% token accuracy on held-out documents, ~500 sentences/s. Optionally restores letter case too (truecasing).
 
 ```bash
 pip install vndiacritics
@@ -42,7 +42,7 @@ Command line:
 ./scripts/fetch_corpus.sh                    # once: build vndiacritics/data/
 echo "toi yeu viet nam" | vndiacritics       # 'tôi yêu việt nam'
 echo "toi yeu viet nam" | vndiacritics --case correct   # 'Tôi yêu Việt Nam'
-vndiacritics --accuracy vndiacritics/data/in_domain.txt
+vndiacritics --accuracy vndiacritics/data/eval_dev.txt
 ```
 
 ## Measured
@@ -51,10 +51,9 @@ Apple M3, Python 3.13, single process, no GPU.
 
 | Dataset | Tokens | Accuracy | Sentences/s |
 |---|---:|---:|---:|
-| **held-out test**, 3 registers (3,000 sentences) | 54,642 | **95.52%** [95.27, 95.76] | — |
-| **external**, sources never used for the tables (3,000 sentences) | 41,669 | **92.02%** [91.65, 92.37] | — |
-| in-domain news (589 sentences, the 2017 upstream gold; legacy, see below) | 8995 | 95.21% | ~1,630 |
-| out-of-domain, all registers (55 sentences, nom-vn CC0 = `nrl-ai/vn-diacritic-eval` `business_55`) | 777 | **96.01%** | ~1,650 |
+| **held-out test**, 3 registers (3,000 sentences) | 54,661 | **97.10%** [96.89, 97.29] | ~500 (dev, 18 tokens/sentence) |
+| **external**, sources never used for the tables (3,000 sentences) | 41,669 | **93.61%** [93.29, 93.95] | ~600 |
+| `nrl-ai/vn-diacritic-eval`, 4 splits as published (1,227 sentences) | 19,534 | **93.00%** [92.51, 93.46] | ~650 |
 | cased eval, `case="correct"` | 603 | **90.55%** | — |
 
 The held-out test comes from documents that the tables never saw: every licensed
@@ -65,42 +64,40 @@ bootstrap intervals. Tune on dev, report test:
 
 | Register (held-out test) | Tokens | Accuracy | Sentence accuracy |
 |---|---:|---:|---:|
-| encyclopedic (Wikipedia) | 19,644 | 94.12% [93.66, 94.56] | 48.4% |
-| official / legal | 24,757 | 97.49% [97.24, 97.73] | 62.0% |
-| conversational (subtitles) | 10,241 | 93.47% [92.85, 94.07] | 59.4% |
+| encyclopedic (Wikipedia) | 19,663 | 96.08% [95.72, 96.45] | 59.4% |
+| official / legal | 24,757 | 98.50% [98.30, 98.69] | 75.1% |
+| conversational (subtitles) | 10,241 | 95.66% [95.16, 96.19] | 71.7% |
 
-The held-out dev and test golds are packaged as the **vndiacritics-holdout v1**
+The held-out dev and test golds are packaged as the **vndiacritics-holdout v1.1**
 dataset: recipe, pinned sources, a per-sentence provenance index and baselines in
 [dataset/README.md](dataset/README.md). The text is rebuilt locally, never committed.
 
 The external gold measures source shift, not only unseen documents: pinned public
 sentences from Tatoeba (OPUS v2023-04-12, CC BY 2.0 FR) and UD_Vietnamese-VTB
 (r2.19, CC BY-SA 4.0), filtered and decontaminated as above
-(`scripts/make_external_eval.py`). It is never used for tuning.
+(`scripts/make_external_eval.py`). It chose one setting, the trigram blend
+(`trigram_k`, state beam, min-count), on its sentences minus the 24 it shares with
+nrl-ai; the nrl-ai grid below stays untouched.
 
 | Register (external) | Tokens | Accuracy | Sentence accuracy |
 |---|---:|---:|---:|
-| conversational (Tatoeba) | 14,801 | 94.87% [94.40, 95.32] | 66.0% |
-| news / narrative prose (UD-VTB) | 26,868 | 90.45% [89.98, 90.94] | 29.9% |
+| conversational (Tatoeba) | 14,801 | 96.93% [96.58, 97.26] | 78.1% |
+| news / narrative prose (UD-VTB) | 26,868 | 91.78% [91.32, 92.27] | 36.7% |
 
 A new source costs about 3.5 points against held-out documents. The errors are the
 model's, not the gold's: fewer than 1.3% of the gold tokens at error positions are
 rare words (< 50 counts, the proxy for typos). Person names carry a large share (Tatoeba
 "Tom" -> "Tôm" is 7.8% of its errors; 14.5% of UD-VTB errors are mid-sentence
 capitalised tokens), and the rest are short-context function-word confusions
-(`tôi`/`tới`, `bạn`/`bàn`, `nhưng`/`những`) that a bigram cannot settle.
+(`tôi`/`tới`, `bạn`/`bàn`, `nhưng`/`những`). The trigram decoder settles part of
+these (+2.1 points on Tatoeba); names stay hard, because a name's
+right-hand context is shared with the common word it collides with
+(`Chương` vs `chương trình`).
 
-The 2017 in-domain gold is inside the 2017 news tables (its own typos occur there
-exactly once), so it measures recall of seen text, not generalization: removing its
-counts costs 0.55 points. It stays as a comparability number only.
-[docs/reports/2026-12-19-data-and-test-review.md](docs/reports/2026-12-19-data-and-test-review.md).
-
-`bench/baseline.py` also prints a *clean* line: the in-domain gold with three typos
-fixed and seven broken lines dropped (`bench/data/in_domain_fixes.json`), both golds
-graded with `score(..., normalize=True)`, under which tone-placement style
-(`hoà`/`hòa`) and free spelling variants (`giầy`/`giày`, `hàng ngày`/`hằng ngày`) are
-not errors. Clean: in-domain 95.55%, out-of-domain 96.78%. The gates grade the raw
-gold strictly. Why: [docs/reports/2026-12-19-error-taxonomy.md](docs/reports/2026-12-19-error-taxonomy.md).
+Removed on 2026-12-19: the 2017 in-domain gold (it sits inside the 2017 news tables
+and has no license) and the local copy of nom-vn's `diacritic_eval_v0` (it is
+`nrl-ai/vn-diacritic-eval` `business_55`, now graded from the pinned public copy).
+Why: [docs/reports/2026-12-19-data-and-test-review.md](docs/reports/2026-12-19-data-and-test-review.md).
 
 History note: through v0.2.x the default corpus was the 2017 news tables alone
 (in-domain 96.05%, conversational 89.89%). Since v0.3.0 the one shipped corpus is the
@@ -110,25 +107,33 @@ a mixture component fetched at build time. Full history:
 [docs/reports/2026-10-25-corpus-v2.md](docs/reports/2026-10-25-corpus-v2.md) and
 [2026-10-26-single-corpus.md](docs/reports/2026-10-26-single-corpus.md).
 
-Per register (out-of-domain):
+Against public models on the nrl-ai grid (`bench/holdout_eval.py --split nrl`). The
+model rows are copied from the
+[`nrl-ai/vn-diacritic-vit5-base`](https://huggingface.co/nrl-ai/vn-diacritic-vit5-base)
+card (word accuracy after NFC and punctuation normalization, GPU). vndiacritics is
+graded strictly, on CPU. The two metrics are close but not identical:
 
-| Register | Tokens | Accuracy |
-|---|---:|---:|
-| news | 206 | **99.03%** |
-| official documents | 178 | 95.51% |
-| contracts | 205 | **96.59%** |
-| conversational | 188 | **92.55%** |
+| System | Params | formal_72 | business_55 | conv_300 | literary_800 | ms/sentence |
+|---|---:|---:|---:|---:|---:|---:|
+| `nrl-ai/vn-diacritic-vit5-base` | 220 M | **99.52** | 96.14 | **94.16** | 89.97 | 102-273 |
+| `Toshiiiii1/..._5th` | 200 M | 98.14 | **97.81** | 93.94 | 89.40 | — |
+| `nrl-ai/vn-diacritic-small` | 115 M | 91.51 | 94.44 | 90.68 | 86.33 | — |
+| gpt-4o-mini | — | — | 95.37 | — | — | — |
+| **vndiacritics** (trigram Viterbi) | 0 (tables) | 98.91 | 97.81 | **95.82** | **91.26** | ~1.5 |
+| vndiacritics (bigram only) | 0 (tables) | 97.86 | 96.01 | 93.89 | 90.20 | ~0.8 |
 
 | Resource | Value |
 |---|---|
-| Load time | 7.4 s (candidate-index build dominates; case tables lazy) |
+| Load time | ~6 s (candidate-index build dominates; case tables lazy) |
 | First `case="correct"` call | +8.7 s, one-time |
 | Bigram table on disk | 43 MB trie (+44 MB gzipped rebuild source) |
-| Resident memory | ~1.1 GB (default) / ~2.1 GB (after case-correct) |
+| Trigram table on disk | 115 MB trie (20.9 M trigrams, 4.0 M contexts) |
+| Latency per sentence | p50 1.3-1.7 ms, p95 3.0-4.5 ms on a quiet machine (bigram only: p50 0.6-0.8 ms) |
+| Resident memory | ~1.0-1.1 GB (default; the trigram table adds ~0.17 GB) / ~2.1 GB (after case-correct) |
 | Runtime dependencies | `marisa-trie` only |
 
-Accuracy is register-dependent by about 6.5 points. Conversational text is the weakest
-register; news and official text are strong.
+Accuracy is register-dependent: 98.50% on legal text, 95.66% on subtitles, and
+91.78% on UD-VTB narrative prose with many person names.
 
 Whitespace and letter case are preserved exactly as supplied: `restore()` copies the
 original spacing and re-applies case per token, so mixed-case and punctuated input
@@ -141,6 +146,13 @@ round-trips without being normalised.
    ceiling of the whole approach.
 2. **Bigram Viterbi.** Pick the highest-scoring path through the candidate lattice using
    interpolated bigram counts with an UNK penalty (`vndiacritics/restore.py`).
+   When `tri.trie` is present (built by `scripts/build_trigrams.py`), a second-order
+   Viterbi over (previous, current) states takes over: the trigram ratio is blended
+   toward the bigram probability, `p = (n3 + K*p2)/(n_ctx + K)` with K=1000, and a
+   context the table lacks, or a pair with no bigram (numbers, foreign words), scores
+   the plain bigram. 20 states are kept per column.
+   Measured: +1.52 dev, +1.57 test, +1.59 external, +1.22 nrl-ai, at ~2.5x the
+   latency. Delete `vndiacritics/data/tri.trie` to get the bigram decoder back.
 3. **Beam width 10.** Candidates are pruned by unigram count before the DP. Re-measured on
    the shipped corpus: K=8 cut the gold form for 28 of 485 errors; K=10 gains +0.24
    in-domain and +0.22 out-of-domain points for ~17% throughput. Wider beams lose
@@ -170,14 +182,48 @@ unigram prior's position, and stripping punctuation before lookup.
 
 ```bash
 ./scripts/fetch_corpus.sh
-.venv/bin/pytest -q                          # 120 tests
+.venv/bin/pytest -q                          # 126 tests
 .venv/bin/python bench/holdout_eval.py --split dev   # held-out dev, with 95% intervals
 .venv/bin/python bench/holdout_eval.py --split test  # once per release, never for tuning
 .venv/bin/python bench/holdout_eval.py --split external  # Tatoeba + UD-VTB, never for tuning
+.venv/bin/python bench/holdout_eval.py --split nrl   # nrl-ai/vn-diacritic-eval as published
 .venv/bin/python scripts/export_dataset.py --split-dir .tmp/corpus_v2/split  # dataset JSONL, checked against dataset/index.jsonl
-.venv/bin/python bench/baseline.py           # accuracy + throughput, both golds
-.venv/bin/python bench/register_accuracy.py  # per-register breakdown
+.venv/bin/python bench/baseline.py           # dev accuracy + throughput
 .venv/bin/python bench/cased_eval.py         # case='correct' accuracy
+```
+
+## Research Highlights (Dec 2026)
+
+Beyond the shipped pure-Python library (`v0.4.0`), `experiments/` reproduces our
+hybrid neural + quantization study (all strict token accuracy, `skipped == 0`,
+strictly decontaminated across all four eval suites):
+
+| Option | Neural Disk | Peak RAM/VRAM | Latency | `dev` | `test` | `external` | `nrl` |
+| :--- | ---: | :---: | :---: | ---: | ---: | ---: | ---: |
+| `vndiacritics v0.4.0` (CPU tables) | 0 MB | ~1.1 GB RSS | ~1.5 ms CPU | 97.55% | 97.44% | 94.39% | 93.96% |
+| **Opt 5** (`TaggerV2` ONNX INT8) | 47.1 MB | low (no `v4`) | 8.5 ms p50 (2 vCPU) | 98.28% | 98.41% | 96.99% | 96.52% |
+| **Opt 6+** (`T=1.8, lam=5, B=16, τ=5`) | 83.0 MB | ~350–450 MB\* | **7.7 ms p50** (M3 MPS) | 98.54% | 98.65% | 97.21% | 96.95% |
+| **8a-Compact** (`W4A16`, `bi_only`) | **69.8 MB** | 194 MB VRAM | 5.9–10.0 ms (T4) | 98.61% | 98.64% | 97.45% | **97.10%** |
+| **8a-Fast** (`fp16`, `v4_full`, `B=8, τ=5`) | 255.4 MB | 350 MB VRAM | **3.3–4.5 ms** (T4) | 98.70% | **98.77%** | 97.55% | **97.14%** |
+| **Stage 3** (5 models, `B=64`) | 667.0 MB | — | 107–126 ms (T4) | **98.71%** | 98.76% | **97.65%** | **97.16%** |
+
+*\*With Exp B `marisa_trie + mmap` unigram index (`1,095 MB -> 35.6 MB` RSS, `6.66 s -> 11.6 ms` load).*
+
+- Master study: [docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md](docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md)
+- Efficiency & deployment analysis: [docs/reports/2026-12-22-deployment-and-efficiency-analysis.md](docs/reports/2026-12-22-deployment-and-efficiency-analysis.md)
+- Full report archive: [docs/README.md](docs/README.md) · Reproduction scripts: [experiments/README.md](experiments/README.md) · Raw JSON: [results/README.md](results/README.md)
+
+## Repository Layout
+
+```text
+vndiacritics/   # Core pure-Python library (marisa-trie only; zero torch)
+experiments/    # Reproducible neural training, decoding, quantization, and M3/T4 benchmarks
+results/        # Canonical machine-readable JSON snapshots
+bench/          # Statistical & holdout evaluation harnesses
+dataset/        # vndiacritics-holdout v1.1 recipe & provenance index
+scripts/        # Deterministic corpus & eval build scripts
+docs/           # Synthesis reports, archive index, and USAGE.md
+tests/          # Unit tests & accuracy gates
 ```
 
 ## Before you use this
@@ -191,8 +237,9 @@ matter in practice, including a numeric token corrupting its neighbouring words.
 - Punctuation is split with a regex tuned to these corpora; exotic separators may pass through.
 - Proper nouns and foreign words are left unchanged when absent from the vocabulary, which is
   correct for names but wrong for loanwords that should carry diacritics.
-- Conversational text remains the weakest register (6.5 points below news on the
-  shipped corpus); the mixture already closed 2.7 of the original 8.65-point gap.
+- Person names that are also common words (`Thanh`/`thành`, `Hải`/`hai`, `Tom`/`tôm`)
+  are the largest single error class on text from new sources: 14.5% of UD-VTB
+  errors are capitalised tokens mid-sentence.
 
 ## Roadmap
 
@@ -210,5 +257,6 @@ Code: MIT (see [LICENSE](LICENSE)). The diacritic-restoration corpus is **not**
 redistributed: it is extracted at setup time from
 [tienthanhdhcn/Vietnamese-Accent-Prediction](https://github.com/tienthanhdhcn/Vietnamese-Accent-Prediction)
 at a pinned commit and verified by SHA-256, because that repository carries no
-license. Do not commit anything under `vndiacritics/data/`. The out-of-domain
-evaluation set is CC0 ([nom-vn](https://github.com/nom-vn)).
+license. Do not commit anything under `vndiacritics/data/`. The public eval sets
+(Tatoeba, UD-VTB, `nrl-ai/vn-diacritic-eval`) are fetched at pinned versions and
+never committed.

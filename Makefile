@@ -15,10 +15,10 @@ install-dev:
 	./scripts/fetch_corpus.sh
 
 format:
-	ruff format vndiacritics tests bench
+	ruff format vndiacritics tests bench experiments
 
 lint:
-	ruff check vndiacritics tests bench
+	ruff check vndiacritics tests bench experiments
 
 test:
 	pytest tests -q

@@ -1,0 +1,115 @@
+{
+  "hardware": "Apple M3 (16 GB)",
+  "v4_full_load_s": 7.2,
+  "v4_full_max_rss_mb": 1304.7,
+  "results": {
+    "opt6_orig_B32_mps": {
+      "device": "mps",
+      "dtype": "float16",
+      "beam": 32,
+      "tau": null,
+      "load_s": 0.83,
+      "max_rss_mb": 1525.7,
+      "b1": {
+        "n": 100,
+        "fast_pct": 0.0,
+        "mean_ms": 13.29,
+        "p50_ms": 11.44,
+        "p95_ms": 22.13,
+        "p99_ms": 31.77,
+        "em_ms": 8.32,
+        "bm_ms": 4.97
+      },
+      "b64": {
+        "n": 150,
+        "acc": 97.73,
+        "skipped": 0,
+        "fast_pct": 0.0,
+        "total_ms": 5.81,
+        "em_ms": 1.54,
+        "bm_ms": 4.27
+      }
+    },
+    "opt6_tau5_B16_mps": {
+      "device": "mps",
+      "dtype": "float16",
+      "beam": 16,
+      "tau": 5.0,
+      "load_s": 0.59,
+      "max_rss_mb": 1525.7,
+      "b1": {
+        "n": 100,
+        "fast_pct": 31.0,
+        "mean_ms": 8.35,
+        "p50_ms": 7.74,
+        "p95_ms": 14.88,
+        "p99_ms": 17.83,
+        "em_ms": 7.54,
+        "bm_ms": 0.81
+      },
+      "b64": {
+        "n": 150,
+        "acc": 97.69,
+        "skipped": 0,
+        "fast_pct": 24.7,
+        "total_ms": 1.87,
+        "em_ms": 1.4,
+        "bm_ms": 0.47
+      }
+    },
+    "opt6_tau5_B8_mps": {
+      "device": "mps",
+      "dtype": "float16",
+      "beam": 8,
+      "tau": 5.0,
+      "load_s": 0.63,
+      "max_rss_mb": 1525.7,
+      "b1": {
+        "n": 100,
+        "fast_pct": 31.0,
+        "mean_ms": 16.48,
+        "p50_ms": 11.31,
+        "p95_ms": 54.6,
+        "p99_ms": 89.55,
+        "em_ms": 15.71,
+        "bm_ms": 0.77
+      },
+      "b64": {
+        "n": 150,
+        "acc": 97.69,
+        "skipped": 0,
+        "fast_pct": 24.7,
+        "total_ms": 2.12,
+        "em_ms": 1.55,
+        "bm_ms": 0.57
+      }
+    },
+    "opt6_tau5_B8_cpu": {
+      "device": "cpu",
+      "dtype": "float32",
+      "beam": 8,
+      "tau": 5.0,
+      "load_s": 1.04,
+      "max_rss_mb": 1525.7,
+      "b1": {
+        "n": 50,
+        "fast_pct": 34.0,
+        "mean_ms": 40.08,
+        "p50_ms": 35.86,
+        "p95_ms": 74.61,
+        "p99_ms": 101.32,
+        "em_ms": 39.4,
+        "bm_ms": 0.67
+      },
+      "b64": {
+        "n": 150,
+        "acc": 97.69,
+        "skipped": 0,
+        "fast_pct": 24.7,
+        "total_ms": 12.85,
+        "em_ms": 11.63,
+        "bm_ms": 1.22
+      }
+    }
+  }
+}

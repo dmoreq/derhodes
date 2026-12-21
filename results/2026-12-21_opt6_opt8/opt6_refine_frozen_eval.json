@@ -1,0 +1,133 @@
+{
+  "tau_lock": 7.0,
+  "tau_sweep": {
+    "1.5": {
+      "acc": 97.2143,
+      "errs": 993,
+      "pass2_pct": 29.0
+    },
+    "2.5": {
+      "acc": 97.2002,
+      "errs": 998,
+      "pass2_pct": 39.6
+    },
+    "3.5": {
+      "acc": 97.1778,
+      "errs": 1006,
+      "pass2_pct": 51.1
+    },
+    "5.0": {
+      "acc": 97.1778,
+      "errs": 1006,
+      "pass2_pct": 68.9
+    },
+    "7.0": {
+      "acc": 97.2171,
+      "errs": 992,
+      "pass2_pct": 94.7
+    }
+  },
+  "evals": {
+    "pass1_greedy": {
+      "ext-tune": {
+        "acc": 97.2423,
+        "errs": 983,
+        "skipped": 0,
+        "ms": 0.34
+      },
+      "dev": {
+        "acc": 98.2798,
+        "errs": 953,
+        "skipped": 0,
+        "ms": 0.46
+      },
+      "test": {
+        "acc": 98.4084,
+        "errs": 870,
+        "skipped": 0,
+        "ms": 0.448
+      },
+      "external": {
+        "acc": 96.9834,
+        "errs": 1257,
+        "skipped": 0,
+        "ms": 0.382
+      },
+      "nrl": {
+        "acc": 96.524,
+        "errs": 679,
+        "skipped": 0,
+        "ms": 0.43
+      }
+    },
+    "pass2_greedy_nov4": {
+      "ext-tune": {
+        "acc": 97.2171,
+        "errs": 992,
+        "skipped": 0,
+        "pass2_pct": 94.7,
+        "ms": 0.645
+      },
+      "dev": {
+        "acc": 98.2599,
+        "errs": 964,
+        "skipped": 0,
+        "pass2_pct": 92.2,
+        "ms": 0.79
+      },
+      "test": {
+        "acc": 98.3754,
+        "errs": 888,
+        "skipped": 0,
+        "pass2_pct": 92.1,
+        "ms": 0.79
+      },
+      "external": {
+        "acc": 97.0026,
+        "errs": 1249,
+        "skipped": 0,
+        "pass2_pct": 95.2,
+        "ms": 0.669
+      },
+      "nrl": {
+        "acc": 96.5957,
+        "errs": 665,
+        "skipped": 0,
+        "pass2_pct": 96.5,
+        "ms": 0.724
+      }
+    },
+    "opt6_plus_v4_B16_t5": {
+      "ext-tune": {
+        "acc": 97.3938,
+        "errs": 929,
+        "skipped": 0,
+        "ms": 3.22
+      },
+      "dev": {
+        "acc": 98.4982,
+        "errs": 832,
+        "skipped": 0,
+        "ms": 3.743
+      },
+      "test": {
+        "acc": 98.6169,
+        "errs": 756,
+        "skipped": 0,
+        "ms": 3.654
+      },
+      "external": {
+        "acc": 97.185,
+        "errs": 1173,
+        "skipped": 0,
+        "ms": 3.266
+      },
+      "nrl": {
+        "acc": 96.908,
+        "errs": 604,
+        "skipped": 0,
+        "ms": 3.115
+      }
+    }
+  }
+}

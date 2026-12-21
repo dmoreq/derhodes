@@ -1,0 +1,15 @@
+{
+  "orig_uni_tsv_mb": 47.59,
+  "compact_dir_mb": 23.35,
+  "orig_vocab": 3127581,
+  "kept_vocab": 1345307,
+  "n_keys": 1269167,
+  "min_count": 2,
+  "orig_load_uni_s": 1.3,
+  "orig_build_idx_s": 5.36,
+  "orig_total_s": 6.66,
+  "orig_rss_after_uni_mb": 463.6,
+  "orig_rss_after_idx_mb": 1095.3,
+  "compact_load_s": 0.0116,
+  "compact_max_rss_mb": 35.6
+}
