@@ -2,6 +2,8 @@
 
 Usage guide: [USAGE.md](USAGE.md)
 
+The package was renamed from `vndiacritics` to `derhodes` on 2026-12-22. Dated reports and recorded results keep the old name.
+
 ## Synthesis Reports (Start Here)
 
 | Date | Report | Scope |

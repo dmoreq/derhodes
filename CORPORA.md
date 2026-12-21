@@ -1,6 +1,6 @@
 # CORPORA.md — data sources
 
-The shipped corpus (built into `vndiacritics/data/` by
+The shipped corpus (built into `derhodes/data/` by
 `scripts/fetch_corpus.sh`) is a register-balanced, cased mixture. No source is
 committed or redistributed: everything is downloaded into `.tmp/` at setup and
 rebuilt into tables. Update this file whenever a pinned URL or hash changes.
@@ -51,7 +51,7 @@ document, strict cleanliness filter, one sentence per template, and every
 sentence that also occurs in the train text is dropped, as is every sentence listed
 in `dataset/exclude.tsv` (3 near duplicates of public sets, by key hash, no text;
 the next candidate takes each place). Counts and SHA-256 are in
-`vndiacritics/data/eval_manifest.json`. The golds hold source text, so they are
+`derhodes/data/eval_manifest.json`. The golds hold source text, so they are
 never committed. Tune on dev; report test. A rebuild from the pinned sources
 must reproduce these SHA-256 values:
 

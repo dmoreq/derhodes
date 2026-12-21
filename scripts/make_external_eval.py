@@ -25,7 +25,7 @@ eval_external_manifest.json.
 
 Usage:
   python scripts/make_external_eval.py --split-dir .tmp/corpus_v2/split \
-      --fetch-dir .tmp/external --outdir vndiacritics/data
+      --fetch-dir .tmp/external --outdir derhodes/data
 """
 
 from __future__ import annotations

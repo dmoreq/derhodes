@@ -40,8 +40,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_corpus import _core, fold
 
-from vndiacritics.normalize import to_old_tone_style
-from vndiacritics.store import BigramStore
+from derhodes.normalize import to_old_tone_style
+from derhodes.store import BigramStore
 
 _MEMO_MAX = 4_000_000
 

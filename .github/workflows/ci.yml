@@ -19,6 +19,6 @@ jobs:
           python-version: ${{ matrix.python }}
       # The corpus is not in git; corpus-dependent tests skip themselves.
       - run: uv sync --extra dev
-      - run: uv run ruff check vndiacritics tests bench experiments
-      - run: uv run ruff format --check vndiacritics tests bench experiments
+      - run: uv run ruff check derhodes tests bench experiments
+      - run: uv run ruff format --check derhodes tests bench experiments
       - run: uv run pytest tests -q

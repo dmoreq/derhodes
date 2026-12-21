@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t d">
+<title id="t">deRhodes icon</title>
+<desc id="d">The Vietnamese letter o with circumflex and dot below. The letter is black and both marks are red.</desc>
+<rect width="512" height="512" rx="104" fill="#F4ECDC"/>
+<g transform="translate(25.6 22) scale(0.9)"><path fill="#1B1917" fill-rule="evenodd" d="M256 166C330 166 380 214 380 280S330 394 256 394 132 346 132 280 182 166 256 166ZM239 201C205 206 190 238 197 285 204 333 236 365 273 359 307 354 322 322 315 275 308 227 276 195 239 201Z"/><path fill="#C8321F" d="M238 46Q256 40 276 46C300 76 330 104 366 126Q358 146 340 156C308 142 278 122 254 98 232 122 204 142 172 156Q154 146 148 128C184 106 214 78 238 46Z"/><path fill="#C8321F" d="M258 412C281 411 296 424 296 443S279 477 256 478 217 465 217 446 235 413 258 412Z"/></g>
+</svg>

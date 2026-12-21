@@ -17,9 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from vndiacritics.eval import read_gold, score
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent_keep_case
+from derhodes.eval import read_gold, score
+from derhodes.model import Model
+from derhodes.normalize import strip_accent_keep_case
 
 
 def timed(model, sents, reps=5):
@@ -34,7 +34,7 @@ def timed(model, sents, reps=5):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", type=Path, default=ROOT / "vndiacritics/data")
+    ap.add_argument("--data", type=Path, default=ROOT / "derhodes/data")
     ap.add_argument("--gold", type=Path, default=None, help="default: <data>/eval_dev.txt")
     ap.add_argument("--tag", default="", help="suffix for the results file")
     ap.add_argument("--reps", type=int, default=5)

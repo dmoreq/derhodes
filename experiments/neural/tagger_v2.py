@@ -29,7 +29,7 @@ K_MAX = 16
 def _strip_acc(s: str) -> str:
     """Import strip_accent if available (local), else use bundled minimal fallback (Colab)."""
     try:
-        from vndiacritics.normalize import strip_accent
+        from derhodes.normalize import strip_accent
 
         return strip_accent(s)
     except ImportError:

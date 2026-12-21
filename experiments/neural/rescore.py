@@ -42,10 +42,10 @@ from lm_model import AccentedLM
 from lm_tok import BOS_ID, EOS_ID, PAD_ID, LMTokenizer
 from tagger_v2 import K_MAX, TaggerV2, build_tagger_tables
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
-from vndiacritics.restore import Restorer
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
+from derhodes.restore import Restorer
 
 
 def load_tagger_v2(

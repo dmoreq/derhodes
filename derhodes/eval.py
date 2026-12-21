@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from itertools import pairwise
 
-from vndiacritics.normalize import nfc, to_old_tone_style
+from derhodes.normalize import nfc, to_old_tone_style
 
 # Spellings that are both standard, so a mismatch between them is not a
 # restoration error. Pairs are keyed on the following word because the

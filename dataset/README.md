@@ -1,7 +1,7 @@
 # vndiacritics-holdout v1.1 (2026-12-19)
 
 A Vietnamese diacritic-restoration benchmark: 6,000 sentences (110,060 tokens) from
-three registers, taken from documents that the vndiacritics tables never saw. This
+three registers, taken from documents that the derhodes tables never saw. This
 repository does not hold the text. It holds the recipe, the pinned sources and a
 provenance index, so anyone can rebuild the dataset and check it sentence by sentence.
 
@@ -28,7 +28,7 @@ Use dev for tuning. Grade test once per release. Do not train on either split.
 
 1. **Document split.** `scripts/split_docs.py` puts each document into one split by
    `blake2b(f"{source}:{doc_id}") mod 100`: buckets 0-1 are test, 2-3 are dev, the rest
-   train. The vndiacritics tables count the train split only.
+   train. The derhodes tables count the train split only.
 2. **Sentence filter.** `scripts/make_eval.py` keeps sentences of 6-40 tokens. A
    sentence holds only letters, digits and `, - / %`, at most 50% capitals, and at
    least 40% of tokens with a diacritic. At most 2 sentences come from one document,
@@ -50,8 +50,8 @@ Use dev for tuning. Grade test once per release. Do not train on either split.
    per register that survive steps 3-4 are written.
 
 The input condition is full accent stripping with case kept
-(`vndiacritics.normalize.strip_accent_keep_case`). Grading is token accuracy,
-case-insensitive, one sentence per line (`vndiacritics.eval.score`). The 95%
+(`derhodes.normalize.strip_accent_keep_case`). Grading is token accuracy,
+case-insensitive, one sentence per line (`derhodes.eval.score`). The 95%
 intervals are sentence-level bootstrap intervals (2,000 resamples, seed 1).
 
 ## Build and verify
@@ -78,8 +78,8 @@ A correct rebuild gives these SHA-256 values:
 
 | File | SHA-256 |
 |---|---|
-| `vndiacritics/data/eval_dev.txt` | `e286a3565eeac2fa885571f4969648a5103e2bd82a7f720291138227a629674f` |
-| `vndiacritics/data/eval_test.txt` | `4ae14a928ed6f70fd7556acb3e0fbdf9582b17b6fb73f30c055d5cbc4019b46f` |
+| `derhodes/data/eval_dev.txt` | `e286a3565eeac2fa885571f4969648a5103e2bd82a7f720291138227a629674f` |
+| `derhodes/data/eval_test.txt` | `4ae14a928ed6f70fd7556acb3e0fbdf9582b17b6fb73f30c055d5cbc4019b46f` |
 | `dataset/build/dev.jsonl` | `3f6da2c64db7b065e60843501b2494cc8b677359a6b8ca539a97c9ca49c74a97` |
 | `dataset/build/test.jsonl` | `041d28ef2b9d049c70d99cafae5b98d0820297ba138e3151ca11126cf31969af` |
 
@@ -93,13 +93,13 @@ baseline gives each syllable its most frequent accented form in the train-split
 |---|---:|---:|
 | identity (input unchanged) | 17.26% [16.90, 17.64] | 17.30% [16.93, 17.70] |
 | unigram, most frequent form | 74.85% [74.44, 75.27] | 74.77% [74.37, 75.22] |
-| vndiacritics (bigram Viterbi, beam 10) | 95.56% [95.32, 95.80] | 95.53% [95.28, 95.77] |
-| vndiacritics (trigram Viterbi, 20 states) | 97.08% [96.87, 97.27] | 97.10% [96.89, 97.29] |
-| vndiacritics (+ restart prior, case evidence) | 97.41% [97.23, 97.58] | 97.32% [97.12, 97.50] |
-| vndiacritics (+ unk_scale 0.7, trigram_weight 0.8) | 97.48% [97.31, 97.65] | 97.39% [97.20, 97.57] |
-| vndiacritics (+ trigram_hit_bonus 0.5) | 97.55% [97.38, 97.72] | **97.44%** [97.26, 97.62] |
+| derhodes (bigram Viterbi, beam 10) | 95.56% [95.32, 95.80] | 95.53% [95.28, 95.77] |
+| derhodes (trigram Viterbi, 20 states) | 97.08% [96.87, 97.27] | 97.10% [96.89, 97.29] |
+| derhodes (+ restart prior, case evidence) | 97.41% [97.23, 97.58] | 97.32% [97.12, 97.50] |
+| derhodes (+ unk_scale 0.7, trigram_weight 0.8) | 97.48% [97.31, 97.65] | 97.39% [97.20, 97.57] |
+| derhodes (+ trigram_hit_bonus 0.5) | 97.55% [97.38, 97.72] | **97.44%** [97.26, 97.62] |
 
-vndiacritics (shipped configuration) on test, per register:
+derhodes (shipped configuration) on test, per register:
 
 | Register | Accuracy | Sentence accuracy |
 |---|---:|---:|

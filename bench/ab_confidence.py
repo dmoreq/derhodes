@@ -14,15 +14,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from vndiacritics.data import load_unigram
-from vndiacritics.eval import read_gold, score
-from vndiacritics.index import CandidateIndex
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent_keep_case
-from vndiacritics.restore import Restorer
-from vndiacritics.store import BigramStore
+from derhodes.data import load_unigram
+from derhodes.eval import read_gold, score
+from derhodes.index import CandidateIndex
+from derhodes.model import Model
+from derhodes.normalize import strip_accent_keep_case
+from derhodes.restore import Restorer
+from derhodes.store import BigramStore
 
-DEV = ROOT / "vndiacritics/data/eval_dev.txt"
+DEV = ROOT / "derhodes/data/eval_dev.txt"
 BUG = "tang 12.5% trong nam 2025"
 KS = [0, 10, 100, 1000, 10000]
 
@@ -38,9 +38,7 @@ def grade(restorer: Restorer, golds: list[str]) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument(
-        "--data", type=Path, default=ROOT / "vndiacritics/data", help="corpus directory"
-    )
+    ap.add_argument("--data", type=Path, default=ROOT / "derhodes/data", help="corpus directory")
     ap.add_argument(
         "--gold",
         type=Path,

@@ -2,7 +2,7 @@
 
 Reproducible neural training, decoding, quantization, and latency benchmark scripts supporting [docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md](../docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md).
 
-Core package code (`vndiacritics/`) has **no** dependency on `experiments/` or `torch`. Install optional research dependencies with:
+Core package code (`derhodes/`) has **no** dependency on `experiments/` or `torch`. Install optional research dependencies with:
 
 ```bash
 pip install -e ".[research]"

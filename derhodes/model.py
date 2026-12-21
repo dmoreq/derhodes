@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from vndiacritics.data import DATA_DIR, load_bigram, load_unigram
-from vndiacritics.index import CandidateIndex
-from vndiacritics.restore import Restorer
-from vndiacritics.store import BigramStore
-from vndiacritics.truecase import Truecaser, build_case_store, load_case_tables
+from derhodes.data import DATA_DIR, load_bigram, load_unigram
+from derhodes.index import CandidateIndex
+from derhodes.restore import Restorer
+from derhodes.store import BigramStore
+from derhodes.truecase import Truecaser, build_case_store, load_case_tables
 
 
 class Model:

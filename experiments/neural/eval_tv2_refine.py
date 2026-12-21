@@ -29,10 +29,10 @@ from lm_tok import BOS_ID, EOS_ID, PAD_ID, LMTokenizer
 from tagger_v2 import K_MAX, build_tagger_tables
 from train_tv2_refine import TaggerV2Refine
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
-from vndiacritics.restore import Restorer
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
+from derhodes.restore import Restorer
 
 
 def load_refine(ckpt: str, lm_vocab: str, dev: torch.device):

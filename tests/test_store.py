@@ -2,7 +2,7 @@ import pytest
 
 pytest.importorskip("marisa_trie")
 
-from vndiacritics.store import BigramStore
+from derhodes.store import BigramStore
 
 
 def test_roundtrip(tmp_path):

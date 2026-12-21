@@ -1,4 +1,4 @@
-from vndiacritics.normalize import strip_accent
+from derhodes.normalize import strip_accent
 
 
 def test_strips_tone_marks():
@@ -30,7 +30,7 @@ def test_empty():
 
 
 def test_old_tone_style_moves_open_oa_oe_uy():
-    from vndiacritics.normalize import to_old_tone_style as old
+    from derhodes.normalize import to_old_tone_style as old
 
     assert [old(w) for w in ["hoà", "thoả", "khoẻ", "thuỷ", "tuỳ", "hoạ"]] == [
         "hòa",
@@ -43,14 +43,14 @@ def test_old_tone_style_moves_open_oa_oe_uy():
 
 
 def test_old_tone_style_keeps_case_and_punctuation():
-    from vndiacritics.normalize import to_old_tone_style as old
+    from derhodes.normalize import to_old_tone_style as old
 
     assert old("Uỷ") == "Ủy"
     assert old("HOÀ,") == "HÒA,"
 
 
 def test_old_tone_style_leaves_fixed_positions_alone():
-    from vndiacritics.normalize import to_old_tone_style as old
+    from derhodes.normalize import to_old_tone_style as old
 
     # final consonant, qu onset, 3-vowel cluster, other clusters, already old, typos
     for w in [

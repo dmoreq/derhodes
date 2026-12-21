@@ -1,4 +1,4 @@
-from vndiacritics.index import CandidateIndex
+from derhodes.index import CandidateIndex
 
 
 def test_candidates_for_ambiguous_key():

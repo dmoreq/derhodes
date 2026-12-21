@@ -26,12 +26,12 @@ sys.path.insert(0, VN_ROOT)
 
 from model import L, Tagger, load_vocab
 
-from vndiacritics.eval import read_registers, score
-from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent, strip_accent_keep_case
-from vndiacritics.restore import _SENTENCE_END, Restorer
+from derhodes.eval import read_registers, score
+from derhodes.model import Model
+from derhodes.normalize import nfc, strip_accent, strip_accent_keep_case
+from derhodes.restore import _SENTENCE_END, Restorer
 
-DATA_EVAL_DIR = os.path.join(VN_ROOT, "vndiacritics/data")
+DATA_EVAL_DIR = os.path.join(VN_ROOT, "derhodes/data")
 P_TOK = re.compile(r"([,.!?;:…\"'()\[\]])")
 KEY_FN = lambda s: re.sub(r"[\W_]+", "", strip_accent(s).lower())
 

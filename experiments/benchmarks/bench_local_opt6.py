@@ -21,9 +21,9 @@ sys.path.insert(0, str(ROOT))
 from bench_opt8_lite import beam_hypotheses_gated, compute_emissions_fast, load_tagger_v2_dtype
 from eval_v2 import load_eval_sets
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent_keep_case
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import strip_accent_keep_case
 
 TV2 = str(ROOT / ".tmp/neural/lm/tagger_v2_best.pt")
 VOCAB = str(ROOT / ".tmp/neural/lm/lm_vocab.json")

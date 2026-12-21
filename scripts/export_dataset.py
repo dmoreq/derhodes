@@ -15,7 +15,7 @@ difference fails, so a rebuild from the pinned sources proves it is the same
 dataset sentence by sentence.
 
 Usage:
-  python scripts/export_dataset.py --data vndiacritics/data --split-dir .tmp/corpus_v2/split
+  python scripts/export_dataset.py --data derhodes/data --split-dir .tmp/corpus_v2/split
 """
 
 from __future__ import annotations
@@ -33,8 +33,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from make_eval import DOC_MARK, REGISTERS, eligible, key, sentences
 
-from vndiacritics.eval import read_registers
-from vndiacritics.normalize import strip_accent_keep_case
+from derhodes.eval import read_registers
+from derhodes.normalize import strip_accent_keep_case
 
 SPLITS = ("dev", "test")
 SOURCE_OF = {register: src for src, register in REGISTERS.items()}
@@ -91,7 +91,7 @@ def _jsonl(items: list[dict]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--data", type=Path, default=ROOT / "vndiacritics/data")
+    ap.add_argument("--data", type=Path, default=ROOT / "derhodes/data")
     ap.add_argument("--split-dir", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=ROOT / "dataset/build")
     ap.add_argument("--index", type=Path, default=ROOT / "dataset/index.jsonl")

@@ -2,7 +2,7 @@
 
 import pytest
 
-from vndiacritics.model import Model
+from derhodes.model import Model
 
 
 @pytest.fixture()
@@ -63,9 +63,9 @@ def test_restore_rejects_unknown_mode(cased_corpus_dir):
 
 def test_truecaser_is_lazy_and_cached():
     """case="preserve" never builds the case tables; "correct" builds once."""
-    from vndiacritics.index import CandidateIndex
-    from vndiacritics.restore import Restorer
-    from vndiacritics.truecase import CaseStats, Truecaser
+    from derhodes.index import CandidateIndex
+    from derhodes.restore import Restorer
+    from derhodes.truecase import CaseStats, Truecaser
 
     uni = {"tôi": 100000, "ở": 90000, "hà": 100, "nội": 50000, "và": 2000000}
     bi = {"tôi ở": 50000, "ở hà": 900, "hà nội": 8000}
@@ -92,8 +92,8 @@ def test_truecaser_is_lazy_and_cached():
 
 def test_case_store_keys(tmp_path, cased_corpus_dir):
     """Lowercase count, mid-sentence title count (cap - initial), title pairs."""
-    from vndiacritics.store import BigramStore
-    from vndiacritics.truecase import build_case_store
+    from derhodes.store import BigramStore
+    from derhodes.truecase import build_case_store
 
     (cased_corpus_dir / "case_bi.tsv").write_text(
         "Hà Nội\t8000\nHà nội\t7\nHÀ NỘI\t9\nA 1\t3\n", encoding="utf-8"

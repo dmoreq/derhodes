@@ -1,7 +1,7 @@
 """Exp B: Compact binary/trie replacement for uni.tsv + CandidateIndex on Apple M3.
 
 Builds .tmp/corpus_v4/uni_compact.npz (marisa_trie + uint32 counts + CSR candidate index)
-and measures exact cold-load time, peak RSS, and lookup speed vs vndiacritics load_unigram.
+and measures exact cold-load time, peak RSS, and lookup speed vs derhodes load_unigram.
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ import numpy as np
 ROOT = Path(os.environ.get("VN_ROOT", Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(ROOT))
 
-from vndiacritics.data import load_unigram
-from vndiacritics.index import CandidateIndex
-from vndiacritics.normalize import strip_accent, to_old_tone_style
+from derhodes.data import load_unigram
+from derhodes.index import CandidateIndex
+from derhodes.normalize import strip_accent, to_old_tone_style
 
 VD_DATA = ROOT / ".tmp/corpus_v4/data"
 OUT_DIR = ROOT / ".tmp/corpus_v4/compact"

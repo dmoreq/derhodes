@@ -1,8 +1,8 @@
-"""Tests for the statistical truecaser (vndiacritics/truecase.py)."""
+"""Tests for the statistical truecaser (derhodes/truecase.py)."""
 
 import pytest
 
-from vndiacritics.truecase import CaseStats, Truecaser, load_case_tables
+from derhodes.truecase import CaseStats, Truecaser, load_case_tables
 
 
 def make_stats(**overrides) -> CaseStats:

@@ -25,10 +25,10 @@ sys.path.insert(0, VN_ROOT)
 from bench_opt8_lite import compute_emissions_fast, load_tagger_v2_dtype, top_margin
 from eval_v2 import _case_bonuses_for_active, load_eval_sets, make_union_cols
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent_keep_case
-from vndiacritics.restore import Restorer
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import strip_accent_keep_case
+from derhodes.restore import Restorer
 
 
 def scale_emissions(em_all, temp: float):

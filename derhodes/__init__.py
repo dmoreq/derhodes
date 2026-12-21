@@ -5,8 +5,8 @@ stripping helpers for preparing input. Everything else is internal and may move
 between versions.
 """
 
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent, strip_accent_keep_case
+from derhodes.model import Model
+from derhodes.normalize import strip_accent, strip_accent_keep_case
 
 __version__ = "0.4.0"
 
