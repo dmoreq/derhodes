@@ -21,7 +21,7 @@ def make_builder():
 
 def test_fold_mirrors_ngramer():
     assert bc.fold("Đồng") == "đồng"
-    assert bc.fold("12.5") is None  # digit-only cores dropped, as upstream
+    assert bc.fold("12.5") is None  # digit-only cores dropped, as in NGramer.java
     assert bc.fold("machine") == "machine"  # ASCII passes
     assert bc.fold("тхань") is None  # foreign script dropped
     assert bc.fold("to\u0302i") == "tôi"  # NFD "tôi" composes via NFC
@@ -71,7 +71,7 @@ def test_core_strips_edges_only():
     assert bc._core('"kết"') == "kết"
     assert bc._core("(được)") == "được"
     # Digits are not alphabetic: a digit-only token has no core and is dropped
-    # at the core stage (upstream's regex drops it at the token stage).
+    # at the core stage (NGramer.java's regex drops it at the token stage).
     assert bc._core("12.5%") == ""
     assert bc._core("--") == ""
     assert bc._core('thúc."') == "thúc"

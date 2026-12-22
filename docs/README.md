@@ -1,32 +1,29 @@
-# Documentation Index
+# Documentation
 
-Usage guide: [USAGE.md](USAGE.md)
+## Guides
 
-The package was renamed from `vndiacritics` to `derhodes` on 2026-12-22. Dated reports and recorded results keep the old name.
+| Document | Content |
+|---|---|
+| [USAGE.md](USAGE.md) | API, command line, behaviour and known errors |
+| [METHOD.md](METHOD.md) | Decoder, smoothing, truecaser and parameters |
+| [EVALUATION.md](EVALUATION.md) | Data sets, protocol, results and threats to validity |
+| [CORPORA.md](../CORPORA.md) | Data sources, licenses, splits and checksums |
+| [Dataset card](../dataset/README.md) | The `vndiacritics-holdout` v1.1 benchmark |
 
-## Synthesis Reports (Start Here)
+## Research reports
 
-| Date | Report | Scope |
-| :--- | :--- | :--- |
-| 2026-12-22 | [vietnamese-diacritic-restoration-study.md](reports/2026-12-22-vietnamese-diacritic-restoration-study.md) | Master scientific synthesis across all 3 eras (statistical -> trigram -> neural hybrid) |
-| 2026-12-22 | [deployment-and-efficiency-analysis.md](reports/2026-12-22-deployment-and-efficiency-analysis.md) | Pareto frontier, memory anatomy, T4/CPU/M3 benchmarks, deployment matrix |
+Start with the two synthesis reports from 2026-12-22. The others give the detailed record behind them.
 
-## Dated Reports by Era
+| Date | Report | Content |
+|---|---|---|
+| 2026-12-22 | [Restoration study](reports/2026-12-22-vietnamese-diacritic-restoration-study.md) | N-gram and neural systems, ablations, comparison with public models |
+| 2026-12-22 | [Efficiency analysis](reports/2026-12-22-deployment-and-efficiency-analysis.md) | Latency, memory and disk size on three platforms |
+| 2026-12-21 | [Option 6+](reports/2026-12-21-option6-plus-benchmark.md) | Tagger with n-gram search, memory-mapped index |
+| 2026-12-21 | [Option 8](reports/2026-12-21-option8-lightweight-benchmark.md) | Precision, gating, table pruning and quantization |
+| 2026-12-20 | [Accuracy record](reports/2026-12-20-accuracy-goal-handoff.md) | Stages 1 to 3 of the neural experiments |
+| 2026-12-19 | [Data and test review](reports/2026-12-19-data-and-test-review.md) | Held-out split, external sets, trigram decoder and tuning |
+| 2026-12-19 | [Error taxonomy](reports/2026-12-19-error-taxonomy.md) | Error classes of version 0.3.1 |
 
-### Era 3 — Neural Hybrid, Quantization & Option 6+/8a (Dec 2026)
-- [2026-12-21-option6-plus-benchmark.md](reports/2026-12-21-option6-plus-benchmark.md) — Exp A (`T=1.8, lam=5`), Exp B (`marisa_trie + mmap`), Exp C/C2 (`TaggerV2-Refine`)
-- [2026-12-21-option8-lightweight-benchmark.md](reports/2026-12-21-option8-lightweight-benchmark.md) — S1–S4 ablations (`fp16`/chunked CE, gating, `v4` pruning, `W8/W4`, CPU ONNX INT8) and Phase 2 one-shot matrix
-- [2026-12-20-accuracy-goal-handoff.md](reports/2026-12-20-accuracy-goal-handoff.md) — Stage 1–3 progression reaching `>= 97.00%` across all four gold suites
+Reports from October 2026 are in the [archive](reports/archive/README.md).
 
-### Era 2 — Holdout Dataset, Error Taxonomy & Trigram Decoder (Dec 2026)
-- [2026-12-19-data-and-test-review.md](reports/2026-12-19-data-and-test-review.md) — Holdout split design, external eval, trigram + case-evidence tuning
-- [2026-12-19-error-taxonomy.md](reports/2026-12-19-error-taxonomy.md) — 485-error breakdown, beam `K=10`, old-tone normalization
-
-### Era 1 — Pure-Python Statistical Core & Corpus v2 (Oct 2026)
-- [2026-10-26-single-corpus.md](reports/2026-10-26-single-corpus.md) — Unified register-balanced corpus (`v0.3.0`)
-- [2026-10-25-runtime-storage.md](reports/2026-10-25-runtime-storage.md) — Gzip rebuild tables and trie storage
-- [2026-10-25-number-context-fix.md](reports/2026-10-25-number-context-fix.md) — Smoothing fix for number-adjacent contexts
-- [2026-10-25-corpus-v2.md](reports/2026-10-25-corpus-v2.md) — Multi-register Wikipedia + OpenSubtitles + legal corpus
-- [2026-10-25-case-correction.md](reports/2026-10-25-case-correction.md) — Truecaser (`case="correct"`)
-- [2026-10-23-typo-in-corpus.md](reports/2026-10-23-typo-in-corpus.md) · [2026-10-23-residual-error-recoverability.md](reports/2026-10-23-residual-error-recoverability.md) · [2026-10-23-number-context-root-cause.md](reports/2026-10-23-number-context-root-cause.md) · [2026-10-23-multi-source-consensus-typo.md](reports/2026-10-23-multi-source-consensus-typo.md) · [2026-10-23-failure-diagnosis.md](reports/2026-10-23-failure-diagnosis.md) · [2026-10-23-corpus-vs-algorithm.md](reports/2026-10-23-corpus-vs-algorithm.md) · [2026-10-23-corpus-cleaning-benchmark.md](reports/2026-10-23-corpus-cleaning-benchmark.md) · [2026-10-23-codebase-legacy-audit.md](reports/2026-10-23-codebase-legacy-audit.md) · [2026-10-23-bottleneck-analysis.md](reports/2026-10-23-bottleneck-analysis.md)
-- [2026-10-22-vietnamese-diacritic-algorithm-research.md](reports/2026-10-22-vietnamese-diacritic-algorithm-research.md) · [2026-10-22-vietnamese-accent-python-reimplementation-plan.md](reports/2026-10-22-vietnamese-accent-python-reimplementation-plan.md) · [2026-10-22-benchmark-report.md](reports/2026-10-22-benchmark-report.md) · [2026-10-22-approach-comparison.md](reports/2026-10-22-approach-comparison.md)
+The package was renamed from `vndiacritics` to `derhodes` on 2026-12-22. Reports from before that date, and recorded results, keep the old name.

@@ -9,7 +9,6 @@ derhodes/data/*.txt
 derhodes/data/*.json
 derhodes/data/*.gz
 .hermes/
-Vietnamese-Accent-Prediction/
 *.tar.xz
 .tmp/
 

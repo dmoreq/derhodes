@@ -1,8 +1,20 @@
-# Canonical Benchmark Results (`results/`)
+# Recorded results
 
-Machine-readable JSON snapshots backing the synthesis reports in [docs/reports/](../docs/reports/).
+These JSON files hold the measurements cited in the documentation. Results of the shipped decoder on each evaluation set are in `bench/holdout_*.json`.
+
+## `2026-12-22_docs/`
+
+Measurements of deRhodes 0.4.0 cited in [EVALUATION.md](../docs/EVALUATION.md), on an Apple M3.
+
+| File | Contents | Script |
+| :--- | :--- | :--- |
+| `runtime.json` | Load time, memory, latency and throughput on `dev` | `runtime.py` |
+| `error_families_ext_tune.json` | Error types on `ext-tune` | `error_families.py` |
+| `cased_eval.json` | Accuracy of `case="correct"` on 40 sentences | `bench/cased_eval.py` |
 
 ## `2026-12-21_opt6_opt8/`
+
+Measurements of the neural research systems, cited in the [restoration study](../docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md) and the [efficiency analysis](../docs/reports/2026-12-22-deployment-and-efficiency-analysis.md).
 
 | File | Hardware | Contents |
 | :--- | :--- | :--- |
@@ -17,4 +29,4 @@ Machine-readable JSON snapshots backing the synthesis reports in [docs/reports/]
 | `opt6_refine_eval.json` | Colab T4 | Full fine-tune `TaggerV2-Refine` (`p1`, `p2_nov4`, `opt6+v4`) across all 5 golds |
 | `opt6_refine_frozen_eval.json` | Colab T4 | Frozen-backbone `TaggerV2-Refine` (`refine_proj` only) across all 5 golds |
 
-*Note: `bench_local_8a_compact.py` exited on its final CPU dtype check after printing exact M3 MPS metrics; those verbatim MPS numbers are recorded in [2026-12-22-deployment-and-efficiency-analysis.md](../docs/reports/2026-12-22-deployment-and-efficiency-analysis.md) without a partial JSON file.*
+`bench_local_8a_compact.py` stopped at its final CPU check after it had printed the M3 GPU results. Those figures are recorded only in the efficiency analysis.

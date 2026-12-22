@@ -1,5 +1,7 @@
 # Number-context fix: n1-confidence smoothing (bigram_conf_k)
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-25
 **Base**: commit `dc96d37` (v0.1.0 + workflow-hold restructure)
 **Script**: `bench/ab_confidence.py`

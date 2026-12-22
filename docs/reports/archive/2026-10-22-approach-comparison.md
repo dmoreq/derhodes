@@ -1,5 +1,7 @@
 # Vietnamese diacritic restoration — approach comparison and recommendation
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-22
 **Scope**: compare every viable approach on accuracy, storage, latency, and complexity,
 then pick the one that balances them.

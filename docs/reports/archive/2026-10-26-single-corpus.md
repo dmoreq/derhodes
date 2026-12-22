@@ -1,5 +1,7 @@
 # v0.3.0: one corpus — v1 runtime role removed
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-26
 **Decision**: owner chose to stop shipping the 2017 news tables (v1) as a
 runtime corpus. The register-balanced mixture (formerly "v2b") becomes the one

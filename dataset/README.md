@@ -1,7 +1,7 @@
 # vndiacritics-holdout v1.1 (2026-12-19)
 
 A Vietnamese diacritic-restoration benchmark: 6,000 sentences (110,060 tokens) from
-three registers, taken from documents that the derhodes tables never saw. This
+three registers, taken from documents that the deRhodes training split does not contain. This
 repository does not hold the text. It holds the recipe, the pinned sources and a
 provenance index, so anyone can rebuild the dataset and check it sentence by sentence.
 
@@ -28,7 +28,8 @@ Use dev for tuning. Grade test once per release. Do not train on either split.
 
 1. **Document split.** `scripts/split_docs.py` puts each document into one split by
    `blake2b(f"{source}:{doc_id}") mod 100`: buckets 0-1 are test, 2-3 are dev, the rest
-   train. The derhodes tables count the train split only.
+   train. The deRhodes tables count the train split only, plus the 2017 news n-gram tables,
+   which have no raw text and cannot be split ([CORPORA.md](../CORPORA.md)).
 2. **Sentence filter.** `scripts/make_eval.py` keeps sentences of 6-40 tokens. A
    sentence holds only letters, digits and `, - / %`, at most 50% capitals, and at
    least 40% of tokens with a diacritic. At most 2 sentences come from one document,
@@ -87,19 +88,19 @@ A correct rebuild gives these SHA-256 values:
 
 `bench/holdout_eval.py --split {dev,test} [--baseline identity|unigram]`. The unigram
 baseline gives each syllable its most frequent accented form in the train-split
-`uni.tsv`.
+`uni.tsv`. Each deRhodes row adds one component to the row above.
 
 | System | dev | test |
 |---|---:|---:|
 | identity (input unchanged) | 17.26% [16.90, 17.64] | 17.30% [16.93, 17.70] |
 | unigram, most frequent form | 74.85% [74.44, 75.27] | 74.77% [74.37, 75.22] |
-| derhodes (bigram Viterbi, beam 10) | 95.56% [95.32, 95.80] | 95.53% [95.28, 95.77] |
-| derhodes (trigram Viterbi, 20 states) | 97.08% [96.87, 97.27] | 97.10% [96.89, 97.29] |
-| derhodes (+ restart prior, case evidence) | 97.41% [97.23, 97.58] | 97.32% [97.12, 97.50] |
-| derhodes (+ unk_scale 0.7, trigram_weight 0.8) | 97.48% [97.31, 97.65] | 97.39% [97.20, 97.57] |
-| derhodes (+ trigram_hit_bonus 0.5) | 97.55% [97.38, 97.72] | **97.44%** [97.26, 97.62] |
+| deRhodes, bigram decoder | 95.56% [95.32, 95.80] | 95.53% [95.28, 95.77] |
+| + trigram table | 97.08% [96.87, 97.27] | 97.10% [96.89, 97.29] |
+| + restart after unknown words, case evidence | 97.41% [97.23, 97.58] | 97.32% [97.12, 97.50] |
+| + tuned penalty and trigram weight | 97.48% [97.31, 97.65] | 97.39% [97.20, 97.57] |
+| + bonus for attested trigrams (shipped) | 97.55% [97.38, 97.72] | **97.44%** [97.26, 97.62] |
 
-derhodes (shipped configuration) on test, per register:
+The shipped configuration on test, by register:
 
 | Register | Accuracy | Sentence accuracy |
 |---|---:|---:|
@@ -120,9 +121,10 @@ their 6-grams in that set). v1 had 3 near duplicates; v1.1 excludes them.
 | UD_Vietnamese-VTB r2.19 (3,323) | 0 / 0 | 0 / 0 |
 | `Owennn298/vietnamese-diacritics-restoration` (13,093) | 0 / 1 | 0 / 0 |
 
-For source shift, grade the external gold as well
-(`scripts/make_external_eval.py`, `bench/holdout_eval.py --split external`):
-92.02% [91.65, 92.37].
+For source shift, grade the external set as well
+(`scripts/make_external_eval.py`, `bench/holdout_eval.py --split external`). The shipped
+configuration reaches 94.39% [94.08, 94.69]. Part of that set was used for tuning; see
+[EVALUATION.md](../docs/EVALUATION.md#7-threats-to-validity).
 
 ## Known limits
 
@@ -133,7 +135,7 @@ For source shift, grade the external gold as well
   them.
 - **Subtitle blocks** can cut a film in two, so names from one film can occur on both
   sides of the split.
-- **No news register.** No licensed news source exists in the mixture.
+- **No news register.** The mixture has no licensed news source with raw text.
 - **One input condition.** Only full stripping is covered; partial marks and typed
   noise are not.
 

@@ -1,5 +1,7 @@
 # Tại sao `tăng 12.5% tróng nằm 2025`? — Chẩn đoán gốc
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Ngày**: 2026-10-23
 **Commit**: `291d8e1`
 **Script**: `/tmp/mech.py`, `/tmp/trace.py`, `/tmp/root.py` (không commit, chỉ để tra)

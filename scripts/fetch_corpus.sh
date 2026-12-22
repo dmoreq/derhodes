@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Fetch and build the derhodes corpus: register-balanced, cased,
-# license-clean. This is the ONE setup command: it recovers the 2017 news
-# tables from the upstream repo (as a mixture component, not a corpus of its
-# own), downloads three cased sources, and merges everything.
+# Fetch and build the derhodes corpus: register-balanced and cased. Three of its
+# four text sources are licensed; the 2017 news tables state no license. This is
+# the ONE setup command: it recovers the 2017 news tables from the upstream repo
+# (as a mixture component, not a corpus of its own), downloads three cased
+# sources, and merges everything.
 #
 # Sources (never committed; attribution in CORPORA.md):
 #   - 2017 news unigram/bigram tables via
@@ -131,7 +132,7 @@ if [ "$PROFILE" = "lite" ]; then
   MERGE_ARGS+=(--min-count bi.tsv=2 --min-count case_bi.tsv=2)
 fi
 "$PY" "$ROOT/scripts/merge_corpus.py" "${MERGE_ARGS[@]}"
-# K re-measured on this corpus (docs/reports/2026-10-25-corpus-v2.md); the
+# K re-measured on this corpus (docs/reports/archive/2026-10-25-corpus-v2.md); the
 # auto-scaled default is calibrated for the pre-merge corpus mass.
 cat > "$OUT/model.json" <<JSON
 {

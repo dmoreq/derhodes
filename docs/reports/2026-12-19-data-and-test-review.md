@@ -24,7 +24,7 @@ No out-of-domain sentence appears verbatim in the training text. The 8-gram over
 
 | Source | Tokens | Share | Register | License | Raw text kept | Doc ids |
 |---|---:|---:|---|---|---|---|
-| 2017 news tables (`tienthanhdhcn` @ `290ad7d`) | 400.5M | 35.4% | news | **none** | no (tables only) | no |
+| 2017 news tables ([CORPORA.md](../../CORPORA.md)) | 400.5M | 35.4% | news | **none** | no (tables only) | no |
 | Legal documents (HF `th1nhng0`) | 329.5M | 29.1% | official / legal | CC BY 4.0 | yes | to check (`content_html` is the only column read now) |
 | OpenSubtitles v2024 (vi side) | 251.1M | 22.2% | conversational | ODC-BY | yes | no in the moses zip; per-film files exist in other OPUS formats |
 | Wikipedia `20261001`, every 2nd article | 150.0M | 13.3% | encyclopedic | CC BY-SA 3.0 | yes | yes (page title) |
@@ -33,7 +33,7 @@ No out-of-domain sentence appears verbatim in the training text. The 8-gram over
 
 | Set | Lines / sentences | Tokens | Source | Gold origin | Used for |
 |---|---:|---:|---|---|---|
-| in-domain (`vndiacritics/data/in_domain.txt`) | 589 / 602 | 8,995 | upstream `datasets/test.txt`, 2017 news | the same preprocessed text as the training tables | gate, tuning, error analysis |
+| in-domain (`vndiacritics/data/in_domain.txt`) | 589 / 602 | 8,995 | test file published with the 2017 tables | the same preprocessed text as the training tables | gate, tuning, error analysis |
 | out-of-domain (`bench/data/diacritic_eval_v0.txt`) | 55 / 73 | 883 | hand-written 2026-04-25 by nom-vn, CC0; published as `nrl-ai/vn-diacritic-eval` `business_55` (53/55 exact) | 1 author, no second check | gate, tuning, per-register report |
 | cased (`bench/data/cased_eval_v0.txt`) | 55 | - | hand-written 2026-10-25, CC0 | 1 author | truecaser |
 
@@ -41,7 +41,7 @@ No out-of-domain sentence appears verbatim in the training text. The 8-gram over
 
 ### 2.1 F1-F2: the in-domain gold is part of the training data
 
-Upstream has no split procedure. The README reports accuracy "on test.txt", and the test text has the
+The 2017 tables have no documented split procedure, and the test text published with them has the
 same preprocessing as the n-gram input (lowercased, digits removed). Three tests, each on the
 per-source bigram tables:
 

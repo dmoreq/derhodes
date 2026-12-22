@@ -46,7 +46,7 @@ class Model:
         store = BigramStore.load(trie_path)
         # corpus-measured smoothing override: the auto-scaled bigram_conf_k is
         # calibrated for the 2017 corpus; a different corpus must carry its own
-        # measured K in model.json (see docs/reports/2026-10-25-corpus-v2.md).
+        # measured K in model.json (see docs/reports/archive/2026-10-25-corpus-v2.md).
         conf_k: int | None = None
         settings: dict = {}
         model_json = d / "model.json"

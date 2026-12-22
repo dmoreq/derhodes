@@ -1,5 +1,7 @@
 # Handoff: goal ">= 97% on every gold" (2026-12-20, updated 2026-12-21)
 
+> **Sources.** The [restoration study](2026-12-22-vietnamese-diacritic-restoration-study.md#references) cites the published techniques used in these experiments.
+
 ## Status
 
 - **Goal MET.** Every gold passes `>= 97.00%` strict token accuracy (`vndiacritics.eval.score`, `skipped == 0`, sentence-level, strictly decontaminated against all 4 eval sets).

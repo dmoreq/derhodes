@@ -14,7 +14,7 @@ def test_single_word_picks_most_common():
 
 
 def test_confidence_blend_prefers_massive_denominator():
-    """The number-context fix in miniature (docs/reports/2026-10-25-number-context-fix.md).
+    """The number-context fix in miniature (docs/reports/archive/2026-10-25-number-context-fix.md).
 
     Structure mirrors the real bug: 'trong'/'tróng' both score UNK after the
     severed column, so the surviving transition decides. Legacy picks 'tróng

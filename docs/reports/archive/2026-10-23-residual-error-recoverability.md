@@ -1,5 +1,7 @@
 # Can the remaining 4% be improved?
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-23
 **Commit**: `5f69f1f`
 **Scripts**: `bench/recoverable.py`, `bench/foreign_guard.py`

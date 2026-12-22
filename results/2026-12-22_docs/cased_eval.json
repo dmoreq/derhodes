@@ -1,0 +1,33 @@
+{
+  "news": {
+    "sentences": 10,
+    "correct_case": 0.9387755102040817,
+    "preserve_baseline": 0.7891156462585034,
+    "delta": 0.1496598639455783
+  },
+  "official": {
+    "sentences": 10,
+    "correct_case": 0.91875,
+    "preserve_baseline": 0.825,
+    "delta": 0.09375
+  },
+  "conversational": {
+    "sentences": 10,
+    "correct_case": 0.9338235294117647,
+    "preserve_baseline": 0.8088235294117647,
+    "delta": 0.125
+  },
+  "contracts": {
+    "sentences": 10,
+    "correct_case": 0.86875,
+    "preserve_baseline": 0.74375,
+    "delta": 0.125
+  },
+  "_overall": {
+    "sentences": 40,
+    "correct_case": 0.9137645107794361,
+    "preserve_baseline": 0.7910447761194029,
+    "delta": 0.12271973466003316,
+    "skipped_case": 0
+  }
+}
