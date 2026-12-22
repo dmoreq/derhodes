@@ -11,8 +11,8 @@
 **English** · [Tiếng Việt](https://github.com/dmoreq/derhodes/blob/main/README.vi.md)
 
 [![CI](https://github.com/dmoreq/derhodes/actions/workflows/ci.yml/badge.svg)](https://github.com/dmoreq/derhodes/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/derhodes)](https://pypi.org/project/derhodes/)
-[![Python](https://img.shields.io/pypi/pyversions/derhodes)](https://pypi.org/project/derhodes/)
+[![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdmoreq%2Fderhodes%2Fmain%2Fpyproject.toml&query=%24.project.version&label=version&color=blue)](https://github.com/dmoreq/derhodes/blob/main/CHANGELOG.md)
+[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fdmoreq%2Fderhodes%2Fmain%2Fpyproject.toml)](https://github.com/dmoreq/derhodes/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/dmoreq/derhodes/blob/main/LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
