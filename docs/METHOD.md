@@ -47,7 +47,7 @@ The bigram score interpolates toward it with a pseudo-count $K_2$:
 s_2(v, w) = \log \frac{n(v, w) + K_2 \, p_1(w)}{n(v) + K_2}
 ```
 
-This is Jelinek-Mercer smoothing with a weight of $n(v) / (n(v) + K_2)$ on the bigram estimate. It prevents a pair seen twice after a rare word from outranking a pair seen thousands of times after a common word.
+This is linear interpolation (Jelinek and Mercer, 1980) with a weight of $n(v) / (n(v) + K_2)$ on the bigram estimate. The count-dependent weight has the form of a Dirichlet prior (MacKay and Bauman Peto, 1995). Chen and Goodman (1996) compare interpolation with other smoothing methods. It prevents a pair seen twice after a rare word from outranking a pair seen thousands of times after a common word.
 
 Two cases use a penalty $U$ instead:
 
@@ -62,7 +62,7 @@ Here $B$ is the number of bigram types, $N_B$ the number of bigram tokens, and $
 | The pair is unseen, $n(v, w) = 0$ | $U$ |
 | The previous word is unknown, $n(v) = 0$ | $U + \log p_1(w)$ |
 
-The second case restarts the chain after a number or a foreign word.
+The second case restarts the chain after a number or a foreign word. It has the form of "stupid backoff" (Brants et al., 2007): a fixed penalty plus the unigram score.
 
 A pair is treated as unseen, without a table lookup, when either word has a count below $10^{-4} V$. The first transition also adds $\log p_1(v)$ for the first word.
 
@@ -92,7 +92,7 @@ $t(w)$ counts title-case occurrences inside sentences, $l(w)$ lowercase occurren
 
 ## 5. Search
 
-The decoder runs a second-order Viterbi search. A state is a pair (previous form, current form), and the 20 best states per position are extended. An analysis of the wrong sentences in the tuning set found no error caused by this beam ([review, section 4.6](reports/2026-12-19-data-and-test-review.md)).
+The decoder runs a second-order Viterbi search (Viterbi, 1967). A state is a pair (previous form, current form), and the 20 best states per position are extended. An analysis of the wrong sentences in the tuning set found no error caused by this beam ([review, section 4.6](reports/2026-12-19-data-and-test-review.md)).
 
 - Two-token inputs use the first-order search.
 - One-token inputs return the most frequent form.
@@ -139,5 +139,9 @@ Before the counts are merged, every key is rewritten to one tone-placement conve
 
 ## References
 
-- L. V. Lita, A. Ittycheriah, S. Roukos and N. Kambhatla. *tRuEcasIng*. ACL 2003.
-- F. Jelinek and R. L. Mercer. *Interpolated estimation of Markov source parameters from sparse data*. Workshop on Pattern Recognition in Practice, 1980.
+- T. Brants, A. C. Popat, P. Xu, F. J. Och and J. Dean (2007). [Large language models in machine translation](https://aclanthology.org/D07-1090/). *EMNLP-CoNLL*.
+- S. F. Chen and J. Goodman (1996). [An empirical study of smoothing techniques for language modeling](https://aclanthology.org/P96-1041/). *ACL*.
+- F. Jelinek and R. L. Mercer (1980). Interpolated estimation of Markov source parameters from sparse data. *Workshop on Pattern Recognition in Practice*.
+- L. V. Lita, A. Ittycheriah, S. Roukos and N. Kambhatla (2003). [tRuEcasIng](https://aclanthology.org/P03-1020/). *ACL*.
+- D. J. C. MacKay and L. C. Bauman Peto (1995). [A hierarchical Dirichlet language model](https://doi.org/10.1017/S1351324900000218). *Natural Language Engineering*.
+- A. J. Viterbi (1967). [Error bounds for convolutional codes and an asymptotically optimum decoding algorithm](https://doi.org/10.1109/TIT.1967.1054010). *IEEE Transactions on Information Theory*.

@@ -1,5 +1,7 @@
 # Option 8a Lightweight Benchmark Report (2026-12-21)
 
+> **Sources.** The [restoration study](2026-12-22-vietnamese-diacritic-restoration-study.md#references) cites the published techniques used in these experiments.
+
 ## Executive Summary
 
 Option 8a (`TaggerV2 + v4 + AccentedLM-L2R + AccentedLM-R2L`, originally `~519 MB` total disk, `~1.24 GB` peak VRAM, `17.2–22.8 ms/s` T4 `b=64`, `38.2 ms` `b=1 p50`) was optimized **without retraining** across four remote Colab experiments (`S1` runtime/gating, `S2` `v4` pruning, `S3` GPU quantization, `S4` CPU ONNX INT8). All experiments ran remotely on Colab (`opt8-gate`, T4 + 2 vCPU); zero heavy PyTorch/ONNX workloads ran on the local host.

@@ -24,7 +24,7 @@ This document reports the accuracy of deRhodes 0.4.0 in its shipped configuratio
 
 **Metric.** Strict token accuracy is the share of whitespace-delimited tokens that match the reference exactly, ignoring case. An alternative valid spelling counts as an error. A sentence whose token count changes is counted as skipped; no set has skipped sentences. The grader is [`derhodes/eval.py`](../derhodes/eval.py).
 
-**Uncertainty.** Brackets give 95% bootstrap intervals over sentences (2,000 resamples, seed 1). Errors cluster within sentences, so a token-level interval would be too narrow.
+**Uncertainty.** Brackets give 95% bootstrap intervals over sentences (2,000 resamples, seed 1), a method that Koehn (2004) describes for machine translation. Errors cluster within sentences, so a token-level interval would be too narrow.
 
 ## 3. Results
 
@@ -55,7 +55,7 @@ With lowercase input and case-sensitive grading, `case="correct"` reaches 91.38%
 
 ## 4. Comparison with public models
 
-Figures for the other systems are quoted from the [`nrl-ai/vn-diacritic-vit5-base`](https://huggingface.co/nrl-ai/vn-diacritic-vit5-base) model card. We did not run those systems.
+Figures for the other systems are quoted from the [`nrl-ai/vn-diacritic-vit5-base`](https://huggingface.co/nrl-ai/vn-diacritic-vit5-base) model card. We did not run those systems. The two `nrl-ai` models are fine-tuned from ViT5 (Phan et al., 2022) and BARTpho (Tran et al., 2021).
 
 | System | Parameters | `formal_72` | `business_55` | `conversational_300` | `literary_800` |
 |---|---:|---:|---:|---:|---:|
@@ -104,7 +104,7 @@ An earlier configuration was analysed for the cause of its errors on a similar t
 ## 7. Threats to validity
 
 - **`external` is not independent of tuning.** Decoder settings were selected on `ext-tune`, which holds 2,607 of its 3,000 sentences. Its accuracy is probably optimistic.
-- **`nrl` is not fully untouched.** The restart rule was chosen over an alternative by comparing results on `nrl`. Some settings were also first selected while 393 sentences of `nrl` were still in the tuning set. A repeated sweep without them confirmed the same values.
+- **`nrl` is not fully untouched.** The restart rule was chosen over an alternative by comparing results on `nrl`. Some settings were also first selected while 393 sentences of `nrl` were still in the tuning set. A repeated sweep without them confirmed the same values. Repeated use of a test set can make results optimistic (Recht et al., 2019).
 - **`external` and `nrl` overlap.** They share 393 sentences, so their results do not count as two independent confirmations.
 - **`test` shares its sources with training.** It measures accuracy on new documents, not on new sources. `external` and `nrl` are better guides for unfamiliar text.
 - **The 2017 news tables could not be checked for overlap at document level.** They contain no raw text.
@@ -136,3 +136,10 @@ PYTHONPATH=. python results/2026-12-22_docs/runtime.py
 ```
 
 `tests/test_accuracy_gate.py` fails if accuracy on `dev`, `external` or `nrl` falls below the lower bound of its interval.
+
+## References
+
+- P. Koehn (2004). [Statistical significance tests for machine translation evaluation](https://aclanthology.org/W04-3250/). *EMNLP*.
+- L. Phan, H. Tran, H. Nguyen and T. H. Trinh (2022). [ViT5: Pretrained text-to-text Transformer for Vietnamese language generation](https://aclanthology.org/2022.naacl-srw.18/). *NAACL Student Research Workshop*.
+- B. Recht, R. Roelofs, L. Schmidt and V. Shankar (2019). [Do ImageNet classifiers generalize to ImageNet?](https://arxiv.org/abs/1902.10811). *ICML*.
+- N. L. Tran, D. M. Le and D. Q. Nguyen (2021). [BARTpho: Pre-trained sequence-to-sequence models for Vietnamese](https://arxiv.org/abs/2109.09701). *arXiv*.

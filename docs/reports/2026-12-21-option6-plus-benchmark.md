@@ -1,5 +1,7 @@
 # Option 6+ Benchmark Report (2026-12-21)
 
+> **Sources.** The [restoration study](2026-12-22-vietnamese-diacritic-restoration-study.md#references) cites the published techniques used in these experiments.
+
 ## Executive Summary
 
 Four focused experiments evaluated whether **Option 6** (`TaggerV2 + v4` Viterbi, `83 MB` fp16 neural, no LM) can improve in **accuracy**, **RAM**, **cold-load**, and **disk** without adding `L2R`/`R2L` language models. All training and heavy grading ran remotely on Colab T4 (`opt6-plus`, `quy.doanm`, stopped and verified empty).

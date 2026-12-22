@@ -15,7 +15,7 @@ All notable changes to `derhodes` are documented here.
 - Exported `derhodes.__version__`.
 
 ### Changed
-- Rewrote the documentation: new `docs/METHOD.md`, `docs/EVALUATION.md`, `README.vi.md` and `CITATION.cff`. `docs/USAGE.md` is now in English. Reports from October 2026 moved to `docs/reports/archive/`.
+- Rewrote the documentation: new `docs/METHOD.md`, `docs/EVALUATION.md`, `README.vi.md` and `CITATION.cff`. `docs/USAGE.md` is now in English. The research reports, `METHOD.md` and `EVALUATION.md` now cite the published techniques they use. Reports from October 2026 moved to `docs/reports/archive/`.
 - **Breaking:** renamed the package, import, and CLI from `vndiacritics` to `derhodes`, and the test variable `VNDIACRITICS_REQUIRE_CORPUS` to `DERHODES_REQUIRE_CORPUS`. No compatibility alias is provided. Move an existing corpus from `vndiacritics/data/` to `derhodes/data/`. The `vndiacritics-holdout` dataset keeps its name.
 - Beam width raised `K=8 -> 10` with single old-style tone-placement normalization (`to_old_tone_style`).
 - Re-pinned `tests/test_accuracy_gate.py` to strict token accuracy on `dev` (`97.55%`), `test` (`97.44%`), `external` (`94.39%`), and `nrl` (`93.96%`).

@@ -24,7 +24,9 @@ flowchart LR
     LM --> Out
 ```
 
-The gate fixes words for which the tagger has a clear margin. If every word is fixed, the sentence skips the search and the language models. This happens for 20% to 43% of sentences, depending on the set and the threshold.
+The gate fixes words for which the tagger has a clear margin. If every word is fixed, the sentence skips the search and the language models. This happens for 20% to 43% of sentences, depending on the set and the threshold. Early-exit models use the same principle inside a single network (Schwartz et al., 2020).
+
+The [study](2026-12-22-vietnamese-diacritic-restoration-study.md#24-models) cites the sources of the model architecture and the training method.
 
 ## 2. Methods
 
@@ -83,7 +85,7 @@ Caching shared prefixes would help little. With a beam of 16, the hypotheses sha
 | `L2R + R2L` | 46.42 ms | **15.19 ms** | 19.91 ms | 15.92 ms |
 | **Total mean** | **75.93 ms** | **19.24 ms** | **21.97 ms** | **17.61 ms** |
 
-Without fused kernels, Metal unpacks the 4-bit weights on every call. On this platform the weights should be stored in 4 bits (69.8 MB) and converted to `fp16` once when the model is loaded. This adds 185 MB of memory.
+The 4-bit weights use plain rounding in groups of 128, without the calibration data that GPTQ (Frantar et al., 2023) and AWQ (Lin et al., 2024) use. Without fused kernels, Metal unpacks the 4-bit weights on every call. On this platform the weights should be stored in 4 bits (69.8 MB) and converted to `fp16` once when the model is loaded. This adds 185 MB of memory.
 
 ## 5. Recommendations
 
@@ -105,3 +107,9 @@ We do not recommend training a smaller distilled model now, because the compact 
 - Some memory figures are projections or predate later improvements, as marked in section 3.
 - The accuracy figures share the limits in the [study, section 5](2026-12-22-vietnamese-diacritic-restoration-study.md#5-threats-to-validity).
 - The partial output of `bench_local_8a_compact.py` was not saved as a result file. Its M3 measurements are recorded only in this report.
+
+## References
+
+- E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh (2023). [GPTQ: Accurate post-training quantization for generative pre-trained transformers](https://arxiv.org/abs/2210.17323). *ICLR*.
+- J. Lin et al. (2024). [AWQ: Activation-aware weight quantization for LLM compression and acceleration](https://arxiv.org/abs/2306.00978). *MLSys*.
+- R. Schwartz, G. Stanovsky, S. Swayamdipta, J. Dodge and N. A. Smith (2020). [The right tool for the job: Matching model and instance complexities](https://aclanthology.org/2020.acl-main.593/). *ACL*.
