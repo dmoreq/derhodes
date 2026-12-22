@@ -1,9 +1,8 @@
 """Build restoration and case statistics tables from raw cased text.
 
-The upstream repo only ships a Java n-gram counter (NGramer.java) whose output
-is the 2017 corpus; nothing in this repository could rebuild tables from raw
-text. This script is the Python replacement. Tokenization mirrors
-NGramer.java's so counts stay comparable with the 2017 corpus:
+The 2017 news tables come from a Java n-gram counter (NGramer.java) and have no
+raw text. This script builds the other sources. Tokenization mirrors
+NGramer.java's so counts stay comparable with the 2017 tables:
 
 - whitespace-split, punctuation stripped from token edges;
 - lowercase fold, then interior disallowed characters DELETED with the
@@ -15,13 +14,13 @@ NGramer.java's so counts stay comparable with the 2017 corpus:
 - empty keys are never emitted.
 
 Divergences from NGramer.java, all deliberate and harmless for the decoder:
-NFC normalization first (upstream does none; on NFD text its regex would
+NFC normalization first (NGramer.java does none; on NFD text its regex would
 strip combining marks and destroy diacritics -- our corpora are normalized);
-no "<punct>" placeholder tokens (upstream's tables contain them, but the
+no "<punct>" placeholder tokens (the 2017 tables contain them, but the
 restorer in derhodes/restore.py can never look a "<punct>" key up: lookup
 cores are bounded by alphanumeric characters, so those 174k bigram rows are
-dead weight upstream). Punctuation never breaks the bigram chain: adjacency
-across a punctuation-only token is preserved, as upstream.
+dead weight there). Punctuation never breaks the bigram chain: adjacency
+across a punctuation-only token is preserved, as in NGramer.java.
 
 Case statistics (our addition, not in NGramer.java) are classified on the
 ORIGINAL cased core, before interior-character merging. A single-letter token
@@ -144,7 +143,7 @@ def fold(token: str) -> str | None:
     character outside the Vietnamese syllable alphabet (digits, hyphens,
     foreign scripts) and merge the surviving fragments into one key
     ("kiến-tạo" -> "kiếntạo", "abc123" -> "abc"). Divergence: NFC-normalize
-    first, which upstream does not (upstream destroys diacritics on NFD text).
+    first, which NGramer.java does not (it destroys diacritics on NFD text).
     """
     token = unicodedata.normalize("NFC", token).lower()
     token = "".join(ch for ch in token if ch in _ALLOWED)

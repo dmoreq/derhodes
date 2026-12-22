@@ -41,7 +41,7 @@ packages = ["derhodes"]
 exclude = ["derhodes/data/**"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["derhodes/data/**", ".complexipy_cache", ".tmp", ".engram", "dist", "Vietnamese-Accent-Prediction", "*.tar.xz"]
+exclude = ["derhodes/data/**", ".complexipy_cache", ".tmp", ".engram", "dist", "*.tar.xz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

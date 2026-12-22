@@ -1,8 +1,8 @@
-# Research Experiments (`experiments/`)
+# Research experiments
 
-Reproducible neural training, decoding, quantization, and latency benchmark scripts supporting [docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md](../docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md).
+This directory holds the scripts for training, decoding, quantization and latency measurement behind the [restoration study](../docs/reports/2026-12-22-vietnamese-diacritic-restoration-study.md) and the [efficiency analysis](../docs/reports/2026-12-22-deployment-and-efficiency-analysis.md).
 
-Core package code (`derhodes/`) has **no** dependency on `experiments/` or `torch`. Install optional research dependencies with:
+The `derhodes` package does not depend on this directory or on PyTorch. Install the research dependencies with:
 
 ```bash
 pip install -e ".[research]"
@@ -18,15 +18,15 @@ pip install -e ".[research]"
 | `benchmarks/` | `fill_matrix.py`, `bench_opt8_lite.py`, `quant_opt8.py` | Full matrix eval, `fp16`/chunked CE/gating/`v4` ablation, `W8/W4` & CPU ONNX INT8 |
 | `benchmarks/` | `exp_opt6_zero.py`, `bench_opt6_mmap_m3.py`, `bench_local_8a_compact.py`, `bench_local_opt6.py` | Option 6+ `T/lam` alignment, compact `mmap` index, real Apple M3 MPS/CPU benchmarks |
 
-## Environment Variables
+## Environment variables
 
-All scripts default `VN_ROOT` to the repository root (`Path(__file__).resolve().parents[2]`). On remote VMs (e.g., Colab T4), pass:
+`VN_ROOT` defaults to the repository root. On a remote machine, such as Colab, set both paths:
 
 ```bash
 VN_ROOT=/content/repo VD_DATA=/content/repo/v4_data python3 experiments/neural/rescore.py --mode eval ...
 ```
 
-## Key Reproduction Commands
+## Reproduction
 
 ```bash
 # Stage 3 one-shot grading (requires .tmp/neural/lm/*_best.pt and v4 tables)
@@ -45,4 +45,4 @@ python3 experiments/benchmarks/bench_opt8_lite.py --task s1 --out results/s1_res
 python3 experiments/benchmarks/bench_opt8_lite.py --task s2 --out results/s2_results.json
 ```
 
-Canonical checkpoints (`*.pt`) and corpora live under gitignored `.tmp/` and are never committed.
+Checkpoints (`*.pt`) and corpora are stored under `.tmp/`, which git ignores. They are not distributed, so the commands need models that you train yourself.

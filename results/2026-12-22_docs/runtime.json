@@ -1,0 +1,20 @@
+{
+  "machine": "Apple M3, single process",
+  "python": "3.13.7",
+  "gold": "eval_dev.txt",
+  "sentences": 3000,
+  "tokens": 55399,
+  "load_s": 7.22,
+  "peak_rss_mb_after_load": 1194,
+  "peak_rss_mb_after_eval": 1196,
+  "sentences_per_s_median": 383,
+  "sentences_per_s_runs": [
+    344,
+    383,
+    418
+  ],
+  "latency_ms_p50": 2.22,
+  "latency_ms_p95": 5.83,
+  "first_case_correct_call_s": 6.14,
+  "peak_rss_mb_after_case_correct": 2386
+}

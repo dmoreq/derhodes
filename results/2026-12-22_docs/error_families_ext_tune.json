@@ -1,0 +1,92 @@
+{
+  "gold": "ext-tune: eval_external.txt minus sentences shared with eval_nrl.txt",
+  "sentences": 2607,
+  "tokens": 35646,
+  "skipped": 0,
+  "accuracy": 0.9483,
+  "errors": 1843,
+  "families": {
+    "wrong_tone": {
+      "errors": 1248,
+      "share": 0.677
+    },
+    "added_diacritic_to_unaccented": {
+      "errors": 253,
+      "share": 0.137
+    },
+    "dropped_diacritic": {
+      "errors": 229,
+      "share": 0.124
+    },
+    "wrong_letter": {
+      "errors": 113,
+      "share": 0.061
+    }
+  },
+  "mid_sentence_capitalised": {
+    "errors": 193,
+    "share": 0.105
+  },
+  "top_confusions": [
+    {
+      "gold": "tom",
+      "output": "tôm",
+      "errors": 21
+    },
+    {
+      "gold": "thư",
+      "output": "thủ",
+      "errors": 20
+    },
+    {
+      "gold": "nhu",
+      "output": "như",
+      "errors": 16
+    },
+    {
+      "gold": "cô",
+      "output": "có",
+      "errors": 13
+    },
+    {
+      "gold": "chị",
+      "output": "chỉ",
+      "errors": 12
+    },
+    {
+      "gold": "nhưng",
+      "output": "những",
+      "errors": 11
+    },
+    {
+      "gold": "bà",
+      "output": "ba",
+      "errors": 11
+    },
+    {
+      "gold": "tôi",
+      "output": "tới",
+      "errors": 8
+    },
+    {
+      "gold": "nay",
+      "output": "này",
+      "errors": 8
+    },
+    {
+      "gold": "còn",
+      "output": "con",
+      "errors": 7
+    },
+    {
+      "gold": "những",
+      "output": "nhưng",
+      "errors": 7
+    },
+    {
+      "gold": "lan",
+      "output": "lần",
+      "errors": 7
+    }
+  ]
+}
