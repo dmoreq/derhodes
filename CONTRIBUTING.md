@@ -3,8 +3,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/dmoreq/vndiacritics.git
-cd vndiacritics
+git clone https://github.com/dmoreq/derhodes.git
+cd derhodes
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ./scripts/fetch_corpus.sh   # builds the corpus (~3GB downloads, ~40 min)

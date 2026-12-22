@@ -2,15 +2,15 @@
 
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dmoreq/vndiacritics/main/assets/brand/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dmoreq/vndiacritics/main/assets/brand/hero-light.svg">
-    <img src="https://raw.githubusercontent.com/dmoreq/vndiacritics/main/assets/brand/hero-light.png" width="800" alt="deRhodes: Vietnamese diacritic restoration">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dmoreq/derhodes/main/assets/brand/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dmoreq/derhodes/main/assets/brand/hero-light.svg">
+    <img src="https://raw.githubusercontent.com/dmoreq/derhodes/main/assets/brand/hero-light.png" width="800" alt="deRhodes: Vietnamese diacritic restoration">
   </picture>
 </h1>
 
 **deRhodes** restores the missing marks in Vietnamese text. Install and import it as `derhodes` (formerly `vndiacritics`).
 
-[![CI](https://github.com/dmoreq/vndiacritics/actions/workflows/ci.yml/badge.svg)](https://github.com/dmoreq/vndiacritics/actions/workflows/ci.yml)
+[![CI](https://github.com/dmoreq/derhodes/actions/workflows/ci.yml/badge.svg)](https://github.com/dmoreq/derhodes/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/derhodes)](https://pypi.org/project/derhodes/)
 [![Python](https://img.shields.io/pypi/pyversions/derhodes)](https://pypi.org/project/derhodes/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -25,13 +25,13 @@ Pure Python, CPU only, ~97.1% token accuracy on held-out documents, ~500 sentenc
 
 ```bash
 pip install derhodes
-git clone https://github.com/dmoreq/vndiacritics && ./vndiacritics/scripts/fetch_corpus.sh   # once, see below
+git clone https://github.com/dmoreq/derhodes && ./derhodes/scripts/fetch_corpus.sh   # once, see below
 ```
 
 ```python
 from derhodes import Model
 
-m = Model.load("vndiacritics/derhodes/data")
+m = Model.load("derhodes/derhodes/data")
 m.restore("toi yeu viet nam")  # 'tôi yêu việt nam'
 ```
 

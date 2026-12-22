@@ -21,8 +21,8 @@ dev = ["pytest>=8", "ruff>=0.6"]
 research = ["torch>=2.4", "numpy>=1.26"]
 
 [project.urls]
-Homepage = "https://github.com/dmoreq/vndiacritics"
-Issues = "https://github.com/dmoreq/vndiacritics/issues"
+Homepage = "https://github.com/dmoreq/derhodes"
+Issues = "https://github.com/dmoreq/derhodes/issues"
 
 [project.scripts]
 derhodes = "derhodes.cli:main"
