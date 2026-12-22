@@ -35,9 +35,9 @@ from rescore import (
 )
 from tagger_v2 import K_MAX, TaggerV2, build_tagger_tables
 
-from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
-from vndiacritics.restore import Restorer
+from derhodes.model import Model
+from derhodes.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
+from derhodes.restore import Restorer
 
 # Default Stage 3 locked weights for Option 8a: [tv2, ng, l2r_tok, l2r_case, r2l_tok, r2l_case]
 W_OPT8_DEFAULT = np.array([1.62, 1.06, 1.35, 1.05, 1.38, 0.95], dtype=np.float64)

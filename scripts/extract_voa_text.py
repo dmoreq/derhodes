@@ -15,7 +15,7 @@ an 8-word run with one (a quoted or lightly edited copy): the eval sets stay
 fixed and the tables never see their sentences.
 
 Usage:
-  python scripts/extract_voa_text.py MOT_DIR OUT.txt --exclude vndiacritics/data/eval_*.txt
+  python scripts/extract_voa_text.py MOT_DIR OUT.txt --exclude derhodes/data/eval_*.txt
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from split_docs import DOC_MARK
 
-from vndiacritics.normalize import strip_accent
+from derhodes.normalize import strip_accent
 
 KINDS = ("article", "audio")
 _URL = re.compile(r"https?://|www\.|\.com\b", re.IGNORECASE)

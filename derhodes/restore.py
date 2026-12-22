@@ -27,8 +27,8 @@ import re
 from collections.abc import Callable
 from typing import Protocol
 
-from vndiacritics.index import CandidateIndex
-from vndiacritics.truecase import Truecaser
+from derhodes.index import CandidateIndex
+from derhodes.truecase import Truecaser
 
 _MIN = float("-inf")
 # A token after one of these starts a sentence: its capital says nothing.
@@ -212,7 +212,7 @@ class Restorer:
 
         case="preserve" (default) keeps the input's letter case positionally --
         the long-standing contract. case="correct" hands the chosen words to the
-        truecaser (vndiacritics/truecase.py), which decides case from corpus
+        truecaser (derhodes/truecase.py), which decides case from corpus
         statistics; requires a corpus directory with case.tsv (corpus v2).
         """
         if case not in ("preserve", "correct"):

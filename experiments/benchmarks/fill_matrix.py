@@ -31,10 +31,10 @@ from rescore import (
     score_subset,
 )
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent_keep_case
-from vndiacritics.restore import Restorer
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import strip_accent_keep_case
+from derhodes.restore import Restorer
 
 SETS = ["ext-tune", "dev", "test", "external", "nrl"]
 TV2_CKPT = os.environ.get("TV2_CKPT", "/content/models/tagger_v2_best.pt")

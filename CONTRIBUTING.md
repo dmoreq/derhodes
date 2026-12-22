@@ -1,4 +1,4 @@
-# Contributing to vndiacritics
+# Contributing to derhodes
 
 ## Setup
 
@@ -25,7 +25,7 @@ pre-commit install          # optional but recommended
   Add one or cite an existing report; do not write "should be faster".
 - Findings and investigations land as dated reports in `docs/reports/`. The
   report is the durable artifact; scripts in `bench/` support it.
-- Code marked "must not be cleaned up" (see `vndiacritics/restore.py`) carries
+- Code marked "must not be cleaned up" (see `derhodes/restore.py`) carries
   measured costs for its branches. Do not refactor those branches without
   re-measuring.
 
@@ -33,5 +33,5 @@ pre-commit install          # optional but recommended
 
 The corpus is built at setup from four fetched sources (one unlicensed, three
 permissively licensed); none of it is ever committed here. Do not commit
-anything under `vndiacritics/data/` — sources and licenses are listed in
+anything under `derhodes/data/` — sources and licenses are listed in
 [CORPORA.md](CORPORA.md).

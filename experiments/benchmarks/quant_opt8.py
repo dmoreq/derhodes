@@ -37,10 +37,10 @@ from eval_v2 import load_eval_sets
 from lm_tok import BOS_ID, EOS_ID, PAD_ID, LMTokenizer
 from rescore import build_feature_matrices, score_subset
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
-from vndiacritics.restore import Restorer
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import nfc, strip_accent, strip_accent_keep_case, to_old_tone_style
+from derhodes.restore import Restorer
 
 
 class QuantLinear(nn.Module):

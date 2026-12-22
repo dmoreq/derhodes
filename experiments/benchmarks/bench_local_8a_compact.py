@@ -28,11 +28,11 @@ from eval_v2 import load_eval_sets
 from quant_opt8 import module_bytes_mb, quantize_module_inplace, score_quant_lm_features
 from rescore import build_feature_matrices, score_subset
 
-from vndiacritics.data import load_unigram
-from vndiacritics.index import CandidateIndex
-from vndiacritics.normalize import strip_accent_keep_case
-from vndiacritics.restore import Restorer
-from vndiacritics.store import BigramStore
+from derhodes.data import load_unigram
+from derhodes.index import CandidateIndex
+from derhodes.normalize import strip_accent_keep_case
+from derhodes.restore import Restorer
+from derhodes.store import BigramStore
 
 TV2 = str(ROOT / ".tmp/neural/lm/tagger_v2_best.pt")
 L2R = str(ROOT / ".tmp/neural/lm/lm_l2r_best.pt")

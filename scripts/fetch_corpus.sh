@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch and build the vndiacritics corpus: register-balanced, cased,
+# Fetch and build the derhodes corpus: register-balanced, cased,
 # license-clean. This is the ONE setup command: it recovers the 2017 news
 # tables from the upstream repo (as a mixture component, not a corpus of its
 # own), downloads three cased sources, and merges everything.
@@ -13,7 +13,7 @@
 #   - th1nhng0/vietnamese-legal-documents, CC BY 4.0 (official/legal, cased)
 #
 # Everything lands in .tmp/corpus_v2/ (gitignored, ~14 GB peak). Final tables
-# land in vndiacritics/data/. Default profile "lite" discards singleton
+# land in derhodes/data/. Default profile "lite" discards singleton
 # bigrams and singleton cased-bigrams after merging (measured: no accuracy
 # cost on any gold corpus); --profile full keeps every row.
 set -euo pipefail
@@ -30,7 +30,7 @@ while [ $# -gt 0 ]; do
     *) OUT="$1"; shift ;;
   esac
 done
-OUT="${OUT:-$ROOT/vndiacritics/data}"
+OUT="${OUT:-$ROOT/derhodes/data}"
 
 PY="$ROOT/.venv/bin/python"
 if [ ! -x "$PY" ]; then PY="$(command -v python3)"; fi
@@ -154,8 +154,8 @@ import sys
 from pathlib import Path
 root, out = Path(sys.argv[1]), Path(sys.argv[2])
 sys.path.insert(0, str(root))
-from vndiacritics.data import load_bigram
-from vndiacritics.store import BigramStore
+from derhodes.data import load_bigram
+from derhodes.store import BigramStore
 BigramStore.build(load_bigram(out / "bi.tsv"), out / "bi.trie")
 print("trie built:", out / "bi.trie")
 PYEOF

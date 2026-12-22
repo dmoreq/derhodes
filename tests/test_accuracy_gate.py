@@ -29,37 +29,37 @@ from pathlib import Path
 import pytest
 
 # Anchor to the repo root so the gates run no matter where pytest is invoked from.
-CORPUS = Path(__file__).resolve().parents[1] / "vndiacritics" / "data" / "uni.tsv"
+CORPUS = Path(__file__).resolve().parents[1] / "derhodes" / "data" / "uni.tsv"
 
-# CI sets VNDIACRITICS_REQUIRE_CORPUS=1 so a missing corpus fails the run instead of
+# CI sets DERHODES_REQUIRE_CORPUS=1 so a missing corpus fails the run instead of
 # silently skipping the most valuable tests. Locally, absence just skips.
-if os.environ.get("VNDIACRITICS_REQUIRE_CORPUS") == "1" and not CORPUS.exists():
+if os.environ.get("DERHODES_REQUIRE_CORPUS") == "1" and not CORPUS.exists():
 
     def test_corpus_recovered() -> None:
         pytest.fail(
-            f"VNDIACRITICS_REQUIRE_CORPUS=1 but corpus is missing at {CORPUS}; run ./scripts/fetch_corpus.sh"
+            f"DERHODES_REQUIRE_CORPUS=1 but corpus is missing at {CORPUS}; run ./scripts/fetch_corpus.sh"
         )
 
 else:
     pytestmark = pytest.mark.skipif(not CORPUS.exists(), reason="corpus not recovered")
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DEV = ROOT / "vndiacritics" / "data" / "eval_dev.txt"
-EVAL_EXTERNAL = ROOT / "vndiacritics" / "data" / "eval_external.txt"
-EVAL_NRL = ROOT / "vndiacritics" / "data" / "eval_nrl.txt"
+EVAL_DEV = ROOT / "derhodes" / "data" / "eval_dev.txt"
+EVAL_EXTERNAL = ROOT / "derhodes" / "data" / "eval_external.txt"
+EVAL_NRL = ROOT / "derhodes" / "data" / "eval_nrl.txt"
 
 
 @pytest.fixture(scope="module")
 def model():
-    from vndiacritics.model import Model
+    from derhodes.model import Model
 
     return Model.load()
 
 
 def _grade_lines(model, gold_path):
     """Reference pipeline: split on newlines, no punctuation normalisation."""
-    from vndiacritics.eval import score
-    from vndiacritics.normalize import nfc, strip_accent_keep_case
+    from derhodes.eval import score
+    from derhodes.normalize import nfc, strip_accent_keep_case
 
     lines = [
         nfc(s.strip())
@@ -119,8 +119,8 @@ def test_external(model):
 
 def _grade_registers(model, path: Path):
     """One sentence per line, graded as bench/holdout_eval.py grades it."""
-    from vndiacritics.eval import read_registers, score
-    from vndiacritics.normalize import strip_accent_keep_case
+    from derhodes.eval import read_registers, score
+    from derhodes.normalize import strip_accent_keep_case
 
     regs = read_registers(path.read_text(encoding="utf-8"))
     gold = [g for lines in regs.values() for g in lines]

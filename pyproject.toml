@@ -1,5 +1,5 @@
 [project]
-name = "vndiacritics"
+name = "derhodes"
 version = "0.4.0"
 description = "Vietnamese diacritic restoration: bigram/trigram Viterbi, pure Python, CPU only"
 readme = "README.md"
@@ -25,23 +25,23 @@ Homepage = "https://github.com/dmoreq/vndiacritics"
 Issues = "https://github.com/dmoreq/vndiacritics/issues"
 
 [project.scripts]
-vndiacritics = "vndiacritics.cli:main"
+derhodes = "derhodes.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["vndiacritics"]
+packages = ["derhodes"]
 # The corpus is built by scripts/fetch_corpus.sh, not shipped: uni.tsv plus the
 # bigram trie are ~90 MB. Hatchling already drops *.tsv/*.trie, but it keeps
 # *.json, so bi.meta.json and model.json would ship without the data they
 # describe. Exclude the data tree explicitly and let Model.load() raise an
 # instruction instead.
-exclude = ["vndiacritics/data/**"]
+exclude = ["derhodes/data/**"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["vndiacritics/data/**", ".complexipy_cache", ".tmp", ".engram", "dist", "Vietnamese-Accent-Prediction", "*.tar.xz"]
+exclude = ["derhodes/data/**", ".complexipy_cache", ".tmp", ".engram", "dist", "Vietnamese-Accent-Prediction", "*.tar.xz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -18,7 +18,7 @@ Divergences from NGramer.java, all deliberate and harmless for the decoder:
 NFC normalization first (upstream does none; on NFD text its regex would
 strip combining marks and destroy diacritics -- our corpora are normalized);
 no "<punct>" placeholder tokens (upstream's tables contain them, but the
-restorer in vndiacritics/restore.py can never look a "<punct>" key up: lookup
+restorer in derhodes/restore.py can never look a "<punct>" key up: lookup
 cores are bounded by alphanumeric characters, so those 174k bigram rows are
 dead weight upstream). Punctuation never breaks the bigram chain: adjacency
 across a punctuation-only token is preserved, as upstream.

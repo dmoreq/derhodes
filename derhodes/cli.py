@@ -1,6 +1,6 @@
-"""Command line: `vndiacritics [--data DIR]` reads text on stdin, writes restored text on stdout.
+"""Command line: `derhodes [--data DIR]` reads text on stdin, writes restored text on stdout.
 
-`vndiacritics --accuracy GOLD_FILE` scores the model against a gold file instead, and always
+`derhodes --accuracy GOLD_FILE` scores the model against a gold file instead, and always
 reports the skip count so a length-changing restorer cannot hide behind a good number.
 """
 
@@ -10,12 +10,12 @@ import argparse
 import sys
 from pathlib import Path
 
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent_keep_case
+from derhodes.model import Model
+from derhodes.normalize import strip_accent_keep_case
 
 
 def _run_accuracy(model: Model, gold_file: Path, case: str) -> int:
-    from vndiacritics.eval import read_gold, score
+    from derhodes.eval import read_gold, score
 
     gold = read_gold(gold_file.read_text(encoding="utf-8"))
     pred = [model.restore(strip_accent_keep_case(g), case=case) for g in gold]
@@ -35,7 +35,7 @@ def _run_stdin(model: Model, case: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="vndiacritics", description="Restore Vietnamese diacritics")
+    ap = argparse.ArgumentParser(prog="derhodes", description="Restore Vietnamese diacritics")
     ap.add_argument("--data", type=Path, default=None, help="corpus directory")
     ap.add_argument(
         "--case",

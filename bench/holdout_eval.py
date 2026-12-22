@@ -21,10 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from vndiacritics.data import load_unigram
-from vndiacritics.eval import bootstrap_ci, read_registers, score
-from vndiacritics.model import Model
-from vndiacritics.normalize import strip_accent, strip_accent_keep_case
+from derhodes.data import load_unigram
+from derhodes.eval import bootstrap_ci, read_registers, score
+from derhodes.model import Model
+from derhodes.normalize import strip_accent, strip_accent_keep_case
 
 _WORD = re.compile(r"\w+")
 
@@ -68,9 +68,7 @@ def grade(gold: list[str], pred: list[str]) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--split", choices=["dev", "test", "external", "nrl"], default="dev")
-    ap.add_argument(
-        "--data", type=Path, default=ROOT / "vndiacritics/data", help="corpus directory"
-    )
+    ap.add_argument("--data", type=Path, default=ROOT / "derhodes/data", help="corpus directory")
     ap.add_argument("--gold", type=Path, default=None, help="default: <data>/eval_<split>.txt")
     ap.add_argument("--baseline", choices=["identity", "unigram"], default=None)
     args = ap.parse_args()

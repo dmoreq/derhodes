@@ -40,7 +40,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from vndiacritics.store import BigramStore
+from derhodes.store import BigramStore
 
 # Measured on bench/data/cased_eval_v0.txt (2026-10-25, auto-K): 88.89% at 8,
 # 90.22% at 32, 90.38% at 64, saturating at 64. Below 64, sentence-initial

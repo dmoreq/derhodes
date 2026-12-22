@@ -28,9 +28,9 @@ sys.path.insert(0, "/Users/quy.doan/Workspace/personal/vietnam-accent")
 
 from lm_tok import UNK_ID, VOCAB_SIZE, LMTokenizer, build_lm_vocab
 
-from vndiacritics.eval import read_registers
-from vndiacritics.normalize import nfc, strip_accent
-from vndiacritics.restore import Restorer
+from derhodes.eval import read_registers
+from derhodes.normalize import nfc, strip_accent
+from derhodes.restore import Restorer
 
 URL_RE = re.compile(r"https?://|www\.|\.com\b|@", re.IGNORECASE)
 NONW_RE = re.compile(r"[\W_]+")
@@ -97,7 +97,7 @@ def main() -> int:
     )
 
     # Verify <unk> rate on ext-tune alphabetic tokens
-    eval_dir = Path("vndiacritics/data")
+    eval_dir = Path("derhodes/data")
     key_fn = lambda s: NONW_RE.sub("", strip_accent(s).lower())
     nrl = read_registers((eval_dir / "eval_nrl.txt").read_text(encoding="utf-8"))
     nk = {key_fn(s) for v in nrl.values() for s in v}

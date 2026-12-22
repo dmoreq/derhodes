@@ -1,23 +1,37 @@
-# vndiacritics — Vietnamese diacritic restoration
+<div align="center">
+
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dmoreq/vndiacritics/main/assets/brand/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dmoreq/vndiacritics/main/assets/brand/hero-light.svg">
+    <img src="https://raw.githubusercontent.com/dmoreq/vndiacritics/main/assets/brand/hero-light.png" width="800" alt="deRhodes: Vietnamese diacritic restoration">
+  </picture>
+</h1>
+
+**deRhodes** restores the missing marks in Vietnamese text. Install and import it as `derhodes` (formerly `vndiacritics`).
 
 [![CI](https://github.com/dmoreq/vndiacritics/actions/workflows/ci.yml/badge.svg)](https://github.com/dmoreq/vndiacritics/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/vndiacritics)](https://pypi.org/project/vndiacritics/)
-[![Python](https://img.shields.io/pypi/pyversions/vndiacritics)](https://pypi.org/project/vndiacritics/)
+[![PyPI](https://img.shields.io/pypi/v/derhodes)](https://pypi.org/project/derhodes/)
+[![Python](https://img.shields.io/pypi/pyversions/derhodes)](https://pypi.org/project/derhodes/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+</div>
+
+Named after Alexandre de Rhodes (Đắc Lộ), whose 1651 dictionary helped establish the Latin-based Vietnamese script, building on work by Francisco de Pina, Gaspar do Amaral and others.
 
 Turns Vietnamese typed without accents back into proper Vietnamese: `toi yeu viet nam` -> `tôi yêu việt nam`.
 Pure Python, CPU only, ~97.1% token accuracy on held-out documents, ~500 sentences/s. Optionally restores letter case too (truecasing).
 
 ```bash
-pip install vndiacritics
+pip install derhodes
 git clone https://github.com/dmoreq/vndiacritics && ./vndiacritics/scripts/fetch_corpus.sh   # once, see below
 ```
 
 ```python
-from vndiacritics import Model
+from derhodes import Model
 
-m = Model.load("vndiacritics/vndiacritics/data")
+m = Model.load("vndiacritics/derhodes/data")
 m.restore("toi yeu viet nam")  # 'tôi yêu việt nam'
 ```
 
@@ -30,7 +44,7 @@ m.restore("toi yeu viet nam", case="correct")  # 'Tôi yêu Việt Nam'
 
 The corpus is **not shipped in the wheel**: `./scripts/fetch_corpus.sh` builds it once
 (~3 GB of downloads, ~40 minutes, ~9 GB of scratch space in gitignored `.tmp/`) into
-`vndiacritics/data/` of the clone — a register-balanced, cased corpus (2017 news tables +
+`derhodes/data/` of the clone — a register-balanced, cased corpus (2017 news tables +
 Wikipedia + OpenSubtitles + legal statutes, see [CORPORA.md](CORPORA.md)). From an
 editable install inside the clone, `Model.load()` finds it without an argument. Calling
 `Model.load()` without a corpus raises an error naming that command, as does
@@ -39,10 +53,10 @@ editable install inside the clone, `Model.load()` finds it without an argument. 
 Command line:
 
 ```bash
-./scripts/fetch_corpus.sh                    # once: build vndiacritics/data/
-echo "toi yeu viet nam" | vndiacritics       # 'tôi yêu việt nam'
-echo "toi yeu viet nam" | vndiacritics --case correct   # 'Tôi yêu Việt Nam'
-vndiacritics --accuracy vndiacritics/data/eval_dev.txt
+./scripts/fetch_corpus.sh                    # once: build derhodes/data/
+echo "toi yeu viet nam" | derhodes           # 'tôi yêu việt nam'
+echo "toi yeu viet nam" | derhodes --case correct   # 'Tôi yêu Việt Nam'
+derhodes --accuracy derhodes/data/eval_dev.txt
 ```
 
 ## Measured
@@ -110,7 +124,7 @@ a mixture component fetched at build time. Full history:
 Against public models on the nrl-ai grid (`bench/holdout_eval.py --split nrl`). The
 model rows are copied from the
 [`nrl-ai/vn-diacritic-vit5-base`](https://huggingface.co/nrl-ai/vn-diacritic-vit5-base)
-card (word accuracy after NFC and punctuation normalization, GPU). vndiacritics is
+card (word accuracy after NFC and punctuation normalization, GPU). derhodes is
 graded strictly, on CPU. The two metrics are close but not identical:
 
 | System | Params | formal_72 | business_55 | conv_300 | literary_800 | ms/sentence |
@@ -119,8 +133,8 @@ graded strictly, on CPU. The two metrics are close but not identical:
 | `Toshiiiii1/..._5th` | 200 M | 98.14 | **97.81** | 93.94 | 89.40 | — |
 | `nrl-ai/vn-diacritic-small` | 115 M | 91.51 | 94.44 | 90.68 | 86.33 | — |
 | gpt-4o-mini | — | — | 95.37 | — | — | — |
-| **vndiacritics** (trigram Viterbi) | 0 (tables) | 98.91 | 97.81 | **95.82** | **91.26** | ~1.5 |
-| vndiacritics (bigram only) | 0 (tables) | 97.86 | 96.01 | 93.89 | 90.20 | ~0.8 |
+| **derhodes** (trigram Viterbi) | 0 (tables) | 98.91 | 97.81 | **95.82** | **91.26** | ~1.5 |
+| derhodes (bigram only) | 0 (tables) | 97.86 | 96.01 | 93.89 | 90.20 | ~0.8 |
 
 | Resource | Value |
 |---|---|
@@ -142,17 +156,17 @@ round-trips without being normalised.
 ## How it works
 
 1. **Candidate generation.** An accent-stripped syllable maps to every accented form seen in
-   the corpus (`vndiacritics/index.py`). Gold form is present 99.87% of the time, so this is the recall
+   the corpus (`derhodes/index.py`). Gold form is present 99.87% of the time, so this is the recall
    ceiling of the whole approach.
 2. **Bigram Viterbi.** Pick the highest-scoring path through the candidate lattice using
-   interpolated bigram counts with an UNK penalty (`vndiacritics/restore.py`).
+   interpolated bigram counts with an UNK penalty (`derhodes/restore.py`).
    When `tri.trie` is present (built by `scripts/build_trigrams.py`), a second-order
    Viterbi over (previous, current) states takes over: the trigram ratio is blended
    toward the bigram probability, `p = (n3 + K*p2)/(n_ctx + K)` with K=1000, and a
    context the table lacks, or a pair with no bigram (numbers, foreign words), scores
    the plain bigram. 20 states are kept per column.
    Measured: +1.52 dev, +1.57 test, +1.59 external, +1.22 nrl-ai, at ~2.5x the
-   latency. Delete `vndiacritics/data/tri.trie` to get the bigram decoder back.
+   latency. Delete `derhodes/data/tri.trie` to get the bigram decoder back.
 3. **Beam width 10.** Candidates are pruned by unigram count before the DP. Re-measured on
    the shipped corpus: K=8 cut the gold form for 28 of 485 errors; K=10 gains +0.24
    in-domain and +0.22 out-of-domain points for ~17% throughput. Wider beams lose
@@ -164,10 +178,10 @@ round-trips without being normalised.
    (`p = (n2 + K*p_uni)/(n1 + K)`, auto-scaled K) so thin-context pairs cannot outrank
    massive ones. This fixed the number-adjacency bug and gained +0.045 in-domain.
 6. **Truecaser (optional).** `case="correct"` runs a statistical case decider
-   (`vndiacritics/truecase.py`) over the restored words: per-type case frequencies,
+   (`derhodes/truecase.py`) over the restored words: per-type case frequencies,
    ratio-based sentence-initial rule, capitalized-bigram continuations, gazetteers.
 7. **One tone-placement style.** `scripts/merge_corpus.py` rewrites every key to old-style
-   placement (`hoà` -> `hòa`, `thuỷ` -> `thủy`, `vndiacritics.normalize.to_old_tone_style`)
+   placement (`hoà` -> `hòa`, `thuỷ` -> `thủy`, `derhodes.normalize.to_old_tone_style`)
    before summing, so the two conventions count as one word and the output never mixes
    them. Measured: no token change on either gold, cased eval +0.17.
 
@@ -200,7 +214,7 @@ strictly decontaminated across all four eval suites):
 
 | Option | Neural Disk | Peak RAM/VRAM | Latency | `dev` | `test` | `external` | `nrl` |
 | :--- | ---: | :---: | :---: | ---: | ---: | ---: | ---: |
-| `vndiacritics v0.4.0` (CPU tables) | 0 MB | ~1.1 GB RSS | ~1.5 ms CPU | 97.55% | 97.44% | 94.39% | 93.96% |
+| `derhodes v0.4.0` (CPU tables) | 0 MB | ~1.1 GB RSS | ~1.5 ms CPU | 97.55% | 97.44% | 94.39% | 93.96% |
 | **Opt 5** (`TaggerV2` ONNX INT8) | 47.1 MB | low (no `v4`) | 8.5 ms p50 (2 vCPU) | 98.28% | 98.41% | 96.99% | 96.52% |
 | **Opt 6+** (`T=1.8, lam=5, B=16, τ=5`) | 83.0 MB | ~350–450 MB\* | **7.7 ms p50** (M3 MPS) | 98.54% | 98.65% | 97.21% | 96.95% |
 | **8a-Compact** (`W4A16`, `bi_only`) | **69.8 MB** | 194 MB VRAM | 5.9–10.0 ms (T4) | 98.61% | 98.64% | 97.45% | **97.10%** |
@@ -216,7 +230,7 @@ strictly decontaminated across all four eval suites):
 ## Repository Layout
 
 ```text
-vndiacritics/   # Core pure-Python library (marisa-trie only; zero torch)
+derhodes/       # Core pure-Python library (marisa-trie only; zero torch)
 experiments/    # Reproducible neural training, decoding, quantization, and M3/T4 benchmarks
 results/        # Canonical machine-readable JSON snapshots
 bench/          # Statistical & holdout evaluation harnesses
@@ -257,6 +271,6 @@ Code: MIT (see [LICENSE](LICENSE)). The diacritic-restoration corpus is **not**
 redistributed: it is extracted at setup time from
 [tienthanhdhcn/Vietnamese-Accent-Prediction](https://github.com/tienthanhdhcn/Vietnamese-Accent-Prediction)
 at a pinned commit and verified by SHA-256, because that repository carries no
-license. Do not commit anything under `vndiacritics/data/`. The public eval sets
+license. Do not commit anything under `derhodes/data/`. The public eval sets
 (Tatoeba, UD-VTB, `nrl-ai/vn-diacritic-eval`) are fetched at pinned versions and
 never committed.

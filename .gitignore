@@ -3,11 +3,11 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
-vndiacritics/data/*.trie
-vndiacritics/data/*.tsv
-vndiacritics/data/*.txt
-vndiacritics/data/*.json
-vndiacritics/data/*.gz
+derhodes/data/*.trie
+derhodes/data/*.tsv
+derhodes/data/*.txt
+derhodes/data/*.json
+derhodes/data/*.gz
 .hermes/
 Vietnamese-Accent-Prediction/
 *.tar.xz

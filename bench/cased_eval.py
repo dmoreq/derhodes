@@ -18,9 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from vndiacritics.eval import score
-from vndiacritics.model import Model
-from vndiacritics.normalize import nfc, strip_accent
+from derhodes.eval import score
+from derhodes.model import Model
+from derhodes.normalize import nfc, strip_accent
 
 
 def load_gold(path: Path) -> dict[str, list[str]]:

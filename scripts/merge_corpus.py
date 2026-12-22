@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vndiacritics.normalize import to_old_tone_style
+from derhodes.normalize import to_old_tone_style
 
 
 def _canonical(key: str) -> str:

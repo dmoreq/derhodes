@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.environ.get("VN_ROOT", str(Path(__file__).resolve().parents[2])))
-from vndiacritics.normalize import nfc, to_old_tone_style
-from vndiacritics.restore import Restorer
+from derhodes.normalize import nfc, to_old_tone_style
+from derhodes.restore import Restorer
 
 PAD_ID = 0
 BOS_ID = 1

@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng `vndiacritics`: khi nào tool đúng, khi nào tool sai
+# Hướng dẫn sử dụng `derhodes`: khi nào tool đúng, khi nào tool sai
 
 **Ngày**: 2026-10-23
 **Phiên bản đo**: commit `b4a1833`
@@ -153,7 +153,7 @@ Ngoài dấu thanh, tool có thể khôi phục CHỮ HOA từ corpus mặc đ�
 văn bản pháp luật + news):
 
 ```
-echo "toi o ha noi" | vndiacritics --case correct
+echo "toi o ha noi" | derhodes --case correct
 -> Tôi ở Hà Nội
 ```
 

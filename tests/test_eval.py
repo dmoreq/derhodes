@@ -1,4 +1,4 @@
-from vndiacritics.eval import score
+from derhodes.eval import score
 
 # 3 tokens + 3 tokens = 6
 GOLD = ["Tôi yêu em", "Hà Nội đẹp"]
@@ -56,21 +56,21 @@ def test_normalize_refuses_case_grading():
 
 
 def test_read_gold_drops_comment_lines():
-    from vndiacritics.eval import read_gold
+    from derhodes.eval import read_gold
 
     text = "# header: license text.\n# === register: news ===\nTôi đi học. Anh về nhà\n"
     assert read_gold(text) == ["Tôi đi học", "Anh về nhà"]
 
 
 def test_read_registers_groups_lines():
-    from vndiacritics.eval import read_registers
+    from derhodes.eval import read_registers
 
     text = "# h\n\n# === register: legal ===\nĐiều một.\n# === register: chat ===\nỪ.\nVâng.\n"
     assert read_registers(text) == {"legal": ["Điều một."], "chat": ["Ừ.", "Vâng."]}
 
 
 def test_bootstrap_ci_brackets_the_point_estimate():
-    from vndiacritics.eval import bootstrap_ci
+    from derhodes.eval import bootstrap_ci
 
     rows = [(9, 10)] * 50 + [(10, 10)] * 50  # 95% overall
     lo, hi = bootstrap_ci(rows, reps=500)

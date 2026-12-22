@@ -4,7 +4,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-from vndiacritics.data import parse_count_table
+from derhodes.data import parse_count_table
 
 _ROOT = Path(__file__).resolve().parents[1]
 _SPEC = importlib.util.spec_from_file_location(

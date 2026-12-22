@@ -25,7 +25,7 @@ eval_dev.txt, eval_test.txt (the `# === register: X ===` format, as
 eval_external.txt) and eval_manifest.json (counts, SHA-256).
 
 Usage:
-  python scripts/make_eval.py --split-dir .tmp/corpus_v2/split --outdir vndiacritics/data
+  python scripts/make_eval.py --split-dir .tmp/corpus_v2/split --outdir derhodes/data
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vndiacritics.normalize import strip_accent_keep_case
+from derhodes.normalize import strip_accent_keep_case
 
 DOC_MARK = "\x1e"  # scripts/split_docs.py
 REGISTERS = {"wiki": "encyclopedic", "legal": "official / legal", "subtitles": "conversational"}
