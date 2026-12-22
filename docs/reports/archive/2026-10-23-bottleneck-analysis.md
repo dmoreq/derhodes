@@ -1,5 +1,7 @@
 # Bottleneck analysis: `vap` restore path
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-23
 **Commit**: `1b85299`
 **Machine**: Apple M3, Python 3.13.7, single process

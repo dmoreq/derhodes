@@ -1,5 +1,7 @@
 # Vietnamese diacritic restoration — algorithmic research notes
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-22
 **Question**: is there a better, more optimal approach than the current n-gram + Viterbi design?
 **Companion**: `2026-10-22-vietnamese-accent-python-reimplementation-plan.md`
@@ -224,7 +226,7 @@ Yes, there is a better design, and it is not a different model family:
 Ranked by expected value: the **metric fix** (#2) is highest and costs half a day, because
 without it every other measurement is suspect. The corpus fix (#3) is the largest accuracy
 lever. The highest-value *algorithmic* change is #5 (word-level modelling), which neither the
-original repo nor the current plan includes.
+Java baseline nor the current plan includes.
 
 ---
 

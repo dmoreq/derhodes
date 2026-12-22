@@ -7,12 +7,13 @@ Compares, on one consistent grader, over the SAME candidate index:
 Reports accuracy + latency for each, on in-domain and out-of-domain text.
 """
 import math
+import os
 import time
 import unicodedata as u
 from collections import defaultdict
 
-REPO = "/Users/quy.doan/Workspace/personal/vietnam-accent/Vietnamese-Accent-Prediction/datasets/"
-BENCH = "/Users/quy.doan/Workspace/personal/vietnam-accent/bench/data/diacritic_eval_v0.txt"
+REPO = os.environ["NEWS_TABLES_DIR"].rstrip("/") + "/"  # directory with the 2017 tables
+BENCH = "bench/data/diacritic_eval_v0.txt"
 
 
 def strip_acc(s):

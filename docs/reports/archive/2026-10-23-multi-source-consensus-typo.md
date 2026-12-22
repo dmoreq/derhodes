@@ -1,5 +1,7 @@
 # Phát hiện typo bằng đồng thuận đa nguồn từ điển
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Ngày**: 2026-10-23
 **Commit**: `cb8ab25`
 **Script**: `bench/consensus_check.py`, `bench/typo_detect.py`

@@ -1,5 +1,7 @@
 # Nên dọn corpus hiện tại hay xây corpus mới?
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Ngày**: 2026-10-23
 **Commit**: `3e6f236`
 **Script**: `bench/corpus_quality.py`

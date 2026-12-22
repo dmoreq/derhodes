@@ -1,5 +1,7 @@
 # Codebase audit: legacy inventory
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-23
 **Commit**: `682fb7a`, clean tree
 **Scope**: every tracked file. Focus: what is genuinely needed for the Python module

@@ -47,7 +47,7 @@ def test_does_not_damage_foreign_names(model):
 
 
 def test_number_adjacency_fixed(model):
-    """FIXED (docs/reports/2026-10-25-number-context-fix.md): a numeric token no
+    """FIXED (docs/reports/archive/2026-10-25-number-context-fix.md): a numeric token no
     longer corrupts its neighbours.
 
     The '12' column still scores UNK and severs direct context, but the surviving

@@ -1,5 +1,7 @@
 # Benchmark report: Python Vietnamese diacritic restorer
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-22
 **Package**: `vap` 0.1.0
 **Machine**: Apple M3, 17.2 GB RAM, macOS 27.0.1, Python 3.13.7

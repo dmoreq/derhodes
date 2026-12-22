@@ -1,5 +1,7 @@
 # Failure diagnosis: what the 4% errors actually are
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-23
 **Commit**: `96749c1`
 **Script**: `bench/diagnose_failures.py`, `bench/test_fixes.py`

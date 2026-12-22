@@ -2,7 +2,7 @@
 
 Grades the reference pipelines for several K values plus the canonical
 number-context bug sentence, so the chosen default comes from measurement.
-Output feeds docs/reports/2026-10-25-number-context-fix.md.
+Output feeds docs/reports/archive/2026-10-25-number-context-fix.md.
 """
 
 from __future__ import annotations

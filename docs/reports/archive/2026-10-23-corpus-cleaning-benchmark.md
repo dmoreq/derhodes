@@ -1,5 +1,7 @@
 # Benchmark: corpus sạch vs corpus gốc
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Ngày**: 2026-10-23
 **Commit trước**: `531519e`
 **Script**: `scripts/fetch_dicts.sh`, `bench/build_typo_list.py`,

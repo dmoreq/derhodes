@@ -15,7 +15,7 @@ import time
 import unicodedata as u
 from collections import defaultdict
 
-REPO = "/Users/quy.doan/Workspace/personal/vietnam-accent/Vietnamese-Accent-Prediction/datasets/"
+REPO = os.environ["NEWS_TABLES_DIR"].rstrip("/") + "/"  # directory with the 2017 tables
 
 
 def strip_acc(s):

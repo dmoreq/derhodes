@@ -1,5 +1,7 @@
 # Typo trong corpus: đồng ý về nguyên tắc, nhưng phải làm đúng cách
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Ngày**: 2026-10-23
 **Commit**: `16913ab`
 **Script**: `bench/typo_audit.py`

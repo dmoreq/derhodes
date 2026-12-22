@@ -1,5 +1,7 @@
 # Case correction (`case="correct"`): statistical truecaser
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-25 (updated for the v0.2.1 lite profile)
 **Base**: commit `ff3310a`
 **Eval**: `bench/cased_eval.py` on `bench/data/cased_eval_v0.txt` (CC0, 40

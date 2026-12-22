@@ -123,7 +123,7 @@ class Restorer:
         # keeps the measured K on the reference corpus and ~0 (legacy scoring)
         # on small tables. Pass 0 to disable, or an explicit int to force one.
         # Re-measure K after any corpus change (see WS2 in
-        # docs/reports/2026-10-25-number-context-fix.md).
+        # docs/reports/archive/2026-10-25-number-context-fix.md).
         if bigram_conf_k is None:
             bigram_conf_k = int(self._t1 * 1000 / 1_131_088_716)
         self._conf_k = bigram_conf_k

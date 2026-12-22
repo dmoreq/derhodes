@@ -1,5 +1,7 @@
 # Runtime storage: assessment of the ~25 MB default data set
 
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
 **Date**: 2026-10-25
 **Base**: v0.2.1 (`7cdf4fa`), extended with the compression change below
 **Question**: is the current data layout for the three runtime files

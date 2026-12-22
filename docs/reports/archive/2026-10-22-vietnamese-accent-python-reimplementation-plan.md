@@ -1,13 +1,14 @@
 # 2026-10-22 — Vietnamese accent prediction: reimplementation plan
 
-**Repo under review**: `Vietnamese-Accent-Prediction/` (Java, 651 LOC, extracted from
-`Vietnamese Accent Prediction.tar.xz`)
+> **Archived.** This dated report is a historical record. Its numbers, package names, paths and commands are those of its date. For current results, see [EVALUATION.md](../../EVALUATION.md).
+
+**Baseline under review**: a Java n-gram implementation (651 LOC)
 **Target**: Python reimplementation with higher accuracy and speed.
 **Status**: plan, grounded in measurements taken today (see Evidence).
 
 ## TL;DR
 
-The Java repo measures **96.29%** on its own `test.txt`, but only when run against the
+The Java baseline measures **96.29%** on its own `test.txt`, but only when run against the
 **2017 committed data files**. The 2022 uncommitted rewrite in the working tree measures
 **91.83%** on the same algorithm. So the "regression" is a **data regression, not an algorithm
 regression**. The reimplementation plan below beats 96.29% by fixing the corpus and the
@@ -178,7 +179,7 @@ with accuracy unchanged from Phase 3.
 
 - `pyproject.toml` with `uv`; `pip install -e .` must work from a clean checkout.
 - Public API: `restore(text: str) -> str` and `restore_multi(text: str, n: int) -> list[tuple[str, float]]`.
-  The second one is documented in the original README but **does not exist in the compiled
+  The second one is documented in the baseline's documentation but **does not exist in the compiled
   Java** — implementing it makes the README true for the first time.
 - CLI: `vap restore < file` and `vap eval --gold f --pred g`.
 - README with the measured table, the ceiling, and the known failure modes.
